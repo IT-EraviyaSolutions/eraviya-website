@@ -1,0 +1,1 @@
+# Initializes essential data like Super Admin in the database.

@@ -1,0 +1,321 @@
+import darkLogo from "@/assets/eraviya-logo-white.webp"
+import letterMarkLogo from "@/assets/eraviyaLogoLetterMark.webp"
+import { Github, Linkedin, Mail, Twitter, MapPin, Phone, Clock } from "lucide-react"
+import { Link } from "react-router-dom"
+import { useBreakpoint } from "../hooks/useBreakpoint"
+
+export function Footer() {
+  const bp = useBreakpoint()
+
+  return (
+    <>
+      {/* Footer section - data-canvas="hidden" prevents particle canvas from rendering */}
+      <footer
+        data-canvas="hidden"
+        // Custom background color kept inline - not in theme
+        className="relative z-[2] overflow-hidden"
+        style={{ background: "#0D1B3E" }}
+      >
+        {/* ── DECORATIVE LAYER ── */}
+
+        {/* Top accent line */}
+        {/* Complex gradient kept inline - multi-stop gradient */}
+        <div
+          className="pointer-events-none absolute top-0 right-0 left-0 z-10 h-px"
+          style={{
+            background:
+              "linear-gradient(90deg, transparent 0%, rgba(0,153,217,0.60) 20%, rgba(0,196,255,1.00) 50%, rgba(0,153,217,0.60) 80%, transparent 100%)",
+          }}
+        />
+
+        {/* Blue glow — top left */}
+        {/* Radial gradient kept inline - complex radial gradient */}
+        <div
+          className="pointer-events-none absolute z-0"
+          style={{
+            top: "-120px",
+            left: "-80px",
+            width: "500px",
+            height: "500px",
+            borderRadius: "50%",
+            background:
+              "radial-gradient(circle, rgba(0,153,217,0.10) 0%, rgba(0,153,217,0.04) 40%, transparent 70%)",
+          }}
+        />
+
+        {/* Cyan glow — bottom right */}
+        {/* Radial gradient kept inline - complex radial gradient */}
+        <div
+          className="pointer-events-none absolute z-0"
+          style={{
+            bottom: "-100px",
+            right: "-60px",
+            width: "480px",
+            height: "480px",
+            borderRadius: "50%",
+            background:
+              "radial-gradient(circle, rgba(0,196,255,0.07) 0%, rgba(27,42,107,0.12) 40%, transparent 70%)",
+          }}
+        />
+
+        {/* Dot grid pattern */}
+        {/* Radial gradient background kept inline - custom dot pattern */}
+        <div
+          className="pointer-events-none absolute inset-0 z-0"
+          style={{
+            backgroundImage: "radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1px)",
+            backgroundSize: "28px 28px",
+          }}
+        />
+
+        {/* Watermark brand letter */}
+        <img
+          src={letterMarkLogo}
+          alt=""
+          className={`pointer-events-none absolute bottom-1/2 left-1/2 z-0 h-auto w-[88%] max-w-[1200px] -translate-x-1/2 translate-y-1/2 object-contain opacity-[0.04] blur-[2px] select-none ${bp === "mobile" ? "hidden" : "block"
+            }`}
+        />
+
+        {/* ── CONTENT LAYER ── */}
+        <div
+          className={`relative z-[2] ${bp === "mobile" ? "px-5 pt-15" : bp === "tablet" ? "px-[5%] pt-15" : "px-[7%] pt-20"
+            }`}
+        >
+          <div
+            className={`mx-auto grid max-w-[1280px] ${bp === "mobile"
+                ? "grid-cols-1 gap-10 pb-12"
+                : bp === "tablet"
+                  ? "grid-cols-2 gap-12 pb-12"
+                  : "grid-cols-[2fr_0.9fr_0.8fr_0.8fr_1fr] gap-12 pb-16"
+              }`}
+          >
+            {/* Column 1 — Brand */}
+            <div
+              className={`${bp === "tablet" && bp !== "mobile" ? "col-span-2" : ""
+                } ${bp === "mobile" ? "text-center" : "text-left"}`}
+            >
+              {/* Logo */}
+              <div className={`mb-4 flex ${bp === "mobile" ? "justify-center" : "justify-start"}`}>
+                <img
+                  src={darkLogo}
+                  alt="Eraviya Solutions"
+                  className="block h-[30px] w-auto object-contain"
+                  // mixBlendMode kept inline - not a standard Tailwind utility
+                  style={{ mixBlendMode: "screen" }}
+                />
+              </div>
+
+              {/* Tagline */}
+              <p className="mb-8 font-sans text-[14px] leading-[1.8] font-normal text-white/[0.70]">
+                Transforming industries.
+                <br />
+                Enabling intelligent enterprises.
+                <br />
+                Powered by AI.
+              </p>
+
+              {/* Social Icons */}
+              <div className={`flex gap-2 ${bp === "mobile" ? "justify-center" : "justify-start"}`}>
+                {[
+                  { icon: <Linkedin size={16} />, label: "LinkedIn" },
+                  { icon: <Twitter size={16} />, label: "Twitter" },
+                  { icon: <Github size={16} />, label: "GitHub" },
+                  { icon: <Mail size={16} />, label: "Email" },
+                ].map(({ icon, label }) => (
+                  <button
+                    key={label}
+                    aria-label={label}
+                    className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-white/[0.10] bg-white/[0.06] text-white/50 transition-all duration-[250ms] ease-out hover:-translate-y-[-2px]"
+                    // Dynamic hover effects kept inline - complex state changes
+                    onMouseEnter={(e) => {
+                      const el = e.currentTarget
+                      el.style.background = "rgba(0,153,217,0.20)"
+                      el.style.borderColor = "rgba(0,153,217,0.40)"
+                      el.style.color = "#00C4FF"
+                      el.style.boxShadow = "0 4px 16px rgba(0,153,217,0.20)"
+                    }}
+                    onMouseLeave={(e) => {
+                      const el = e.currentTarget
+                      el.style.background = ""
+                      el.style.borderColor = ""
+                      el.style.color = ""
+                      el.style.boxShadow = ""
+                    }}
+                  >
+                    {icon}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Column 2 — Services */}
+            <FooterColumn
+              header="Services"
+              links={[
+                { label: "AI Applications", to: "/services" },
+                { label: "Process Automation", to: "/services" },
+                { label: "SaaS Platforms", to: "/services" },
+                { label: "Voice Agents", to: "/services" },
+              ]}
+            />
+
+            {/* Column 3 — Industries */}
+            <FooterColumn
+              header="Industries"
+              links={[
+                { label: "Insurance", to: "/contact" },
+                { label: "Solar Energy", to: "/contact" },
+                { label: "Healthcare", to: "/contact" },
+                { label: "Medical Services", to: "/contact" },
+                { label: "Tactical Defense", to: "/contact" },
+              ]}
+            />
+
+            {/* Column 4 — Company */}
+            <FooterColumn
+              header="Company"
+              links={[
+                { label: "About", to: "/contact" },
+                { label: "Portfolio", to: "/portfolio" },
+                { label: "Blog", to: "/blog" },
+                { label: "Careers", to: "/contact" },
+                { label: "Contact", to: "/contact" },
+              ]}
+            />
+
+            {/* Column 5 — Contact */}
+            <FooterContactColumn />
+          </div>
+
+          {/* Divider glow line */}
+          {/* Complex gradient kept inline - multi-stop gradient */}
+          <div
+            className="mx-auto h-px max-w-[1280px]"
+            style={{
+              background:
+                "linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.08) 30%, rgba(0,153,217,0.25) 50%, rgba(255,255,255,0.08) 70%, transparent 100%)",
+            }}
+          />
+
+          {/* Bottom bar */}
+          <div
+            className={`mx-auto flex max-w-[1280px] py-6 pb-8 ${bp === "mobile" ? "flex-col gap-3" : "flex-row"
+              } items-center justify-between text-center`}
+          >
+            <span className="font-sans text-[13px] font-normal text-white/[0.30]">
+              © 2026 Eraviya Solutions. All rights reserved.
+            </span>
+            {/* Text shadow kept inline - custom glow effect */}
+            <span
+              className="font-sans text-[13px] font-normal text-[rgba(0,196,255,0.70)] italic"
+              style={{ textShadow: "0 0 20px rgba(0,196,255,0.25)" }}
+            >
+              Terms and Conditions Apply.
+            </span>
+          </div>
+        </div>
+      </footer>
+    </>
+  )
+}
+
+// ── REUSABLE FOOTER COLUMN COMPONENT ──
+function FooterColumn({
+  header,
+  links,
+}: {
+  header: string
+  links: { label: string; to: string }[]
+}) {
+  return (
+    <div>
+      {/* Column header */}
+      <div className="mb-6">
+        <p className="mb-2 font-[Space_Grotesk,sans-serif] text-[11px] font-semibold tracking-[3.5px] text-white/[0.85] uppercase">
+          {header}
+        </p>
+        {/* Gradient underline accent */}
+        {/* Gradient kept inline - 2-color gradient */}
+        <div
+          className="h-0.5 w-5"
+          style={{ background: "linear-gradient(90deg, #0099D9, transparent)" }}
+        />
+      </div>
+
+      {/* Links */}
+      {links.map(({ label, to }) => (
+        <Link
+          key={label}
+          to={to}
+          className="mb-3 block pl-0 font-sans text-[14px] font-normal text-white/[0.70] no-underline transition-all duration-[220ms] ease-out hover:pl-2.5 hover:text-[#00C4FF]"
+          // Dynamic padding change kept inline for hover animation
+          onMouseEnter={(e) => {
+            e.currentTarget.style.paddingLeft = "10px"
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.paddingLeft = ""
+          }}
+        >
+          {label}
+        </Link>
+      ))}
+    </div>
+  )
+}
+
+// ── FOOTER CONTACT COLUMN COMPONENT ──
+function FooterContactColumn() {
+  const contactItems = [
+    {
+      icon: <MapPin size={14} />,
+      text: "Sahiwal, Pakistan",
+      href: "https://www.google.com/maps/search/?api=1&query=Eraviya+Solutions+Sahiwal",
+    },
+    {
+      icon: <Mail size={14} />,
+      text: "info@eraviyasolutions.com",
+      href: "mailto:info@eraviyasolutions.com",
+    },
+    { icon: <Phone size={14} />, text: "+92-370-0164091", href: "tel:+923700164091" },
+    { icon: <Clock size={14} />, text: "Mon - Sat, 9am - 6pm PST" },
+  ]
+
+  return (
+    <div>
+      {/* Column header */}
+      <div className="mb-6">
+        <p className="mb-2 font-[Space_Grotesk,sans-serif] text-[11px] font-semibold tracking-[3.5px] text-white/[0.85] uppercase">
+          Contact
+        </p>
+        {/* Gradient underline accent */}
+        {/* Gradient kept inline - 2-color gradient */}
+        <div
+          className="h-0.5 w-5"
+          style={{ background: "linear-gradient(90deg, #0099D9, transparent)" }}
+        />
+      </div>
+
+      {/* Contact items */}
+      {contactItems.map((item, index) => (
+        <div key={index} className="mb-3.5 flex items-start gap-2.5">
+          <span className="mt-0.5 flex-shrink-0 text-[#00C4FF]">{item.icon}</span>
+          {item.href ? (
+            <a
+              key={index}
+              href={item.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-sans text-[13px] font-normal text-white/[0.70] no-underline transition-all duration-[220ms] ease-out hover:text-[#00C4FF]"
+            >
+              {item.text}
+            </a>
+          ) : (
+            <span className="font-sans text-[13px] leading-[1.6] font-normal text-white/[0.70]">
+              {item.text}
+            </span>
+          )}
+        </div>
+      ))}
+    </div>
+  )
+}
