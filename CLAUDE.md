@@ -530,14 +530,14 @@ import { FaGithub, FaLinkedin } from 'react-icons/fa';
 This project uses a **branch-based workflow** for code changes:
 
 **Branch Structure:**
-- `main` — Production branch, contains finalized/stable code only
+- `master` — Production branch (default), contains finalized/stable code only
 - `integration` — Development branch where all changes are pushed first
 
 **Workflow:**
 1. Always work on the `integration` branch for new features, bug fixes, or changes
 2. Push changes to `integration` branch
-3. Once code is finalized and tested, merge `integration` into `main`
-4. Never push directly to `main` unless explicitly approved
+3. Once code is finalized and tested, merge `integration` into `master`
+4. Never push directly to `master` unless explicitly approved
 
 **Commands:**
 ```bash
@@ -551,10 +551,10 @@ git commit -m "Description of changes"
 # Push to integration
 git push origin integration
 
-# When finalized, merge to main
-git checkout main
+# When finalized, merge to master
+git checkout master
 git merge integration
-git push origin main
+git push origin master
 ```
 
 **Remote Repository:**
