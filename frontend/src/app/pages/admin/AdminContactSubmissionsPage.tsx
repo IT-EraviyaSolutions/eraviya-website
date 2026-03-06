@@ -10,7 +10,8 @@ const mockSubmissions = [
     company: "Acme Corporation",
     service_interest: "AI-Powered Applications",
     budget: "75k-150k",
-    message: "We're looking to automate our customer service with AI. Currently have a team of 15 support agents handling ~5000 tickets daily.",
+    message:
+      "We're looking to automate our customer service with AI. Currently have a team of 15 support agents handling ~5000 tickets daily.",
     attachments: [],
     status: "new",
     ip_address: "192.168.1.1",
@@ -23,7 +24,8 @@ const mockSubmissions = [
     company: "TechStartup Inc",
     service_interest: "Process Automation",
     budget: "25k-75k",
-    message: "Interested in automating our invoice processing workflow. We process about 200 invoices per month manually.",
+    message:
+      "Interested in automating our invoice processing workflow. We process about 200 invoices per month manually.",
     attachments: [{ filename: "requirements.pdf", size: "1.2 MB" }],
     status: "contacted",
     ip_address: "10.0.0.1",
@@ -36,7 +38,8 @@ const mockSubmissions = [
     company: "Logistics Co",
     service_interest: "Custom SaaS Platform",
     budget: "150k+",
-    message: "Need a custom platform for fleet management and route optimization. Have 50+ vehicles in our fleet.",
+    message:
+      "Need a custom platform for fleet management and route optimization. Have 50+ vehicles in our fleet.",
     attachments: [],
     status: "new",
     ip_address: "172.16.0.1",
@@ -99,7 +102,9 @@ const budgetLabels: Record<string, string> = {
 export function AdminContactSubmissionsPage() {
   const [searchQuery, setSearchQuery] = useState("")
   const [submissions] = useState(mockSubmissions)
-  const [selectedSubmission, setSelectedSubmission] = useState<typeof mockSubmissions[0] | null>(null)
+  const [selectedSubmission, setSelectedSubmission] = useState<(typeof mockSubmissions)[0] | null>(
+    null
+  )
   const [filterStatus, setFilterStatus] = useState<string>("all")
 
   const filteredSubmissions = submissions.filter((submission) => {
@@ -138,41 +143,39 @@ export function AdminContactSubmissionsPage() {
       {/* Header */}
       <div>
         <h1 className="font-heading text-2xl font-bold text-gray-900">Contact Submissions</h1>
-        <p className="mt-1 text-sm text-gray-600">
-          Manage inquiries from your contact form
-        </p>
+        <p className="mt-1 text-sm text-gray-600">Manage inquiries from your contact form</p>
       </div>
 
       {/* Stats Cards */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
-          <p className="text-xs font-medium uppercase tracking-wider text-gray-500">Total</p>
+          <p className="text-xs font-medium tracking-wider text-gray-500 uppercase">Total</p>
           <p className="mt-2 text-2xl font-bold text-gray-900">{stats.total}</p>
         </div>
         <div className="rounded-xl border border-blue-200 bg-blue-50 p-4">
-          <p className="text-xs font-medium uppercase tracking-wider text-blue-600">New</p>
+          <p className="text-xs font-medium tracking-wider text-blue-600 uppercase">New</p>
           <p className="mt-2 text-2xl font-bold text-blue-700">{stats.new}</p>
         </div>
         <div className="rounded-xl border border-yellow-200 bg-yellow-50 p-4">
-          <p className="text-xs font-medium uppercase tracking-wider text-yellow-600">Contacted</p>
+          <p className="text-xs font-medium tracking-wider text-yellow-600 uppercase">Contacted</p>
           <p className="mt-2 text-2xl font-bold text-yellow-700">{stats.contacted}</p>
         </div>
         <div className="rounded-xl border border-green-200 bg-green-50 p-4">
-          <p className="text-xs font-medium uppercase tracking-wider text-green-600">Converted</p>
+          <p className="text-xs font-medium tracking-wider text-green-600 uppercase">Converted</p>
           <p className="mt-2 text-2xl font-bold text-green-700">{stats.converted}</p>
         </div>
       </div>
 
       {/* Search and Filter */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="relative flex-1 max-w-md">
-          <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400" />
+        <div className="relative max-w-md flex-1">
+          <Search className="absolute top-1/2 left-3 h-5 w-5 -translate-y-1/2 text-gray-400" />
           <input
             type="text"
             placeholder="Search by name, email, or company..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full rounded-lg border border-gray-300 py-2.5 pl-10 pr-4 text-gray-900 placeholder:text-gray-400 focus:border-[#0099D9] focus:outline-none focus:ring-1 focus:ring-[#0099D9]"
+            className="w-full rounded-lg border border-gray-300 py-2.5 pr-4 pl-10 text-gray-900 placeholder:text-gray-400 focus:border-[#0099D9] focus:ring-1 focus:ring-[#0099D9] focus:outline-none"
           />
         </div>
         <div className="flex items-center gap-3">
@@ -180,7 +183,7 @@ export function AdminContactSubmissionsPage() {
           <select
             value={filterStatus}
             onChange={(e) => setFilterStatus(e.target.value)}
-            className="rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 focus:border-[#0099D9] focus:outline-none focus:ring-1 focus:ring-[#0099D9]"
+            className="rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 focus:border-[#0099D9] focus:ring-1 focus:ring-[#0099D9] focus:outline-none"
           >
             <option value="all">All</option>
             <option value="new">New</option>
@@ -197,19 +200,19 @@ export function AdminContactSubmissionsPage() {
           <table className="w-full">
             <thead className="bg-gray-50">
               <tr>
-                <th className="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-600">
+                <th className="px-6 py-3 text-left text-xs font-semibold tracking-wider text-gray-600 uppercase">
                   Contact
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-600">
+                <th className="px-6 py-3 text-left text-xs font-semibold tracking-wider text-gray-600 uppercase">
                   Service / Budget
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-600">
+                <th className="px-6 py-3 text-left text-xs font-semibold tracking-wider text-gray-600 uppercase">
                   Status
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-600">
+                <th className="px-6 py-3 text-left text-xs font-semibold tracking-wider text-gray-600 uppercase">
                   Date
                 </th>
-                <th className="px-6 py-3 text-right text-xs font-semibold uppercase tracking-wider text-gray-600">
+                <th className="px-6 py-3 text-right text-xs font-semibold tracking-wider text-gray-600 uppercase">
                   Actions
                 </th>
               </tr>
@@ -227,7 +230,7 @@ export function AdminContactSubmissionsPage() {
                   return (
                     <tr
                       key={submission.id}
-                      className="transition-colors hover:bg-gray-50 cursor-pointer"
+                      className="cursor-pointer transition-colors hover:bg-gray-50"
                       onClick={() => setSelectedSubmission(submission)}
                     >
                       <td className="px-6 py-4">
@@ -242,7 +245,8 @@ export function AdminContactSubmissionsPage() {
                       <td className="px-6 py-4">
                         <div className="flex flex-col gap-1">
                           <span className="inline-flex rounded-full bg-[#0099D9]/10 px-2.5 py-0.5 text-xs font-medium text-[#0099D9]">
-                            {serviceLabels[submission.service_interest] || submission.service_interest}
+                            {serviceLabels[submission.service_interest] ||
+                              submission.service_interest}
                           </span>
                           {submission.budget && (
                             <span className="text-xs text-gray-500">
@@ -251,7 +255,8 @@ export function AdminContactSubmissionsPage() {
                           )}
                           {submission.attachments.length > 0 && (
                             <span className="text-xs text-gray-500">
-                              📎 {submission.attachments.length} file{submission.attachments.length > 1 ? "s" : ""}
+                              📎 {submission.attachments.length} file
+                              {submission.attachments.length > 1 ? "s" : ""}
                             </span>
                           )}
                         </div>
@@ -261,7 +266,7 @@ export function AdminContactSubmissionsPage() {
                           value={submission.status}
                           onClick={(e) => e.stopPropagation()}
                           onChange={(e) => updateStatus(submission.id, e.target.value)}
-                          className={`rounded-full px-2.5 py-1 text-xs font-medium border-0 ${statusInfo.color}`}
+                          className={`rounded-full border-0 px-2.5 py-1 text-xs font-medium ${statusInfo.color}`}
                         >
                           <option value="new">New</option>
                           <option value="contacted">Contacted</option>
@@ -320,9 +325,7 @@ export function AdminContactSubmissionsPage() {
             {/* Header */}
             <div className="sticky top-0 border-b border-gray-200 bg-white px-6 py-4">
               <div className="flex items-center justify-between">
-                <h2 className="font-heading text-lg font-bold text-gray-900">
-                  Submission Details
-                </h2>
+                <h2 className="font-heading text-lg font-bold text-gray-900">Submission Details</h2>
                 <button
                   onClick={() => setSelectedSubmission(null)}
                   className="rounded-lg p-2 text-gray-400 hover:bg-gray-100 hover:text-gray-700"
@@ -333,11 +336,11 @@ export function AdminContactSubmissionsPage() {
             </div>
 
             {/* Content */}
-            <div className="p-6 space-y-6">
+            <div className="space-y-6 p-6">
               {/* Contact Info */}
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="text-xs font-medium uppercase tracking-wider text-gray-500">
+                  <label className="text-xs font-medium tracking-wider text-gray-500 uppercase">
                     Name
                   </label>
                   <p className="mt-1 text-sm font-medium text-gray-900">
@@ -345,7 +348,7 @@ export function AdminContactSubmissionsPage() {
                   </p>
                 </div>
                 <div>
-                  <label className="text-xs font-medium uppercase tracking-wider text-gray-500">
+                  <label className="text-xs font-medium tracking-wider text-gray-500 uppercase">
                     Email
                   </label>
                   <p className="mt-1">
@@ -359,14 +362,14 @@ export function AdminContactSubmissionsPage() {
                 </div>
                 {selectedSubmission.company && (
                   <div>
-                    <label className="text-xs font-medium uppercase tracking-wider text-gray-500">
+                    <label className="text-xs font-medium tracking-wider text-gray-500 uppercase">
                       Company
                     </label>
                     <p className="mt-1 text-sm text-gray-900">{selectedSubmission.company}</p>
                   </div>
                 )}
                 <div>
-                  <label className="text-xs font-medium uppercase tracking-wider text-gray-500">
+                  <label className="text-xs font-medium tracking-wider text-gray-500 uppercase">
                     Submitted
                   </label>
                   <p className="mt-1 text-sm text-gray-900">
@@ -378,7 +381,7 @@ export function AdminContactSubmissionsPage() {
               {/* Service & Budget */}
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="text-xs font-medium uppercase tracking-wider text-gray-500">
+                  <label className="text-xs font-medium tracking-wider text-gray-500 uppercase">
                     Service Interest
                   </label>
                   <p className="mt-1 text-sm text-gray-900">
@@ -387,7 +390,7 @@ export function AdminContactSubmissionsPage() {
                 </div>
                 {selectedSubmission.budget && (
                   <div>
-                    <label className="text-xs font-medium uppercase tracking-wider text-gray-500">
+                    <label className="text-xs font-medium tracking-wider text-gray-500 uppercase">
                       Budget
                     </label>
                     <p className="mt-1 text-sm text-gray-900">
@@ -399,10 +402,10 @@ export function AdminContactSubmissionsPage() {
 
               {/* Message */}
               <div>
-                <label className="text-xs font-medium uppercase tracking-wider text-gray-500">
+                <label className="text-xs font-medium tracking-wider text-gray-500 uppercase">
                   Message
                 </label>
-                <p className="mt-2 text-sm text-gray-900 whitespace-pre-wrap">
+                <p className="mt-2 text-sm whitespace-pre-wrap text-gray-900">
                   {selectedSubmission.message}
                 </p>
               </div>
@@ -410,7 +413,7 @@ export function AdminContactSubmissionsPage() {
               {/* Attachments */}
               {selectedSubmission.attachments.length > 0 && (
                 <div>
-                  <label className="text-xs font-medium uppercase tracking-wider text-gray-500">
+                  <label className="text-xs font-medium tracking-wider text-gray-500 uppercase">
                     Attachments
                   </label>
                   <div className="mt-2 space-y-2">
@@ -424,9 +427,7 @@ export function AdminContactSubmissionsPage() {
                           <span className="text-sm text-gray-900">{file.filename}</span>
                           <span className="text-xs text-gray-500">({file.size})</span>
                         </div>
-                        <button className="text-sm text-[#0099D9] hover:underline">
-                          Download
-                        </button>
+                        <button className="text-sm text-[#0099D9] hover:underline">Download</button>
                       </div>
                     ))}
                   </div>
@@ -437,7 +438,11 @@ export function AdminContactSubmissionsPage() {
               <div className="rounded-lg bg-gray-50 px-4 py-3">
                 <div className="flex items-center justify-between text-xs text-gray-500">
                   <span>IP: {selectedSubmission.ip_address}</span>
-                  <span> Status: {statusConfig[selectedSubmission.status as keyof typeof statusConfig].label}</span>
+                  <span>
+                    {" "}
+                    Status:{" "}
+                    {statusConfig[selectedSubmission.status as keyof typeof statusConfig].label}
+                  </span>
                 </div>
               </div>
             </div>

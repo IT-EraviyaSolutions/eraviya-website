@@ -72,27 +72,31 @@ export function Footer() {
         <img
           src={letterMarkLogo}
           alt=""
-          className={`pointer-events-none absolute bottom-1/2 left-1/2 z-0 h-auto w-[88%] max-w-[1200px] -translate-x-1/2 translate-y-1/2 object-contain opacity-[0.04] blur-[2px] select-none ${bp === "mobile" ? "hidden" : "block"
-            }`}
+          className={`pointer-events-none absolute bottom-1/2 left-1/2 z-0 h-auto w-[88%] max-w-[1200px] -translate-x-1/2 translate-y-1/2 object-contain opacity-[0.04] blur-[2px] select-none ${
+            bp === "mobile" ? "hidden" : "block"
+          }`}
         />
 
         {/* ── CONTENT LAYER ── */}
         <div
-          className={`relative z-[2] ${bp === "mobile" ? "px-5 pt-15" : bp === "tablet" ? "px-[5%] pt-15" : "px-[7%] pt-20"
-            }`}
+          className={`relative z-[2] ${
+            bp === "mobile" ? "px-5 pt-15" : bp === "tablet" ? "px-[5%] pt-15" : "px-[7%] pt-20"
+          }`}
         >
           <div
-            className={`mx-auto grid max-w-[1280px] ${bp === "mobile"
+            className={`mx-auto grid max-w-[1280px] ${
+              bp === "mobile"
                 ? "grid-cols-1 gap-10 pb-12"
                 : bp === "tablet"
                   ? "grid-cols-2 gap-12 pb-12"
                   : "grid-cols-[2fr_0.9fr_0.8fr_0.8fr_1fr] gap-12 pb-16"
-              }`}
+            }`}
           >
             {/* Column 1 — Brand */}
             <div
-              className={`${bp === "tablet" && bp !== "mobile" ? "col-span-2" : ""
-                } ${bp === "mobile" ? "text-center" : "text-left"}`}
+              className={`${
+                bp === "tablet" && bp !== "mobile" ? "col-span-2" : ""
+              } ${bp === "mobile" ? "text-center" : "text-left"}`}
             >
               {/* Logo */}
               <div className={`mb-4 flex ${bp === "mobile" ? "justify-center" : "justify-start"}`}>
@@ -199,8 +203,9 @@ export function Footer() {
 
           {/* Bottom bar */}
           <div
-            className={`mx-auto flex max-w-[1280px] py-6 pb-8 ${bp === "mobile" ? "flex-col gap-3" : "flex-row"
-              } items-center justify-between text-center`}
+            className={`mx-auto flex max-w-[1280px] py-6 pb-8 ${
+              bp === "mobile" ? "flex-col gap-3" : "flex-row"
+            } items-center justify-between text-center`}
           >
             <span className="font-sans text-[13px] font-normal text-white/[0.30]">
               © 2026 Eraviya Solutions. All rights reserved.

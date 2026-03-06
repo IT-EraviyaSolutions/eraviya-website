@@ -37,21 +37,17 @@ export function AdminLoginPage() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-[#0099D9]/10 to-[#1B2A6B]/10 px-4">
       <div className="w-full max-w-md">
-
-
         {/* Header */}
         <div className="mb-8 text-center">
           {/* Logo */}
-          <div className=" flex justify-center">
+          <div className="flex justify-center">
             <img
               src={eraviyaLogoColored}
               alt="Eraviya Solutions"
               className="h-[30px] w-auto object-contain transition-opacity duration-300 ease-out"
             />
           </div>
-          <p className="text-sm text-gray-600">
-            Sign in to manage your portfolio content
-          </p>
+          <p className="text-sm text-gray-600">Sign in to manage your portfolio content</p>
         </div>
 
         {/* Form */}
@@ -63,13 +59,13 @@ export function AdminLoginPage() {
                 Email Address
               </label>
               <div className="relative">
-                <Mail className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400" />
+                <Mail className="absolute top-1/2 left-3 h-5 w-5 -translate-y-1/2 text-gray-400" />
                 <input
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="admin@eraviya.com"
-                  className="w-full rounded-lg border border-gray-300 py-2.5 pl-10 pr-4 text-gray-900 placeholder:text-gray-400 focus:border-[#0099D9] focus:outline-none focus:ring-1 focus:ring-[#0099D9]"
+                  className="w-full rounded-lg border border-gray-300 py-2.5 pr-4 pl-10 text-gray-900 placeholder:text-gray-400 focus:border-[#0099D9] focus:ring-1 focus:ring-[#0099D9] focus:outline-none"
                   required
                 />
               </div>
@@ -77,30 +73,24 @@ export function AdminLoginPage() {
 
             {/* Password */}
             <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">
-                Password
-              </label>
+              <label className="mb-1.5 block text-sm font-medium text-gray-700">Password</label>
               <div className="relative">
-                <Lock className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400" />
+                <Lock className="absolute top-1/2 left-3 h-5 w-5 -translate-y-1/2 text-gray-400" />
                 <input
                   type={showPassword ? "text" : "password"}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full rounded-lg border border-gray-300 py-2.5 pl-10 pr-12 text-gray-900 placeholder:text-gray-400 focus:border-[#0099D9] focus:outline-none focus:ring-1 focus:ring-[#0099D9]"
+                  className="w-full rounded-lg border border-gray-300 py-2.5 pr-12 pl-10 text-gray-900 placeholder:text-gray-400 focus:border-[#0099D9] focus:ring-1 focus:ring-[#0099D9] focus:outline-none"
                   required
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 focus:outline-none"
+                  className="absolute top-1/2 right-3 -translate-y-1/2 text-gray-400 hover:text-gray-600 focus:outline-none"
                   aria-label={showPassword ? "Hide password" : "Show password"}
                 >
-                  {showPassword ? (
-                    <EyeOff className="h-5 w-5" />
-                  ) : (
-                    <Eye className="h-5 w-5" />
-                  )}
+                  {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
                 </button>
               </div>
             </div>
@@ -135,9 +125,7 @@ export function AdminLoginPage() {
         </div>
 
         {/* Footer */}
-        <p className="mt-6 text-center text-xs text-gray-500">
-          Eraviya Solutions — Admin Panel
-        </p>
+        <p className="mt-6 text-center text-xs text-gray-500">Eraviya Solutions — Admin Panel</p>
       </div>
     </div>
   )

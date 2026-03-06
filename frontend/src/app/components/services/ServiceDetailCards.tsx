@@ -159,11 +159,13 @@ function ServiceCard({ service, index }: { service: (typeof services)[0]; index:
 
   return (
     <motion.div
-      className={`bg-background border-border overflow-hidden rounded-3xl border transition-all duration-300 ease-out ${isHovered
-        ? "shadow-[0_16px_48px_rgba(27,42,107,0.12)]"
-        : "shadow-[0_4px_24px_rgba(27,42,107,0.07)]"
-        } ${breakpoint === "mobile" ? "flex flex-col" : "grid grid-cols-2"} ${breakpoint !== "mobile" ? "md:min-h-[420px]" : ""
-        }`}
+      className={`bg-background border-border overflow-hidden rounded-3xl border transition-all duration-300 ease-out ${
+        isHovered
+          ? "shadow-[0_16px_48px_rgba(27,42,107,0.12)]"
+          : "shadow-[0_4px_24px_rgba(27,42,107,0.07)]"
+      } ${breakpoint === "mobile" ? "flex flex-col" : "grid grid-cols-2"} ${
+        breakpoint !== "mobile" ? "md:min-h-[420px]" : ""
+      }`}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       whileHover={{ y: -4 }}
@@ -175,8 +177,9 @@ function ServiceCard({ service, index }: { service: (typeof services)[0]; index:
           background: service.gradient,
           order: breakpoint === "mobile" ? 0 : isVisualLeft ? 0 : 1,
         }}
-        className={`relative flex flex-col items-center justify-center gap-6 overflow-hidden ${breakpoint === "mobile" ? "h-[220px] w-full rounded-t-3xl px-5 py-9" : "w-auto p-12"
-          }`}
+        className={`relative flex flex-col items-center justify-center gap-6 overflow-hidden ${
+          breakpoint === "mobile" ? "h-[220px] w-full rounded-t-3xl px-5 py-9" : "w-auto p-12"
+        }`}
       >
         {/* Icon with glow */}
         <div className="relative z-10">
@@ -351,8 +354,9 @@ function ServiceCard({ service, index }: { service: (typeof services)[0]; index:
 
       {/* Text Panel */}
       <div
-        className={`flex flex-col justify-center ${breakpoint === "mobile" ? "rounded-b-3xl px-5 py-7" : "px-[52px] py-12"
-          }`}
+        className={`flex flex-col justify-center ${
+          breakpoint === "mobile" ? "rounded-b-3xl px-5 py-7" : "px-[52px] py-12"
+        }`}
       >
         {/* Tag */}
         <div className="bg-primary/[0.08] border-primary/[0.20] mb-[14px] inline-block w-fit rounded-[50px] border px-[14px] py-1">
@@ -386,8 +390,9 @@ function ServiceCard({ service, index }: { service: (typeof services)[0]; index:
         {/* CTA Button */}
         <button
           onClick={() => navigate("/contact")}
-          className={`from-primary to-secondary relative mt-8 inline-flex cursor-pointer items-center justify-center gap-[10px] overflow-hidden rounded-[10px] border-none bg-gradient-to-br px-8 py-[14px] font-sans text-[15px] font-semibold text-white shadow-[0_4px_16px_rgba(0,153,217,0.25)] transition-all duration-[280ms] ease-in-out ${breakpoint === "mobile" ? "w-full" : "w-auto"
-            }`}
+          className={`from-primary to-secondary relative mt-8 inline-flex cursor-pointer items-center justify-center gap-[10px] overflow-hidden rounded-[10px] border-none bg-gradient-to-br px-8 py-[14px] font-sans text-[15px] font-semibold text-white shadow-[0_4px_16px_rgba(0,153,217,0.25)] transition-all duration-[280ms] ease-in-out ${
+            breakpoint === "mobile" ? "w-full" : "w-auto"
+          }`}
           // Dynamic hover effects - kept inline for complex gradient/shadow interactions
           onMouseEnter={(e) => {
             const el = e.currentTarget

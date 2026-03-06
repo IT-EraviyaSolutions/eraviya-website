@@ -18,7 +18,7 @@ function StatCard({ title, value, change, icon: Icon, href, color }: StatCardPro
     >
       <div className="relative">
         <div className="mb-4 flex items-center justify-between">
-          <div className={`rounded-lg p-2.5 ${color.replace("bg-", "bg-").replace("-500", "/10 ")}`}>
+          <div className={`rounded-lg p-2.5 ${color.replace("bg-", "bg-").replace("-500", "/10")}`}>
             <Icon className={`h-5 w-5 ${color.replace("bg-", "text-")}`} />
           </div>
           {change && (
@@ -120,12 +120,13 @@ export function AdminDashboardPage() {
             {recentActivity.map((activity, idx) => (
               <div key={idx} className="flex items-start gap-3">
                 <div
-                  className={`mt-0.5 flex h-2 w-2 rounded-full ${activity.type === "blog"
-                    ? "bg-blue-500"
-                    : activity.type === "contact"
-                      ? "bg-green-500"
-                      : "bg-purple-500"
-                    }`}
+                  className={`mt-0.5 flex h-2 w-2 rounded-full ${
+                    activity.type === "blog"
+                      ? "bg-blue-500"
+                      : activity.type === "contact"
+                        ? "bg-green-500"
+                        : "bg-purple-500"
+                  }`}
                 />
                 <div className="flex-1">
                   <p className="text-sm font-medium text-gray-900">{activity.title}</p>
@@ -144,19 +145,18 @@ export function AdminDashboardPage() {
               <span className="text-sm text-gray-600">Published Blog Posts</span>
               <span className="text-sm font-semibold text-gray-900">6</span>
             </div>
-            <div className="flex items-center justify-between border-t border-gray-100 pb-3 pt-3">
+            <div className="flex items-center justify-between border-t border-gray-100 pt-3 pb-3">
               <span className="text-sm text-gray-600">Draft Blog Posts</span>
               <span className="text-sm font-semibold text-gray-900">0</span>
             </div>
-            <div className="flex items-center justify-between border-t border-gray-100 pb-3 pt-3">
+            <div className="flex items-center justify-between border-t border-gray-100 pt-3 pb-3">
               <span className="text-sm text-gray-600">Published Projects</span>
               <span className="text-sm font-semibold text-gray-900">6</span>
             </div>
             <div className="flex items-center justify-between border-t border-gray-100 pt-3">
               <span className="text-sm text-gray-600">Unread Messages</span>
               <span className="flex items-center gap-1.5 text-sm font-semibold text-gray-900">
-                <span className="flex h-2 w-2 rounded-full bg-[#0099D9]" />
-                5
+                <span className="flex h-2 w-2 rounded-full bg-[#0099D9]" />5
               </span>
             </div>
           </div>
