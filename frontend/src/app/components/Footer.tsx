@@ -373,7 +373,7 @@ function FooterMapColumn() {
         {/* Hover overlay */}
         <div className="absolute inset-0 flex flex-col items-center justify-center bg-[rgba(13,27,62,0.75)] opacity-0 transition-opacity duration-[250ms] ease-out group-hover:opacity-100">
           <button
-            className="rounded-[8px] px-[14px] py-[6px] font-sans text-[12px] font-semibold text-white transition-all duration-[200ms] ease-out hover:bg-[rgba(0,153,217,1)]"
+            className="rounded-[8px] px-[14px] py-[6px] font-sans text-[12px] font-semibold text-white transition-all duration-[200ms] ease-out hover:cursor-pointer hover:bg-[rgba(0,153,217,1)]"
             style={{ background: "rgba(0,153,217,0.85)" }}
           >
             Open in Maps
