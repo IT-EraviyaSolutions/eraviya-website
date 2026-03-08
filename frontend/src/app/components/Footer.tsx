@@ -331,7 +331,7 @@ function FooterContactColumn() {
 // ── FOOTER MAP COLUMN COMPONENT ──
 function FooterMapColumn() {
   return (
-    <div>
+    <div className="w-full min-w-[200px]">
       {/* Column header */}
       <div className="mb-6">
         <p className="mb-2 font-[Space_Grotesk,sans-serif] text-[11px] font-semibold tracking-[3.5px] text-white/[0.85] uppercase">
