@@ -522,3 +522,68 @@ import { ChevronRight, Mail, Phone } from 'lucide-react';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 <FaGithub className="h-5 w-5" />
 ```
+
+---
+
+## RULE 23: Git Workflow
+
+This project uses a **branch-based workflow** for code changes:
+
+**Branch Structure:**
+- `master` — Production branch (default), contains finalized/stable code only
+- `integration` — Development branch where all changes are pushed first
+
+**Workflow:**
+1. Always work on the `integration` branch for new features, bug fixes, or changes
+2. Push changes to `integration` branch
+3. Once code is finalized and tested, merge `integration` into `master`
+4. Never push directly to `master` unless explicitly approved
+
+**Commands:**
+```bash
+# Switch to integration branch
+git checkout integration
+
+# Make changes and commit
+git add .
+git commit -m "Description of changes"
+
+# Push to integration
+git push origin integration
+
+# When finalized, merge to master
+git checkout master
+git merge integration
+git push origin master
+```
+
+**Remote Repository:**
+- SSH: `git@github.com-personal:Ervaiya-Interns/eraviya-website.git`
+- HTTPS: `https://github.com/Ervaiya-Interns/eraviya-website`
+
+---
+
+## RULE 24: GitHub Pages Deployment
+
+The frontend is configured for GitHub Pages deployment:
+
+**Deployment Configuration:**
+- **Base Path:** `/eraviya-website/` (set in `frontend/vite.config.ts`)
+- **Router basename:** `/eraviya-website/` (set in `frontend/src/app/App.tsx`)
+- **Build Output:** `frontend/dist/`
+
+**Deploy Commands:**
+```bash
+cd frontend
+npm run deploy  # Builds and pushes to gh-pages branch
+```
+
+**GitHub Pages Settings:**
+- Source: `gh-pages` branch
+- Folder: `/ (root)`
+- URL: `https://ervaiya-interns.github.io/eraviya-website/`
+
+**Important Notes:**
+- Only the frontend can be hosted on GitHub Pages (static site only)
+- The backend (FastAPI) requires separate hosting (Railway, Render, Fly.io, etc.)
+- When changing the repository name, update `base` in vite.config.ts and `basename` in App.tsx

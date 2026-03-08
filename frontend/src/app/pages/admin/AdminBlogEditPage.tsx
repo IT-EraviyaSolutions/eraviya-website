@@ -5,16 +5,14 @@ import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { z } from "zod"
 
-const categoryOptions = [
-  "AI Strategy",
-  "Engineering",
-  "Case Studies",
-  "Industry Insights",
-] as const
+const categoryOptions = ["AI Strategy", "Engineering", "Case Studies", "Industry Insights"] as const
 
 const blogFormSchema = z.object({
   title: z.string().min(1, "Title is required"),
-  slug: z.string().min(1, "Slug is required").regex(/^[a-z0-9-]+$/, "Slug must contain only lowercase letters, numbers, and hyphens"),
+  slug: z
+    .string()
+    .min(1, "Slug is required")
+    .regex(/^[a-z0-9-]+$/, "Slug must contain only lowercase letters, numbers, and hyphens"),
   excerpt: z.string().min(1, "Excerpt is required"),
   content: z.string().min(1, "Content is required"),
   category: z.enum(categoryOptions),
@@ -176,11 +174,9 @@ export function AdminBlogEditPage() {
                 {...register("title")}
                 type="text"
                 placeholder="Enter article title..."
-                className="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-900 placeholder:text-gray-400 focus:border-[#0099D9] focus:outline-none focus:ring-1 focus:ring-[#0099D9]"
+                className="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-900 placeholder:text-gray-400 focus:border-[#0099D9] focus:ring-1 focus:ring-[#0099D9] focus:outline-none"
               />
-              {errors.title && (
-                <p className="mt-1 text-sm text-red-600">{errors.title.message}</p>
-              )}
+              {errors.title && <p className="mt-1 text-sm text-red-600">{errors.title.message}</p>}
             </div>
 
             {/* Slug */}
@@ -205,12 +201,10 @@ export function AdminBlogEditPage() {
                   {...register("slug")}
                   type="text"
                   placeholder="article-url-slug"
-                  className="flex-1 rounded-l-none rounded-r-lg border-none px-4 py-2.5 text-gray-900 placeholder:text-gray-400 focus:border-[#0099D9] focus:outline-none focus:ring-1 focus:ring-[#0099D9]"
+                  className="flex-1 rounded-l-none rounded-r-lg border-none px-4 py-2.5 text-gray-900 placeholder:text-gray-400 focus:border-[#0099D9] focus:ring-1 focus:ring-[#0099D9] focus:outline-none"
                 />
               </div>
-              {errors.slug && (
-                <p className="mt-1 text-sm text-red-600">{errors.slug.message}</p>
-              )}
+              {errors.slug && <p className="mt-1 text-sm text-red-600">{errors.slug.message}</p>}
             </div>
 
             {/* Excerpt */}
@@ -222,7 +216,7 @@ export function AdminBlogEditPage() {
                 {...register("excerpt")}
                 rows={2}
                 placeholder="Brief summary of the article..."
-                className="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-900 placeholder:text-gray-400 focus:border-[#0099D9] focus:outline-none focus:ring-1 focus:ring-[#0099D9] resize-y"
+                className="w-full resize-y rounded-lg border border-gray-300 px-4 py-2.5 text-gray-900 placeholder:text-gray-400 focus:border-[#0099D9] focus:ring-1 focus:ring-[#0099D9] focus:outline-none"
               />
               {errors.excerpt && (
                 <p className="mt-1 text-sm text-red-600">{errors.excerpt.message}</p>
@@ -238,7 +232,7 @@ export function AdminBlogEditPage() {
                 {...register("content")}
                 rows={15}
                 placeholder="Write your article content here... (HTML or Markdown)"
-                className="w-full rounded-lg border border-gray-300 px-4 py-2.5 font-mono text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#0099D9] focus:outline-none focus:ring-1 focus:ring-[#0099D9] resize-y"
+                className="w-full resize-y rounded-lg border border-gray-300 px-4 py-2.5 font-mono text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#0099D9] focus:ring-1 focus:ring-[#0099D9] focus:outline-none"
               />
               {errors.content && (
                 <p className="mt-1 text-sm text-red-600">{errors.content.message}</p>
@@ -262,7 +256,7 @@ export function AdminBlogEditPage() {
               </label>
               <select
                 {...register("category")}
-                className="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-900 focus:border-[#0099D9] focus:outline-none focus:ring-1 focus:ring-[#0099D9]"
+                className="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-900 focus:border-[#0099D9] focus:ring-1 focus:ring-[#0099D9] focus:outline-none"
               >
                 {categoryOptions.map((cat) => (
                   <option key={cat} value={cat}>
@@ -284,7 +278,7 @@ export function AdminBlogEditPage() {
                 {...register("author_name")}
                 type="text"
                 placeholder="e.g., Eraviya Team"
-                className="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-900 placeholder:text-gray-400 focus:border-[#0099D9] focus:outline-none focus:ring-1 focus:ring-[#0099D9]"
+                className="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-900 placeholder:text-gray-400 focus:border-[#0099D9] focus:ring-1 focus:ring-[#0099D9] focus:outline-none"
               />
               {errors.author_name && (
                 <p className="mt-1 text-sm text-red-600">{errors.author_name.message}</p>
@@ -302,7 +296,7 @@ export function AdminBlogEditPage() {
                 min="1"
                 max="60"
                 placeholder="5"
-                className="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-900 placeholder:text-gray-400 focus:border-[#0099D9] focus:outline-none focus:ring-1 focus:ring-[#0099D9]"
+                className="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-900 placeholder:text-gray-400 focus:border-[#0099D9] focus:ring-1 focus:ring-[#0099D9] focus:outline-none"
               />
               {errors.read_time_minutes && (
                 <p className="mt-1 text-sm text-red-600">{errors.read_time_minutes.message}</p>
@@ -316,7 +310,7 @@ export function AdminBlogEditPage() {
               </label>
               <select
                 {...register("status")}
-                className="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-900 focus:border-[#0099D9] focus:outline-none focus:ring-1 focus:ring-[#0099D9]"
+                className="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-900 focus:border-[#0099D9] focus:ring-1 focus:ring-[#0099D9] focus:outline-none"
               >
                 <option value="draft">Draft</option>
                 <option value="published">Published</option>
@@ -345,7 +339,7 @@ export function AdminBlogEditPage() {
                 {...register("cover_image_url")}
                 type="url"
                 placeholder="https://example.com/image.jpg"
-                className="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-900 placeholder:text-gray-400 focus:border-[#0099D9] focus:outline-none focus:ring-1 focus:ring-[#0099D9]"
+                className="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-900 placeholder:text-gray-400 focus:border-[#0099D9] focus:ring-1 focus:ring-[#0099D9] focus:outline-none"
               />
             </div>
           </div>

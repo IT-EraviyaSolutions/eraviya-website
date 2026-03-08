@@ -61,7 +61,7 @@ export function AdminLayout() {
             </Link>
             <button
               onClick={() => setSidebarOpen(false)}
-              className="lg:hidden text-gray-500 hover:text-gray-700"
+              className="text-gray-500 hover:text-gray-700 lg:hidden"
             >
               <X className="h-5 w-5" />
             </button>
@@ -79,9 +79,7 @@ export function AdminLayout() {
                   to={item.path}
                   onClick={() => setSidebarOpen(false)}
                   className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
-                    active
-                      ? "bg-[#0099D9]/10 text-[#0099D9]"
-                      : "text-gray-700 hover:bg-gray-100"
+                    active ? "bg-[#0099D9]/10 text-[#0099D9]" : "text-gray-700 hover:bg-gray-100"
                   }`}
                 >
                   <Icon className={`h-5 w-5 ${active ? "text-[#0099D9]" : "text-gray-400"}`} />
@@ -101,7 +99,9 @@ export function AdminLayout() {
                   </span>
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-sm font-medium text-gray-900">{user?.email || "Admin"}</span>
+                  <span className="text-sm font-medium text-gray-900">
+                    {user?.email || "Admin"}
+                  </span>
                   <span className="text-xs text-gray-500">Administrator</span>
                 </div>
               </div>

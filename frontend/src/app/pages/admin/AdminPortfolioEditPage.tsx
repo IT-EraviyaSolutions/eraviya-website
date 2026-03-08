@@ -28,7 +28,10 @@ const techCategoryOptions = [
 
 const projectFormSchema = z.object({
   title: z.string().min(1, "Title is required"),
-  slug: z.string().min(1, "Slug is required").regex(/^[a-z0-9-]+$/, "Slug must contain only lowercase letters, numbers, and hyphens"),
+  slug: z
+    .string()
+    .min(1, "Slug is required")
+    .regex(/^[a-z0-9-]+$/, "Slug must contain only lowercase letters, numbers, and hyphens"),
   industry: z.enum(industryOptions),
   tech_category: z.string().min(1, "Tech category is required"),
   band_gradient: z.string().default("linear-gradient(135deg, #0d1f5c, #0099D9)"),
@@ -36,31 +39,55 @@ const projectFormSchema = z.object({
   challenge: z.string().min(1, "Challenge is required"),
   solution: z.string().min(1, "Solution is required"),
   status: z.enum(["draft", "published"]),
-  metrics: z.array(z.object({
-    number: z.string().min(1),
-    label: z.string().min(1),
-  })).min(1, "At least one metric is required"),
-  results: z.array(z.object({
-    number: z.string().min(1),
-    label: z.string().min(1),
-  })).min(1, "At least one result is required"),
+  metrics: z
+    .array(
+      z.object({
+        number: z.string().min(1),
+        label: z.string().min(1),
+      })
+    )
+    .min(1, "At least one metric is required"),
+  results: z
+    .array(
+      z.object({
+        number: z.string().min(1),
+        label: z.string().min(1),
+      })
+    )
+    .min(1, "At least one result is required"),
   tech_stack: z.array(z.string()).min(1, "At least one technology is required"),
-  features: z.array(z.object({
-    icon_name: z.string().min(1),
-    title: z.string().min(1),
-    description: z.string().min(1),
-  })),
-  timeline: z.array(z.object({
-    phase: z.string().min(1),
-    duration: z.string().min(1),
-  })),
+  features: z.array(
+    z.object({
+      icon_name: z.string().min(1),
+      title: z.string().min(1),
+      description: z.string().min(1),
+    })
+  ),
+  timeline: z.array(
+    z.object({
+      phase: z.string().min(1),
+      duration: z.string().min(1),
+    })
+  ),
 })
 
 type ProjectFormValues = z.infer<typeof projectFormSchema>
 
 const iconOptions = [
-  "Download", "Brain", "GitBranch", "ShieldAlert", "Webhook", "Cpu", "Cloud",
-  "Zap", "Settings", "Database", "Globe", "Lock", "Users", "TrendingUp"
+  "Download",
+  "Brain",
+  "GitBranch",
+  "ShieldAlert",
+  "Webhook",
+  "Cpu",
+  "Cloud",
+  "Zap",
+  "Settings",
+  "Database",
+  "Globe",
+  "Lock",
+  "Users",
+  "TrendingUp",
 ]
 
 // TODO: Replace with actual API call
@@ -71,9 +98,12 @@ const mockProject = {
   industry: "Insurance" as const,
   tech_category: "AI Automation",
   band_gradient: "linear-gradient(135deg, #0d1f5c, #0099D9)",
-  description: "End-to-end AI platform triaging insurance claims, extracting key data, routing to adjusters — reducing processing time by 73%.",
-  challenge: "A major regional insurance provider was manually processing 12,000+ claims per month across a team of 40 adjusters. The process was slow, error-prone, and impossible to scale.",
-  solution: "We designed and deployed an end-to-end AI claims intelligence platform that automatically ingests incoming claims via email, portal, and API.",
+  description:
+    "End-to-end AI platform triaging insurance claims, extracting key data, routing to adjusters — reducing processing time by 73%.",
+  challenge:
+    "A major regional insurance provider was manually processing 12,000+ claims per month across a team of 40 adjusters. The process was slow, error-prone, and impossible to scale.",
+  solution:
+    "We designed and deployed an end-to-end AI claims intelligence platform that automatically ingests incoming claims via email, portal, and API.",
   status: "published" as const,
   metrics: [
     { number: "73%", label: "Faster Processing" },
@@ -87,10 +117,22 @@ const mockProject = {
   ],
   tech_stack: ["Python", "TensorFlow", "AWS Lambda", "PostgreSQL", "React", "REST APIs", "OpenAI"],
   features: [
-    { icon_name: "Download", title: "Automated Ingestion", description: "Multi-channel claim intake" },
+    {
+      icon_name: "Download",
+      title: "Automated Ingestion",
+      description: "Multi-channel claim intake",
+    },
     { icon_name: "Brain", title: "AI Data Extraction", description: "NLP-powered data parsing" },
-    { icon_name: "GitBranch", title: "Smart Routing", description: "Intelligent adjuster assignment" },
-    { icon_name: "ShieldAlert", title: "Anomaly Detection", description: "Fraud pattern recognition" },
+    {
+      icon_name: "GitBranch",
+      title: "Smart Routing",
+      description: "Intelligent adjuster assignment",
+    },
+    {
+      icon_name: "ShieldAlert",
+      title: "Anomaly Detection",
+      description: "Fraud pattern recognition",
+    },
   ],
   timeline: [
     { phase: "Discovery", duration: "Week 1-2" },
@@ -292,11 +334,9 @@ export function AdminPortfolioEditPage() {
                 {...register("title")}
                 type="text"
                 placeholder="e.g., Automated Claims Intelligence Platform"
-                className="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-900 placeholder:text-gray-400 focus:border-[#0099D9] focus:outline-none focus:ring-1 focus:ring-[#0099D9]"
+                className="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-900 placeholder:text-gray-400 focus:border-[#0099D9] focus:ring-1 focus:ring-[#0099D9] focus:outline-none"
               />
-              {errors.title && (
-                <p className="mt-1 text-sm text-red-600">{errors.title.message}</p>
-              )}
+              {errors.title && <p className="mt-1 text-sm text-red-600">{errors.title.message}</p>}
             </div>
 
             {/* Slug */}
@@ -321,12 +361,10 @@ export function AdminPortfolioEditPage() {
                   {...register("slug")}
                   type="text"
                   placeholder="project-url-slug"
-                  className="flex-1 rounded-l-none rounded-r-lg border-none px-4 py-2.5 text-gray-900 placeholder:text-gray-400 focus:border-[#0099D9] focus:outline-none focus:ring-1 focus:ring-[#0099D9]"
+                  className="flex-1 rounded-l-none rounded-r-lg border-none px-4 py-2.5 text-gray-900 placeholder:text-gray-400 focus:border-[#0099D9] focus:ring-1 focus:ring-[#0099D9] focus:outline-none"
                 />
               </div>
-              {errors.slug && (
-                <p className="mt-1 text-sm text-red-600">{errors.slug.message}</p>
-              )}
+              {errors.slug && <p className="mt-1 text-sm text-red-600">{errors.slug.message}</p>}
             </div>
 
             {/* Industry */}
@@ -336,7 +374,7 @@ export function AdminPortfolioEditPage() {
               </label>
               <select
                 {...register("industry")}
-                className="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-900 focus:border-[#0099D9] focus:outline-none focus:ring-1 focus:ring-[#0099D9]"
+                className="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-900 focus:border-[#0099D9] focus:ring-1 focus:ring-[#0099D9] focus:outline-none"
               >
                 {industryOptions.map((industry) => (
                   <option key={industry} value={industry}>
@@ -358,7 +396,7 @@ export function AdminPortfolioEditPage() {
                 {...register("tech_category")}
                 type="text"
                 placeholder="e.g., AI Automation"
-                className="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-900 placeholder:text-gray-400 focus:border-[#0099D9] focus:outline-none focus:ring-1 focus:ring-[#0099D9]"
+                className="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-900 placeholder:text-gray-400 focus:border-[#0099D9] focus:ring-1 focus:ring-[#0099D9] focus:outline-none"
               />
               {errors.tech_category && (
                 <p className="mt-1 text-sm text-red-600">{errors.tech_category.message}</p>
@@ -386,10 +424,7 @@ export function AdminPortfolioEditPage() {
                       value={gradient}
                       className="sr-only"
                     />
-                    <div
-                      className="h-8 w-8 rounded"
-                      style={{ background: gradient }}
-                    />
+                    <div className="h-8 w-8 rounded" style={{ background: gradient }} />
                   </label>
                 ))}
               </div>
@@ -404,7 +439,7 @@ export function AdminPortfolioEditPage() {
                 {...register("description")}
                 rows={2}
                 placeholder="Brief project summary for listing cards..."
-                className="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-900 placeholder:text-gray-400 focus:border-[#0099D9] focus:outline-none focus:ring-1 focus:ring-[#0099D9] resize-y"
+                className="w-full resize-y rounded-lg border border-gray-300 px-4 py-2.5 text-gray-900 placeholder:text-gray-400 focus:border-[#0099D9] focus:ring-1 focus:ring-[#0099D9] focus:outline-none"
               />
               {errors.description && (
                 <p className="mt-1 text-sm text-red-600">{errors.description.message}</p>
@@ -427,7 +462,7 @@ export function AdminPortfolioEditPage() {
                 {...register("challenge")}
                 rows={4}
                 placeholder="What problem did the client need to solve?"
-                className="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-900 placeholder:text-gray-400 focus:border-[#0099D9] focus:outline-none focus:ring-1 focus:ring-[#0099D9] resize-y"
+                className="w-full resize-y rounded-lg border border-gray-300 px-4 py-2.5 text-gray-900 placeholder:text-gray-400 focus:border-[#0099D9] focus:ring-1 focus:ring-[#0099D9] focus:outline-none"
               />
               {errors.challenge && (
                 <p className="mt-1 text-sm text-red-600">{errors.challenge.message}</p>
@@ -443,7 +478,7 @@ export function AdminPortfolioEditPage() {
                 {...register("solution")}
                 rows={4}
                 placeholder="What did you build and how did it solve the problem?"
-                className="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-900 placeholder:text-gray-400 focus:border-[#0099D9] focus:outline-none focus:ring-1 focus:ring-[#0099D9] resize-y"
+                className="w-full resize-y rounded-lg border border-gray-300 px-4 py-2.5 text-gray-900 placeholder:text-gray-400 focus:border-[#0099D9] focus:ring-1 focus:ring-[#0099D9] focus:outline-none"
               />
               {errors.solution && (
                 <p className="mt-1 text-sm text-red-600">{errors.solution.message}</p>
@@ -474,7 +509,7 @@ export function AdminPortfolioEditPage() {
                     {...register(`metrics.${index}.number`)}
                     type="text"
                     placeholder="e.g., 73%"
-                    className="w-full rounded-lg border border-gray-300 px-4 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#0099D9] focus:outline-none focus:ring-1 focus:ring-[#0099D9]"
+                    className="w-full rounded-lg border border-gray-300 px-4 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#0099D9] focus:ring-1 focus:ring-[#0099D9] focus:outline-none"
                   />
                 </div>
                 <div className="flex-1">
@@ -482,7 +517,7 @@ export function AdminPortfolioEditPage() {
                     {...register(`metrics.${index}.label`)}
                     type="text"
                     placeholder="e.g., Faster Processing"
-                    className="w-full rounded-lg border border-gray-300 px-4 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#0099D9] focus:outline-none focus:ring-1 focus:ring-[#0099D9]"
+                    className="w-full rounded-lg border border-gray-300 px-4 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#0099D9] focus:ring-1 focus:ring-[#0099D9] focus:outline-none"
                   />
                 </div>
                 {metricFields.length > 1 && (
@@ -497,9 +532,7 @@ export function AdminPortfolioEditPage() {
               </div>
             ))}
           </div>
-          {errors.metrics && (
-            <p className="mt-2 text-sm text-red-600">{errors.metrics.message}</p>
-          )}
+          {errors.metrics && <p className="mt-2 text-sm text-red-600">{errors.metrics.message}</p>}
         </div>
 
         {/* Results */}
@@ -523,19 +556,19 @@ export function AdminPortfolioEditPage() {
                   {...register(`results.${index}.number`)}
                   type="text"
                   placeholder="e.g., $650K"
-                  className="mb-2 w-full rounded-lg border border-gray-300 px-4 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#0099D9] focus:outline-none focus:ring-1 focus:ring-[#0099D9]"
+                  className="mb-2 w-full rounded-lg border border-gray-300 px-4 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#0099D9] focus:ring-1 focus:ring-[#0099D9] focus:outline-none"
                 />
                 <input
                   {...register(`results.${index}.label`)}
                   type="text"
                   placeholder="Label"
-                  className="w-full rounded-lg border border-gray-300 px-4 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#0099D9] focus:outline-none focus:ring-1 focus:ring-[#0099D9]"
+                  className="w-full rounded-lg border border-gray-300 px-4 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#0099D9] focus:ring-1 focus:ring-[#0099D9] focus:outline-none"
                 />
                 {resultFields.length > 1 && (
                   <button
                     type="button"
                     onClick={() => removeResult(index)}
-                    className="absolute right-2 top-2 rounded p-1 text-gray-400 hover:bg-red-50 hover:text-red-600"
+                    className="absolute top-2 right-2 rounded p-1 text-gray-400 hover:bg-red-50 hover:text-red-600"
                   >
                     <X className="h-3 w-3" />
                   </button>
@@ -543,9 +576,7 @@ export function AdminPortfolioEditPage() {
               </div>
             ))}
           </div>
-          {errors.results && (
-            <p className="mt-2 text-sm text-red-600">{errors.results.message}</p>
-          )}
+          {errors.results && <p className="mt-2 text-sm text-red-600">{errors.results.message}</p>}
         </div>
 
         {/* Tech Stack */}
@@ -569,7 +600,7 @@ export function AdminPortfolioEditPage() {
                   {...register(`tech_stack.${index}`)}
                   type="text"
                   placeholder="e.g., Python"
-                  className="w-32 rounded-lg border border-gray-300 px-3 py-1.5 text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#0099D9] focus:outline-none focus:ring-1 focus:ring-[#0099D9]"
+                  className="w-32 rounded-lg border border-gray-300 px-3 py-1.5 text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#0099D9] focus:ring-1 focus:ring-[#0099D9] focus:outline-none"
                 />
                 {techStackFields.length > 1 && (
                   <button
@@ -604,10 +635,13 @@ export function AdminPortfolioEditPage() {
 
           <div className="space-y-4">
             {featureFields.map((field, index) => (
-              <div key={field.id} className="grid gap-3 rounded-lg border border-gray-200 p-4 sm:grid-cols-[auto_1fr_auto]">
+              <div
+                key={field.id}
+                className="grid gap-3 rounded-lg border border-gray-200 p-4 sm:grid-cols-[auto_1fr_auto]"
+              >
                 <select
                   {...register(`features.${index}.icon_name`)}
-                  className="h-10 rounded-lg border border-gray-300 px-3 text-sm text-gray-900 focus:border-[#0099D9] focus:outline-none focus:ring-1 focus:ring-[#0099D9]"
+                  className="h-10 rounded-lg border border-gray-300 px-3 text-sm text-gray-900 focus:border-[#0099D9] focus:ring-1 focus:ring-[#0099D9] focus:outline-none"
                 >
                   {iconOptions.map((icon) => (
                     <option key={icon} value={icon}>
@@ -620,13 +654,13 @@ export function AdminPortfolioEditPage() {
                     {...register(`features.${index}.title`)}
                     type="text"
                     placeholder="Feature title"
-                    className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#0099D9] focus:outline-none focus:ring-1 focus:ring-[#0099D9]"
+                    className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#0099D9] focus:ring-1 focus:ring-[#0099D9] focus:outline-none"
                   />
                   <input
                     {...register(`features.${index}.description`)}
                     type="text"
                     placeholder="Short description"
-                    className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#0099D9] focus:outline-none focus:ring-1 focus:ring-[#0099D9]"
+                    className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#0099D9] focus:ring-1 focus:ring-[#0099D9] focus:outline-none"
                   />
                 </div>
                 {featureFields.length > 1 && (
@@ -665,7 +699,7 @@ export function AdminPortfolioEditPage() {
                     {...register(`timeline.${index}.phase`)}
                     type="text"
                     placeholder="Phase (e.g., Discovery)"
-                    className="w-full rounded-lg border border-gray-300 px-4 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#0099D9] focus:outline-none focus:ring-1 focus:ring-[#0099D9]"
+                    className="w-full rounded-lg border border-gray-300 px-4 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#0099D9] focus:ring-1 focus:ring-[#0099D9] focus:outline-none"
                   />
                 </div>
                 <div className="sm:col-span-1">
@@ -673,7 +707,7 @@ export function AdminPortfolioEditPage() {
                     {...register(`timeline.${index}.duration`)}
                     type="text"
                     placeholder="Duration (e.g., Week 1-2)"
-                    className="w-full rounded-lg border border-gray-300 px-4 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#0099D9] focus:outline-none focus:ring-1 focus:ring-[#0099D9]"
+                    className="w-full rounded-lg border border-gray-300 px-4 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#0099D9] focus:ring-1 focus:ring-[#0099D9] focus:outline-none"
                   />
                 </div>
                 <div className="flex items-center sm:col-span-1">
@@ -702,7 +736,7 @@ export function AdminPortfolioEditPage() {
             </label>
             <select
               {...register("status")}
-              className="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-900 focus:border-[#0099D9] focus:outline-none focus:ring-1 focus:ring-[#0099D9]"
+              className="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-900 focus:border-[#0099D9] focus:ring-1 focus:ring-[#0099D9] focus:outline-none"
             >
               <option value="draft">Draft</option>
               <option value="published">Published</option>

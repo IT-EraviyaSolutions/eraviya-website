@@ -90,10 +90,7 @@ export interface ApiResponse<T = any> {
   message?: string
 }
 
-export async function apiRequest<T = any>(
-  endpoint: string,
-  options: RequestInit = {}
-): Promise<T> {
+export async function apiRequest<T = any>(endpoint: string, options: RequestInit = {}): Promise<T> {
   const token = authStorage.getToken()
 
   const headers: HeadersInit = {
