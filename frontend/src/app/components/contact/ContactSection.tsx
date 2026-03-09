@@ -1,7 +1,10 @@
-import { Mail, Globe, Clock, Linkedin, Twitter, Github } from "lucide-react"
+import { Mail, Globe, Clock, Linkedin, Github, Instagram, ArrowRight } from "lucide-react"
 import { ContactForm } from "./ContactForm"
+import { useBreakpoint } from "@/app/hooks/useBreakpoint"
 
 export function ContactSection() {
+  const bp = useBreakpoint()
+
   return (
     <section id="contact-form" className="z-[1] bg-white/60 px-[7%] pt-20 pb-[110px]">
       <div className="mx-auto max-w-7xl px-4 lg:px-8">
@@ -26,7 +29,7 @@ export function ContactSection() {
                     SEND A MESSAGE
                   </p>
                   <p className="text-secondary font-sans text-[15px] font-medium">
-                    hello@eraviya.com
+                    info@eraviyasolutions.com
                   </p>
                 </div>
               </div>
@@ -61,33 +64,87 @@ export function ContactSection() {
             </div>
 
             {/* Calendar Placeholder */}
-            <div className="border-border mb-6 rounded-[16px] border border-dashed bg-white px-8 py-8 text-center">
-              <h4 className="font-heading text-secondary mb-2 text-[18px] font-bold">
-                Or Book a Call Directly
-              </h4>
-              <p className="text-muted-foreground mb-5 font-sans text-[14px]">
-                Schedule a free 30-minute discovery call.
-              </p>
-              <button className="border-primary text-primary cursor-pointer rounded-[10px] border bg-transparent px-7 py-3 font-sans text-[14px] font-semibold">
-                Book a Meeting →
+            <div className="border-border mb-6 flex items-center gap-4 rounded-[16px] border bg-[#F5F8FF] px-6 py-5">
+              <div className="bg-primary/[0.10] flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-[12px]">
+                <Clock className="text-primary h-5 w-5" />
+              </div>
+              <div className="flex-1">
+                <p className="text-muted-foreground font-[Space_Grotesk,sans-serif] text-[10px] font-semibold tracking-[2px] uppercase">
+                  SCHEDULE A CALL
+                </p>
+                <p className="text-secondary font-sans text-[15px] font-medium">
+                  Free 30-minute discovery call
+                </p>
+              </div>
+              <button className="border-primary text-primary hover:bg-primary group flex cursor-pointer items-center gap-1 rounded-[10px] border bg-transparent px-5 py-2 font-sans text-[13px] font-semibold transition-all duration-[250ms] ease-out hover:text-white">
+                Book
+                <ArrowRight
+                  size={16}
+                  className="transition-transform duration-[250ms] ease-out group-hover:translate-x-1"
+                />
               </button>
             </div>
 
             {/* Social Links */}
-            <div>
-              <p className="text-muted-foreground mb-3 font-[Space_Grotesk,sans-serif] text-[10px] font-semibold tracking-[2px] uppercase">
+            <div className="border-border rounded-[16px] border bg-[#F5F8FF] px-6 py-5">
+              <p className="text-muted-foreground mb-4 font-[Space_Grotesk,sans-serif] text-[10px] font-semibold tracking-[2px] uppercase">
                 FOLLOW US
               </p>
-              <div className="flex gap-3">
-                <button className="border-border flex h-10 w-10 cursor-pointer items-center justify-center rounded-[10px] border bg-[#F5F8FF]">
-                  <Linkedin className="text-muted-foreground h-[18px] w-[18px]" />
-                </button>
-                <button className="border-border flex h-10 w-10 cursor-pointer items-center justify-center rounded-[10px] border bg-[#F5F8FF]">
-                  <Twitter className="text-muted-foreground h-[18px] w-[18px]" />
-                </button>
-                <button className="border-border flex h-10 w-10 cursor-pointer items-center justify-center rounded-[10px] border bg-[#F5F8FF]">
-                  <Github className="text-muted-foreground h-[18px] w-[18px]" />
-                </button>
+              <div className={`flex gap-2 ${bp === "mobile" ? "justify-center" : "justify-start"}`}>
+                {[
+                  {
+                    icon: <Linkedin size={18} />,
+                    label: "LinkedIn",
+                    href: "https://www.linkedin.com/company/eraviya-solutions",
+                    color: "#0077B5",
+                  },
+                  {
+                    icon: <Instagram size={18} />,
+                    label: "Instagram",
+                    href: "https://instagram.com/eraviyasolutions",
+                    color: "#0077B5",
+                  },
+                  {
+                    icon: <Github size={18} />,
+                    label: "GitHub",
+                    href: "https://github.com/Eraviya-Solutions",
+                    color: "#0077B5",
+                  },
+                  {
+                    icon: <Mail size={18} />,
+                    label: "Email",
+                    href: "mailto:info@eraviyasolutions.com",
+                    color: "#0077B5",
+                  },
+                ].map(({ icon, label, href, color }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target={label === "Email" ? "_self" : "_blank"}
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    className="group border-primary/10 bg-primary/5 text-primary relative flex h-10 w-10 cursor-pointer items-center justify-center rounded-[12px] border no-underline transition-all duration-[300ms] ease-out hover:-translate-y-[-3px] hover:scale-105"
+                    // Brand-specific hover effects
+                    onMouseEnter={(e) => {
+                      const el = e.currentTarget
+                      el.style.background = color
+                      el.style.borderColor = "transparent"
+                      el.style.boxShadow = `0 8px 24px ${color}59, 0 4px 12px ${color}33`
+                      const svg = el.querySelector("svg")
+                      if (svg) svg.style.color = "#FFFFFF"
+                    }}
+                    onMouseLeave={(e) => {
+                      const el = e.currentTarget
+                      el.style.background = ""
+                      el.style.borderColor = ""
+                      el.style.boxShadow = ""
+                      const svg = el.querySelector("svg")
+                      if (svg) svg.style.color = ""
+                    }}
+                  >
+                    {icon}
+                  </a>
+                ))}
               </div>
             </div>
           </div>
