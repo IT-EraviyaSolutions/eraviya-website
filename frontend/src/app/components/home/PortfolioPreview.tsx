@@ -282,7 +282,7 @@ export function PortfolioPreview() {
 
         {/* Project Cards Grid */}
         <div
-          className={`mx-auto mb-12 max-w-[1200px] gap-6 ${
+          className={`mx-auto mb-12 max-w-[900px] gap-6 ${
             breakpoint === "mobile" ? "flex flex-col" : "grid"
           }`}
           // Inline style required: non-standard grid column ratio (1.2fr)

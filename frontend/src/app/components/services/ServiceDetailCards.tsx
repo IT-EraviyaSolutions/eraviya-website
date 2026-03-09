@@ -462,7 +462,7 @@ export function ServiceDetailCards() {
       </style>
 
       <section className="z-[1] bg-white/60 px-[7%] py-[110px]">
-        <div className="mx-auto max-w-[1100px]">
+        <div className="mx-auto max-w-[900px]">
           {/* Section Header */}
           <div className="mb-20 text-center">
             <p className="text-primary mb-4 font-[Space_Grotesk,sans-serif] text-[12px] font-semibold tracking-[4px] uppercase">

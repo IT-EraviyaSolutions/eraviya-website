@@ -47,24 +47,13 @@ function ServiceCard({ service, index }: { service: (typeof services)[0]; index:
   const Icon = service.icon
 
   return (
-    <Link
-      to={`/services#service-${service.id}`}
-      className="block no-underline"
-      style={{ textDecoration: "none" }}
-    >
+    <Link to={`/services#service-${service.id}`} className="block no-underline">
       <motion.div
-        className="relative cursor-pointer"
-        // Inline styles required: dynamic shadow and border based on isHovered state
-        style={{
-          background: "#FFFFFF",
-          border: isHovered ? "1px solid rgba(0, 153, 217, 0.40)" : "1px solid #E2E8F5",
-          borderRadius: "24px",
-          overflow: "hidden",
-          boxShadow: isHovered
-            ? "0 24px 60px rgba(0, 153, 217, 0.16), 0 8px 24px rgba(27, 42, 107, 0.08)"
-            : "0 2px 16px rgba(27, 42, 107, 0.06)",
-          transition: "all 320ms cubic-bezier(0.25, 0.46, 0.45, 0.94)",
-        }}
+        className={`relative cursor-pointer overflow-hidden rounded-[24px] bg-white transition-all duration-[320ms] [transition-timing-function:cubic-bezier(0.25,0.46,0.45,0.94)] ${
+          isHovered
+            ? "border border-[rgba(0,153,217,0.40)] shadow-[0_24px_60px_rgba(0,153,217,0.16),0_8px_24px_rgba(27,42,107,0.08)]"
+            : "border border-[#E2E8F5] shadow-[0_2px_16px_rgba(27,42,107,0.06)]"
+        }`}
         initial={{ opacity: 0, y: 40 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-50px" }}
@@ -217,7 +206,7 @@ export function Services() {
   return (
     <section
       id="services"
-      className="relative z-[1] overflow-hidden bg-white/60 px-[7%] py-[110px]"
+      className="relative z-[1] overflow-hidden bg-white/60 px-4 py-16 md:px-[7%] md:py-[110px]"
     >
       <div className="relative mx-auto max-w-[1280px]" style={{ zIndex: 1 }}>
         {/* Section Header */}
@@ -268,7 +257,7 @@ export function Services() {
         </motion.div>
 
         {/* Service Cards Grid */}
-        <div className="mx-auto grid max-w-[1100px] grid-cols-1 gap-7 md:grid-cols-2">
+        <div className="mx-auto grid w-full max-w-[340px] grid-cols-1 gap-9 md:max-w-[700px] md:grid-cols-2 lg:max-w-[900px]">
           {services.map((service, idx) => (
             <ServiceCard key={service.title} service={service} index={idx} />
           ))}

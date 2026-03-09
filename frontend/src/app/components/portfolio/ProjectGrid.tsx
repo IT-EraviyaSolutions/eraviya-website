@@ -252,14 +252,19 @@ export function ProjectGrid({ activeFilter = "all" }: ProjectGridProps) {
                 ? "1fr"
                 : bp === "tablet"
                   ? "repeat(2, 1fr)"
-                  : "repeat(auto-fit, minmax(360px, 1fr))",
-            maxWidth: bp === "mobile" ? "100%" : "1280px",
+                  : "repeat(auto-fit, minmax(300px, 1fr))",
+            maxWidth: bp === "mobile" ? "100%" : bp === "tablet" ? "600px" : "900px",
             margin: "0 auto",
             overflow: bp === "mobile" ? "hidden" : "visible",
           }}
         >
           {filteredProjects.map((project) => (
-            <div key={project.slug} id={`project-${project.slug}`}>
+            <div
+              key={project.slug}
+              id={`project-${project.slug}`}
+              className="mx-auto w-full"
+              style={{ maxWidth: bp === "mobile" ? "340px" : "100%" }}
+            >
               <ProjectCard project={project} />
             </div>
           ))}
