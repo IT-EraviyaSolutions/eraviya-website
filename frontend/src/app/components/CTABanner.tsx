@@ -32,7 +32,7 @@ export function CTABanner() {
 
           @keyframes shimmer {
             0%   { transform: translateX(-100%); }
-            100% { transform: translateX(400%); }
+            100% { transform: translateX(100%); }
           }
 
           @keyframes cardFloat1 {
@@ -268,10 +268,10 @@ export function CTABanner() {
               {/* Shimmer sweep element */}
               {/* Shimmer gradient kept inline - custom shimmer effect */}
               <span
-                className="shimmer pointer-events-none absolute top-0 left-0 h-full w-10"
+                className="shimmer pointer-events-none absolute top-0 left-0 h-full w-full"
                 style={{
                   background:
-                    "linear-gradient(90deg, transparent, rgba(255,255,255,0.40), transparent)",
+                    "linear-gradient(90deg, transparent 0%, transparent 40%, rgba(255,255,255,0.40) 50%, transparent 60%, transparent 100%)",
                   transform: "translateX(-100%)",
                 }}
               />
