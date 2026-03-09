@@ -189,7 +189,7 @@ export function ArticleGrid({ searchQuery = "" }: ArticleGridProps) {
     : articles
 
   return (
-    <section className="bg-[rgba(255, 255, 255, 0.60)] px-[7%] py-[110px]">
+    <section className="z-[1] bg-white/60 px-[7%] py-[110px]">
       <div className="mx-auto grid max-w-[1280px] grid-cols-[repeat(auto-fit,minmax(340px,1fr))] items-stretch gap-6">
         {filteredArticles.map((article) => (
           <ArticleCard key={article.slug} article={article} />

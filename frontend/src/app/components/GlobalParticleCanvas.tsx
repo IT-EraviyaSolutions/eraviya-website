@@ -24,7 +24,7 @@ interface Dot {
 const RINGS = 8
 const RING_SPACING = 48
 const RING_OFFSET = 36
-const RIPPLE_SPEED = 0.012
+const RIPPLE_SPEED = 0.005
 const RIPPLE_AMP = 12
 const BLOOM_SPEED = 3.8
 const HOME_PULL = 0.028

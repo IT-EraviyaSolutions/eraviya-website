@@ -278,14 +278,7 @@ export function HowWeWork() {
 
   // Desktop only: Horizontal scroll animation (min-width: 1024px)
   return (
-    <section
-      ref={containerRef}
-      style={{
-        background: "rgba(255, 255, 255, 0.60)",
-        height: "400vh",
-        position: "relative",
-      }}
-    >
+    <section ref={containerRef} className="relative z-[1] h-[400vh] bg-white/60">
       {/* Sticky container for horizontal scroll */}
       <div
         style={{

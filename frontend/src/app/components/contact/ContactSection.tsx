@@ -3,7 +3,7 @@ import { ContactForm } from "./ContactForm"
 
 export function ContactSection() {
   return (
-    <section id="contact-form" className="bg-[rgba(255, 255, 255, 0.60)] px-[7%] pt-20 pb-[110px]">
+    <section id="contact-form" className="z-[1] bg-white/60 px-[7%] pt-20 pb-[110px]">
       <div className="mx-auto max-w-7xl px-4 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-5">
           {/* LEFT - Form */}

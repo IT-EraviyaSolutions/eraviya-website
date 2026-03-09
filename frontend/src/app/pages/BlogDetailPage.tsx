@@ -218,8 +218,8 @@ export function BlogDetailPage() {
       </section>
 
       {/* Article Body */}
-      <section className="px-[7%] py-16">
-        <div className="mx-auto max-w-[720px]">
+      <section className="z-[1] bg-white/60 px-[7%] py-16">
+        <div className="mx-auto max-w-[720px] bg-white">
           <h2
             style={{
               fontFamily: "Plus Jakarta Sans, sans-serif",

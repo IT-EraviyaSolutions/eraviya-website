@@ -8,7 +8,7 @@ export function FeaturedPost() {
   return (
     // Inline styles required: responsive padding based on breakpoint
     <section
-      className="bg-[rgba(255, 255, 255, 0.60)]"
+      className="z-[1] bg-white/60"
       style={{
         padding: bp === "mobile" ? "52px 20px" : "80px 7% 40px",
       }}
@@ -59,7 +59,7 @@ export function FeaturedPost() {
         {/* Content */}
         {/* Inline styles required: responsive padding and border radius */}
         <div
-          className="w-full"
+          className="w-full bg-white"
           style={{
             padding: bp === "mobile" ? "28px 20px" : "0",
             borderRadius: bp === "mobile" ? "0 0 16px 16px" : "0",

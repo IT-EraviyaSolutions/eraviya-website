@@ -38,12 +38,7 @@ export function FAQSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(null)
 
   return (
-    <section
-      style={{
-        background: "rgba(255, 255, 255, 0.60)",
-        padding: "80px 7% 110px",
-      }}
-    >
+    <section className="z-[1] bg-white/60 px-[7%] pt-[80px] pb-[110px]">
       <div className="mx-auto max-w-[800px]">
         {/* Section Header */}
         <div className="mb-12 text-center">

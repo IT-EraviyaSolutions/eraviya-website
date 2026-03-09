@@ -253,7 +253,7 @@ export function PortfolioDetailPage() {
       </section>
 
       {/* Content Body */}
-      <section className="px-[7%] py-20">
+      <section className="z-[1] bg-white/60 px-[7%] py-20">
         <div className="mx-auto max-w-[900px]">
           {/* The Challenge */}
           <div className="mb-16">

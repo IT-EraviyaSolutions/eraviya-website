@@ -236,7 +236,7 @@ export function ProjectGrid({ activeFilter = "all" }: ProjectGridProps) {
     <>
       {/* Inline styles required: responsive padding and overflow based on breakpoint */}
       <section
-        className="bg-[rgba(255, 255, 255, 0.60)]"
+        className="z-[1] bg-white/60"
         style={{
           padding: bp === "mobile" ? "52px 20px" : "60px 7% 110px",
           overflowX: bp === "mobile" ? "hidden" : "visible",

@@ -217,15 +217,7 @@ export function Services() {
   return (
     <section
       id="services"
-      className="relative overflow-hidden"
-      style={{
-        zIndex: 1,
-        background: "rgba(255, 255, 255, 0.60)",
-        paddingTop: "110px",
-        paddingBottom: "110px",
-        paddingLeft: "7%",
-        paddingRight: "7%",
-      }}
+      className="relative z-[1] overflow-hidden bg-white/60 px-[7%] py-[110px]"
     >
       <div className="relative mx-auto max-w-[1280px]" style={{ zIndex: 1 }}>
         {/* Section Header */}

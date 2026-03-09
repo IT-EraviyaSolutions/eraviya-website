@@ -13,12 +13,7 @@ export function IndustriesStrip() {
   const navigate = useNavigate()
 
   return (
-    <section
-      style={{
-        background: "rgba(255, 255, 255, 0.60)",
-        padding: "80px 7%",
-      }}
-    >
+    <section className="z-[1] bg-white/60 px-[7%] py-[80px]">
       <div className="mx-auto max-w-[900px]">
         {/* Heading */}
         <h2
