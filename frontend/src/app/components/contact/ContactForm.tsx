@@ -1,4 +1,4 @@
-import { Send } from "lucide-react"
+import { ArrowRight, Send } from "lucide-react"
 import { useState, useRef, useCallback } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
@@ -204,9 +204,19 @@ export function ContactForm() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="mt-2 w-full rounded-xl border-none bg-gradient-to-br from-[#0099D9] to-[#1B2A6B] py-4 font-sans text-base font-semibold text-white hover:cursor-pointer disabled:cursor-not-allowed disabled:opacity-70"
+            className="group mt-2 w-full rounded-xl border-none bg-gradient-to-br from-[#0099D9] to-[#1B2A6B] py-4 font-sans text-base font-semibold text-white hover:cursor-pointer disabled:cursor-not-allowed disabled:opacity-70"
           >
-            {isSubmitting ? "Sending..." : "Send Message →"}
+            {isSubmitting ? (
+              "Sending..."
+            ) : (
+              <span className="flex items-center justify-center gap-2">
+                Send Message
+                <ArrowRight
+                  size={16}
+                  className="transition-transform duration-[250ms] ease-out group-hover:translate-x-1"
+                />
+              </span>
+            )}
           </button>
 
           <p className="mt-3 text-center font-sans text-xs text-[#6B7A99]">

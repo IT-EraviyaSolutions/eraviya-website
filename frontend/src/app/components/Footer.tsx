@@ -1,6 +1,6 @@
 import darkLogo from "@/assets/eraviya-logo-white.webp"
 import letterMarkLogo from "@/assets/eraviyaLogoLetterMark.webp"
-import { Clock, Github, Linkedin, Mail, MapPin, Phone, Twitter } from "lucide-react"
+import { Clock, Github, Linkedin, Mail, MapPin, Phone, Instagram } from "lucide-react"
 import { Link } from "react-router-dom"
 import { useBreakpoint } from "../hooks/useBreakpoint"
 
@@ -121,15 +121,34 @@ export function Footer() {
               {/* Social Icons */}
               <div className={`flex gap-2 ${bp === "mobile" ? "justify-center" : "justify-start"}`}>
                 {[
-                  { icon: <Linkedin size={16} />, label: "LinkedIn" },
-                  { icon: <Twitter size={16} />, label: "Twitter" },
-                  { icon: <Github size={16} />, label: "GitHub" },
-                  { icon: <Mail size={16} />, label: "Email" },
-                ].map(({ icon, label }) => (
-                  <button
+                  {
+                    icon: <Linkedin size={16} />,
+                    label: "LinkedIn",
+                    href: "https://www.linkedin.com/company/eraviya-solutions",
+                  },
+                  {
+                    icon: <Instagram size={16} />,
+                    label: "Instagram",
+                    href: "https://instagram.com/eraviyasolutions",
+                  },
+                  {
+                    icon: <Github size={16} />,
+                    label: "GitHub",
+                    href: "https://github.com/Eraviya-Solutions",
+                  },
+                  {
+                    icon: <Mail size={16} />,
+                    label: "Email",
+                    href: "mailto:info@eraviyasolutions.com",
+                  },
+                ].map(({ icon, label, href }) => (
+                  <a
                     key={label}
+                    href={href}
+                    target={label === "Email" ? "_self" : "_blank"}
+                    rel="noopener noreferrer"
                     aria-label={label}
-                    className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-white/[0.10] bg-white/[0.06] text-white/50 transition-all duration-[250ms] ease-out hover:-translate-y-[-2px]"
+                    className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-white/[0.10] bg-white/[0.06] text-white/50 no-underline transition-all duration-[250ms] ease-out hover:-translate-y-[-2px]"
                     // Dynamic hover effects kept inline - complex state changes
                     onMouseEnter={(e) => {
                       const el = e.currentTarget
@@ -147,7 +166,7 @@ export function Footer() {
                     }}
                   >
                     {icon}
-                  </button>
+                  </a>
                 ))}
               </div>
             </div>
