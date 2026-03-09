@@ -1,7 +1,7 @@
-import { useParams, Link } from "react-router-dom"
-import { CTABanner } from "../components/CTABanner"
 import { ArrowLeft } from "lucide-react"
 import { motion } from "motion/react"
+import { Link, useParams } from "react-router-dom"
+import { CTABanner } from "../components/CTABanner"
 
 export function BlogDetailPage() {
   const { slug } = useParams()
@@ -19,201 +19,104 @@ export function BlogDetailPage() {
 
   const article = articleData[slug || ""] || articleData["ai-projects-fail"]
 
+  // Blog-specific gradient
+  const blogGradient = "linear-gradient(135deg, #0d1f5c, #0099D9)"
+
   return (
     <>
-      {/* Article Header */}
+      {/* Hero Section */}
       <section
-        className="min-h-screen px-[7%] pt-[108px] pb-20 md:pt-[120px] lg:pt-[92px]"
-        style={{
-          background: "#F5F8FF",
-          backgroundImage:
-            "radial-gradient(circle at 20% 50%, rgba(0,153,217,0.04) 0%, transparent 50%), radial-gradient(circle at 80% 20%, rgba(27,42,107,0.03) 0%, transparent 50%)",
-          display: "flex",
-          alignItems: "center",
-        }}
+        className="relative h-screen w-full overflow-hidden"
+        style={{ background: blogGradient }}
       >
-        <div className="mx-auto w-full max-w-[800px]">
-          {/* Prominent Back Button */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-          >
-            <Link
-              to="/blog"
-              className="mb-6 inline-flex items-center transition-all duration-250"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "8px",
-                padding: "10px 20px",
-                background: "#FFFFFF",
-                border: "1.5px solid #E2E8F5",
-                borderRadius: "10px",
-                cursor: "pointer",
-                textDecoration: "none",
-                boxShadow: "0 2px 8px rgba(27, 42, 107, 0.08)",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.background = "#F5F8FF"
-                e.currentTarget.style.borderColor = "#0099D9"
-                e.currentTarget.style.transform = "translateX(-3px)"
-                e.currentTarget.style.boxShadow = "0 4px 16px rgba(0, 153, 217, 0.15)"
-                const icon = e.currentTarget.querySelector("svg")
-                const text = e.currentTarget.querySelector("span")
-                if (icon) (icon as HTMLElement).style.color = "#0099D9"
-                if (text) (text as HTMLElement).style.color = "#0099D9"
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.background = "#FFFFFF"
-                e.currentTarget.style.borderColor = "#E2E8F5"
-                e.currentTarget.style.transform = "translateX(0)"
-                e.currentTarget.style.boxShadow = "0 2px 8px rgba(27, 42, 107, 0.08)"
-                const icon = e.currentTarget.querySelector("svg")
-                const text = e.currentTarget.querySelector("span")
-                if (icon) (icon as HTMLElement).style.color = "#1B2A6B"
-                if (text) (text as HTMLElement).style.color = "#1B2A6B"
-              }}
+        {/* Content wrapper */}
+        <div className="flex h-full flex-col justify-center px-3 pt-[104px] pb-12 sm:px-4 sm:pt-[116px] sm:pb-16 lg:px-[7%] lg:pt-[96px] lg:pb-24">
+          <div className="w-full max-w-[600px]">
+            {/* BACK BUTTON */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.2 }}
             >
-              <ArrowLeft
-                style={{
-                  width: "18px",
-                  height: "18px",
-                  color: "#1B2A6B",
-                  transition: "color 250ms",
+              <Link
+                to="/blog"
+                className="mb-4 inline-flex w-fit cursor-pointer items-center gap-1.5 rounded-[10px] border border-white/[0.28] bg-white/[0.12] px-3 py-[8px] font-sans text-[13px] font-semibold text-white no-underline backdrop-blur-[8px] transition-all duration-[250ms] ease-out hover:-translate-x-[-4px] sm:mb-6 sm:gap-2 sm:px-5 sm:py-[10px] sm:text-[14px]"
+                onMouseEnter={(e) => {
+                  const el = e.currentTarget
+                  el.style.background = "rgba(255,255,255,0.22)"
+                  el.style.borderColor = "rgba(255,255,255,0.50)"
+                  el.style.boxShadow = "0 4px 20px rgba(0,0,0,0.20)"
                 }}
-              />
-              <span
-                style={{
-                  fontFamily: "Inter, sans-serif",
-                  fontSize: "14px",
-                  fontWeight: 600,
-                  color: "#1B2A6B",
-                  transition: "color 250ms",
+                onMouseLeave={(e) => {
+                  const el = e.currentTarget
+                  el.style.background = ""
+                  el.style.borderColor = ""
+                  el.style.boxShadow = ""
                 }}
               >
-                Back to Blog
+                {/* Arrow icon */}
+                <ArrowLeft size={16} className="text-white" />
+                <span className="hidden sm:inline">Back to Blog</span>
+                <span className="sm:hidden">Back</span>
+              </Link>
+            </motion.div>
+
+            {/* ARTICLE label */}
+            <motion.p
+              className="mb-2 font-[Space_Grotesk,sans-serif] text-[11px] font-semibold tracking-[2px] text-[#00C4FF] uppercase sm:mb-3 sm:text-[12px] sm:tracking-[4px]"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.3 }}
+            >
+              ARTICLE
+            </motion.p>
+
+            {/* Title */}
+            <motion.h1
+              className="font-heading mb-3 text-[clamp(24px,8vw,44px)] leading-[1.15] font-extrabold text-white sm:mb-4 sm:text-[clamp(28px,5vw,52px)] sm:leading-[1.1]"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.4 }}
+            >
+              {article.title}
+            </motion.h1>
+
+            {/* Tags */}
+            <motion.div
+              className="mb-4 flex flex-wrap gap-1.5 sm:mb-6 sm:gap-2"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.5 }}
+            >
+              <span className="text-secondary rounded-[50px] bg-white px-2 py-0.5 font-[Space_Grotesk,sans-serif] text-[9px] font-semibold tracking-[1.5px] uppercase sm:px-[14px] sm:py-1 sm:text-[10px]">
+                {article.category}
               </span>
-            </Link>
-          </motion.div>
+              <span className="text-secondary rounded-[50px] bg-white px-2 py-0.5 font-[Space_Grotesk,sans-serif] text-[9px] font-semibold tracking-[1.5px] uppercase sm:px-[14px] sm:py-1 sm:text-[10px]">
+                {article.readTime} read
+              </span>
+            </motion.div>
 
-          {/* Pills */}
-          <motion.div
-            className="mb-4 flex gap-2"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.4 }}
-          >
-            <span
-              style={{
-                background: "rgba(0, 153, 217, 0.10)",
-                border: "1px solid rgba(0, 153, 217, 0.25)",
-                color: "#0099D9",
-                fontFamily: "Space Grotesk, sans-serif",
-                fontSize: "10px",
-                fontWeight: 600,
-                padding: "4px 14px",
-                borderRadius: "50px",
-                textTransform: "uppercase",
-                letterSpacing: "1.5px",
-              }}
+            {/* Author & Date Info */}
+            <motion.div
+              className="flex flex-col gap-2 sm:flex-row sm:gap-3"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.6 }}
             >
-              {article.category}
-            </span>
-            <span
-              style={{
-                background: "#F5F8FF",
-                border: "1px solid #E2E8F5",
-                color: "#6B7A99",
-                fontFamily: "Inter, sans-serif",
-                fontSize: "11px",
-                fontWeight: 500,
-                padding: "4px 12px",
-                borderRadius: "50px",
-              }}
-            >
-              {article.readTime} read
-            </span>
-          </motion.div>
-
-          {/* Title */}
-          <motion.h1
-            style={{
-              fontFamily: "Plus Jakarta Sans, sans-serif",
-              fontSize: "clamp(36px, 5vw, 52px)",
-              fontWeight: 800,
-              color: "#1B2A6B",
-              lineHeight: 1.1,
-              marginBottom: "16px",
-            }}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.5 }}
-          >
-            {article.title}
-          </motion.h1>
-
-          {/* Excerpt */}
-          <motion.p
-            style={{
-              fontFamily: "Inter, sans-serif",
-              fontSize: "20px",
-              color: "#6B7A99",
-              lineHeight: 1.6,
-              marginBottom: "24px",
-            }}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.6 }}
-          >
-            {article.excerpt}
-          </motion.p>
-
-          {/* Author row */}
-          <motion.div
-            className="flex items-center gap-3"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.7 }}
-          >
-            <div
-              style={{
-                width: "36px",
-                height: "36px",
-                borderRadius: "50%",
-                background: "linear-gradient(135deg, #0099D9, #1B2A6B)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                color: "white",
-                fontFamily: "Plus Jakarta Sans, sans-serif",
-                fontSize: "14px",
-                fontWeight: 800,
-              }}
-            >
-              ET
-            </div>
-            <span
-              style={{
-                fontFamily: "Inter, sans-serif",
-                fontSize: "14px",
-                fontWeight: 500,
-                color: "#1B2A6B",
-              }}
-            >
-              {article.author}
-            </span>
-            <span style={{ color: "#6B7A99" }}>·</span>
-            <span
-              style={{
-                fontFamily: "Inter, sans-serif",
-                fontSize: "13px",
-                color: "#6B7A99",
-              }}
-            >
-              {article.date}
-            </span>
-          </motion.div>
+              <div className="rounded-[12px] border border-white/[0.20] bg-white/[0.12] px-3 py-2 sm:min-w-[100px] sm:flex-1 sm:px-4 sm:py-3">
+                <p className="font-heading mb-0.5 text-[clamp(14px,3vw,16px)] font-semibold text-white">
+                  {article.author}
+                </p>
+                <p className="font-sans text-[11px] text-white/[0.70] sm:text-[12px]">Author</p>
+              </div>
+              <div className="rounded-[12px] border border-white/[0.20] bg-white/[0.12] px-3 py-2 sm:min-w-[100px] sm:flex-1 sm:px-4 sm:py-3">
+                <p className="font-heading mb-0.5 text-[clamp(14px,3vw,16px)] font-semibold text-white">
+                  {article.date}
+                </p>
+                <p className="font-sans text-[11px] text-white/[0.70] sm:text-[12px]">Published</p>
+              </div>
+            </motion.div>
+          </div>
         </div>
       </section>
 
