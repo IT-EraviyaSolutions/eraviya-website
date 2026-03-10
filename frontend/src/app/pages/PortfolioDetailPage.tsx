@@ -5,6 +5,44 @@ import { useState, useEffect, useRef } from "react"
 import { useBreakpoint } from "../hooks/useBreakpoint"
 import { SiPython, SiTensorflow, SiAmazon, SiPostgresql, SiReact, SiOpenai } from "react-icons/si"
 import { motion } from "motion/react"
+import type { LucideIcon } from "lucide-react"
+
+// TODO: Replace with API types from backend
+// Type definitions for portfolio project data
+interface ProjectMetric {
+  number: string
+  label: string
+}
+
+interface ProjectFeature {
+  icon: LucideIcon
+  title: string
+  desc: string
+}
+
+interface ProjectResult {
+  number: string
+  label: string
+}
+
+interface TimelineStep {
+  phase: string
+  duration: string
+}
+
+interface Project {
+  title: string
+  industry: string
+  tech: string
+  gradient: string
+  metrics: ProjectMetric[]
+  challenge: string
+  solution: string
+  features: ProjectFeature[]
+  results: ProjectResult[]
+  techStack: string[]
+  timeline: TimelineStep[]
+}
 
 // Tech Icons Map
 const TECH_ICONS: Record<string, { icon: React.ReactNode; color: string }> = {
@@ -93,7 +131,8 @@ export function PortfolioDetailPage() {
   }, [cardsVisible])
 
   // Project data map
-  const projectData: any = {
+  // TODO: Replace with actual API call to fetch project by slug
+  const projectData: Record<string, Project> = {
     "claims-platform": {
       title: "Automated Claims Intelligence Platform",
       industry: "Insurance",
@@ -234,7 +273,7 @@ export function PortfolioDetailPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.6 }}
             >
-              {project.metrics.map((metric: any, idx: number) => (
+              {project.metrics.map((metric: ProjectMetric, idx: number) => (
                 <div
                   key={idx}
                   className="rounded-[12px] border border-white/[0.20] bg-white/[0.12] px-3 py-2 sm:min-w-[100px] sm:flex-1 sm:px-4 sm:py-3"
@@ -427,7 +466,7 @@ export function PortfolioDetailPage() {
                 bp === "mobile" ? "grid-cols-1" : "grid-cols-3"
               }`}
             >
-              {project.results.map((result: any, idx: number) => (
+              {project.results.map((result: ProjectResult, idx: number) => (
                 <div
                   key={idx}
                   className={`border-border w-full rounded-[20px] border bg-[#F5F8FF] text-center ${
@@ -480,7 +519,7 @@ export function PortfolioDetailPage() {
               />
 
               {/* Timeline Steps */}
-              {project.timeline.map((step: any, idx: number) => (
+              {project.timeline.map((step: TimelineStep, idx: number) => (
                 <div key={idx} className="relative z-10 flex flex-col items-center text-center">
                   {/* Circle */}
                   {/* Complex gradient border kept inline */}

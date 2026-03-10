@@ -84,13 +84,13 @@ export const authStorage = {
 // API helper with auth headers
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000"
 
-export interface ApiResponse<T = any> {
+export interface ApiResponse<T = unknown> {
   data?: T
   error?: string
   message?: string
 }
 
-export async function apiRequest<T = any>(endpoint: string, options: RequestInit = {}): Promise<T> {
+export async function apiRequest<T = unknown>(endpoint: string, options: RequestInit = {}): Promise<T> {
   const token = authStorage.getToken()
 
   const headers: HeadersInit = {

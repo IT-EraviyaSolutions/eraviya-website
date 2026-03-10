@@ -3,10 +3,22 @@ import { motion } from "motion/react"
 import { Link, useParams } from "react-router-dom"
 import { CTABanner } from "../components/CTABanner"
 
+// TODO: Replace with API types from backend
+// Type definitions for blog article data
+interface Article {
+  category: string
+  title: string
+  excerpt: string
+  author: string
+  date: string
+  readTime: string
+}
+
 export function BlogDetailPage() {
   const { slug } = useParams()
 
-  const articleData: any = {
+  // TODO: Replace with actual API call to fetch article by slug
+  const articleData: Record<string, Article> = {
     "ai-projects-fail": {
       category: "AI Strategy",
       title: "Why Most AI Projects Fail Before They Start",

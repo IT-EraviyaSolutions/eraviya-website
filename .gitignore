@@ -55,4 +55,8 @@ exports/
 # Architecture docs
 BACKEND_ARCHITECTURE_PLAN.md
 
+# Code review files
+CODE_REVIEW_*.md
+code-review-*.md
+
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.

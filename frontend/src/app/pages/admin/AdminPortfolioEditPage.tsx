@@ -73,6 +73,26 @@ const projectFormSchema = z.object({
 
 type ProjectFormValues = z.infer<typeof projectFormSchema>
 
+// TODO: Replace with actual API types from backend
+// Type for project data from API (includes fields not in form)
+interface ProjectData {
+  id: string
+  title: string
+  slug: string
+  industry: (typeof industryOptions)[number]
+  tech_category: string
+  band_gradient: string
+  description: string
+  challenge: string
+  solution: string
+  status: "draft" | "published"
+  metrics: Array<{ number: string; label: string }>
+  results: Array<{ number: string; label: string }>
+  tech_stack: string[]
+  features: Array<{ icon_name: string; title: string; description: string }>
+  timeline: Array<{ phase: string; duration: string }>
+}
+
 const iconOptions = [
   "Download",
   "Brain",
@@ -91,7 +111,7 @@ const iconOptions = [
 ]
 
 // TODO: Replace with actual API call
-const mockProject = {
+const mockProject: ProjectData = {
   id: "1",
   title: "Automated Claims Intelligence Platform",
   slug: "claims-platform",
@@ -242,8 +262,27 @@ export function AdminPortfolioEditPage() {
     if (isEditing) {
       // TODO: Fetch actual project from API
       const project = mockProject
-      Object.entries(project).forEach(([key, value]) => {
-        setValue(key as keyof ProjectFormValues, value as any)
+      // Type-safe: only set fields that exist in ProjectFormValues
+      const formFields: (keyof ProjectFormValues)[] = [
+        "title",
+        "slug",
+        "industry",
+        "tech_category",
+        "band_gradient",
+        "description",
+        "challenge",
+        "solution",
+        "status",
+        "metrics",
+        "results",
+        "tech_stack",
+        "features",
+        "timeline",
+      ]
+      formFields.forEach((key) => {
+        if (key in project) {
+          setValue(key, project[key] as ProjectFormValues[typeof key])
+        }
       })
     }
   }, [isEditing, setValue])

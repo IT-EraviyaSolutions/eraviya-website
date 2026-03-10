@@ -25,8 +25,25 @@ const blogFormSchema = z.object({
 
 type BlogFormValues = z.infer<typeof blogFormSchema>
 
+// TODO: Replace with actual API types from backend
+// Type for article data from API (includes fields not in form)
+interface ArticleData {
+  id: string
+  title: string
+  slug: string
+  excerpt: string
+  content: string
+  category: (typeof categoryOptions)[number]
+  author_name: string
+  read_time_minutes: number
+  featured: boolean
+  status: "draft" | "published"
+  cover_image_url: string
+  published_at: string
+}
+
 // TODO: Replace with actual API call
-const mockArticle = {
+const mockArticle: ArticleData = {
   id: "1",
   title: "Why Most AI Projects Fail Before They Start",
   slug: "ai-projects-fail",
@@ -91,9 +108,22 @@ export function AdminBlogEditPage() {
     if (isEditing) {
       // TODO: Fetch actual article from API
       const article = mockArticle
-      Object.entries(article).forEach(([key, value]) => {
-        if (key in blogFormSchema.shape) {
-          setValue(key as keyof BlogFormValues, value as any)
+      // Type-safe: only set fields that exist in BlogFormValues
+      const formFields: (keyof BlogFormValues)[] = [
+        "title",
+        "slug",
+        "excerpt",
+        "content",
+        "category",
+        "author_name",
+        "read_time_minutes",
+        "featured",
+        "status",
+        "cover_image_url",
+      ]
+      formFields.forEach((key) => {
+        if (key in article) {
+          setValue(key, article[key] as BlogFormValues[typeof key])
         }
       })
     }
