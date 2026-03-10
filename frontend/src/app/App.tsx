@@ -1,4 +1,5 @@
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom"
+import { ErrorBoundary } from "./components/ErrorBoundary"
 import { Footer } from "./components/Footer"
 import { GlobalParticleCanvas } from "./components/GlobalParticleCanvas"
 import { Navigation } from "./components/Navigation"
@@ -80,8 +81,10 @@ function AppContent() {
 
 export default function App() {
   return (
-    <BrowserRouter basename="/eraviya-website">
-      <AppContent />
-    </BrowserRouter>
+    <ErrorBoundary>
+      <BrowserRouter basename="/eraviya-website">
+        <AppContent />
+      </BrowserRouter>
+    </ErrorBoundary>
   )
 }
