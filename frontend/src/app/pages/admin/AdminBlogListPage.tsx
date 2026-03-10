@@ -208,8 +208,7 @@ export function AdminBlogListPage() {
                         </Link>
                         <button
                           onClick={() => {
-                            // TODO: Implement delete
-                            console.log("Delete article", article.id)
+                            // TODO: Implement delete functionality
                           }}
                           className="rounded-lg p-2 text-gray-400 transition-colors hover:bg-red-50 hover:text-red-600"
                           title="Delete"

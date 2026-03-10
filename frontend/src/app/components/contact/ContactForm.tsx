@@ -68,7 +68,6 @@ export function ContactForm() {
     async (data: ContactFormValues) => {
       try {
         setSubmitError(null)
-        console.log({ ...data, attachments: attachedFiles })
 
         await new Promise((resolve, reject) => {
           setTimeout(() => {

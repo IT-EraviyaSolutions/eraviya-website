@@ -61,7 +61,7 @@ export function AdminDashboardPage() {
         setStats(statsData)
         setRecentActivity(activityData)
       } catch (err) {
-        console.error("Failed to load dashboard data:", err)
+        // Error is silently ignored - UI shows default values
       } finally {
         setIsLoading(false)
       }

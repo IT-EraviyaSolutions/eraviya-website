@@ -127,14 +127,13 @@ export function AdminContactSubmissionsPage() {
   }
 
   const updateStatus = (id: string, newStatus: string) => {
-    // TODO: Call actual API
-    console.log("Update status:", id, newStatus)
+    // TODO: Call actual API to update submission status
   }
 
   const deleteSubmission = (id: string) => {
-    // TODO: Call actual API
+    // TODO: Call actual API to delete submission
     if (confirm("Are you sure you want to delete this submission?")) {
-      console.log("Delete submission:", id)
+      // API call will go here
     }
   }
 

@@ -294,7 +294,6 @@ export function AdminPortfolioEditPage() {
 
     try {
       // TODO: Call actual API
-      console.log("Saving project:", data)
       await new Promise((resolve) => setTimeout(resolve, 1000))
       setSuccess(true)
       setTimeout(() => {

@@ -136,7 +136,6 @@ export function AdminBlogEditPage() {
 
     try {
       // TODO: Call actual API
-      console.log("Saving article:", data)
       await new Promise((resolve) => setTimeout(resolve, 1000))
       setSuccess(true)
       setTimeout(() => {
