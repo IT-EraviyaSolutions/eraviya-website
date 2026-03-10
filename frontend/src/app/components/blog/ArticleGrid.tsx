@@ -82,7 +82,7 @@ function ArticleCard({ article }: { article: (typeof articles)[0] }) {
           box.style.borderColor = "#0099D9"
           box.style.transform = "translateX(3px)"
         }
-        if (svg) (svg as any).style.stroke = "white"
+        if (svg) svg.setAttribute("stroke", "white")
         if (readText) readText.style.color = "#007BB5"
       }}
       onMouseLeave={(e) => {
@@ -96,7 +96,7 @@ function ArticleCard({ article }: { article: (typeof articles)[0] }) {
           box.style.borderColor = ""
           box.style.transform = ""
         }
-        if (svg) (svg as any).style.stroke = ""
+        if (svg) svg.removeAttribute("stroke")
         if (readText) readText.style.color = ""
       }}
       whileHover={{ y: -6 }}

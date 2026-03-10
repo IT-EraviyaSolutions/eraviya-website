@@ -72,7 +72,7 @@ function ServiceCard({ service, index }: { service: (typeof services)[0]; index:
             box.style.borderColor = "#0099D9"
             box.style.transform = "translateX(3px)"
           }
-          if (svg) (svg as any).style.stroke = "white"
+          if (svg) svg.setAttribute("stroke", "white")
           if (learnText) learnText.style.color = "#007BB5"
         }}
         onMouseLeave={(e) => {
@@ -89,7 +89,7 @@ function ServiceCard({ service, index }: { service: (typeof services)[0]; index:
             box.style.borderColor = "rgba(0,153,217,0.20)"
             box.style.transform = "translateX(0)"
           }
-          if (svg) (svg as any).style.stroke = "#0099D9"
+          if (svg) svg.setAttribute("stroke", "#0099D9")
           if (learnText) learnText.style.color = "#0099D9"
         }}
         whileHover={{ y: -10 }}

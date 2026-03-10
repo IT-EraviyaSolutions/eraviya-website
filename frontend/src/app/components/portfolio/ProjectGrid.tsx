@@ -110,7 +110,7 @@ function ProjectCard({ project }: { project: (typeof projects)[0] }) {
           box.style.borderColor = "#0099D9"
           box.style.transform = "translateX(4px)"
         }
-        if (svg) (svg as any).style.stroke = "white"
+        if (svg) svg.setAttribute("stroke", "white")
         if (ctaText) ctaText.style.color = "#007BB5"
       }}
       onMouseLeave={(e) => {
@@ -127,7 +127,7 @@ function ProjectCard({ project }: { project: (typeof projects)[0] }) {
           box.style.borderColor = "rgba(0,153,217,0.20)"
           box.style.transform = "translateX(0)"
         }
-        if (svg) (svg as any).style.stroke = "#0099D9"
+        if (svg) svg.setAttribute("stroke", "#0099D9")
         if (ctaText) ctaText.style.color = "#0099D9"
       }}
       whileHover={{ y: -8 }}
