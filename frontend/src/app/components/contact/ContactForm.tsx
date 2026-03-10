@@ -58,7 +58,7 @@ export function ContactForm() {
       name: "",
       email: "",
       company: "",
-      service: "" as any,
+      service: "Not Sure Yet",
       budget: "",
       message: "",
     },
@@ -129,10 +129,7 @@ export function ContactForm() {
         </div>
       ) : (
         <form
-          onSubmit={(e) => {
-            e.preventDefault()
-            handleSubmit(submitHandler)(e)
-          }}
+          onSubmit={handleSubmit(submitHandler)}
           className="space-y-4"
         >
           <input

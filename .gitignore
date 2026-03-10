@@ -52,8 +52,9 @@ backend/alembic/versions/*
 # Exports
 exports/
 
-# Architecture docs
+# Architecture & Learning docs
 BACKEND_ARCHITECTURE_PLAN.md
+BACKEND_LEARNING_ROADMAP.md
 
 # Code review files
 CODE_REVIEW_*.md

@@ -1,6 +1,6 @@
 import { useParams, Link, useNavigate } from "react-router-dom"
 import { CTABanner } from "../components/CTABanner"
-import { Download, Brain, GitBranch, ShieldAlert, Webhook, Cpu, Cloud } from "lucide-react"
+import { Download, Brain, GitBranch, ShieldAlert, Webhook, Cpu, Cloud, Zap, Settings, Database, Globe, Lock, Users, TrendingUp } from "lucide-react"
 import { useState, useEffect, useRef } from "react"
 import { useBreakpoint } from "../hooks/useBreakpoint"
 import { SiPython, SiTensorflow, SiAmazon, SiPostgresql, SiReact, SiOpenai } from "react-icons/si"
@@ -22,13 +22,13 @@ const ICON_MAP: Record<string, LucideIcon> = {
   Webhook,
   Cpu,
   Cloud,
-  Zap: () => null as any, // TODO: Import Zap if needed
-  Settings: () => null as any,
-  Database: () => null as any,
-  Globe: () => null as any,
-  Lock: () => null as any,
-  Users: () => null as any,
-  TrendingUp: () => null as any,
+  Zap,
+  Settings,
+  Database,
+  Globe,
+  Lock,
+  Users,
+  TrendingUp,
 }
 
 // Tech Icons Map
