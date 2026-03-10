@@ -1,35 +1,67 @@
 import { ArrowLeft } from "lucide-react"
 import { motion } from "motion/react"
 import { Link, useParams } from "react-router-dom"
+import { useState, useEffect } from "react"
 import { CTABanner } from "../components/CTABanner"
-
-// TODO: Replace with API types from backend
-// Type definitions for blog article data
-interface Article {
-  category: string
-  title: string
-  excerpt: string
-  author: string
-  date: string
-  readTime: string
-}
+import { blogApi, type BlogArticle } from "../lib/api"
 
 export function BlogDetailPage() {
   const { slug } = useParams()
+  const [article, setArticle] = useState<BlogArticle | null>(null)
+  const [isLoading, setIsLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
 
-  // TODO: Replace with actual API call to fetch article by slug
-  const articleData: Record<string, Article> = {
-    "ai-projects-fail": {
-      category: "AI Strategy",
-      title: "Why Most AI Projects Fail Before They Start",
-      excerpt: "How to diagnose process maturity before investing in AI tooling.",
-      author: "Eraviya Team",
-      date: "December 2024",
-      readTime: "8 min",
-    },
+  // TODO: Replace with actual API call
+  // API Endpoint: GET /api/v1/blog/articles/{slug}
+  useEffect(() => {
+    async function loadArticle() {
+      try {
+        setIsLoading(true)
+        setError(null)
+        const data = await blogApi.getArticleBySlug(slug || "")
+        if (data) {
+          setArticle(data)
+        } else {
+          setError("Article not found")
+        }
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "Failed to load article")
+      } finally {
+        setIsLoading(false)
+      }
+    }
+    loadArticle()
+  }, [slug])
+
+  // Loading state
+  if (isLoading) {
+    return (
+      <div className="flex min-h-screen items-center justify-center">
+        <div className="text-center">
+          <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-[#0099D9] border-r-transparent motion-reduce:animate-[spin_1.5s_linear_infinite]" />
+          <p className="mt-4 text-gray-600">Loading article...</p>
+        </div>
+      </div>
+    )
   }
 
-  const article = articleData[slug || ""] || articleData["ai-projects-fail"]
+  // Error state
+  if (error || !article) {
+    return (
+      <div className="flex min-h-screen items-center justify-center">
+        <div className="text-center">
+          <h1 className="font-heading text-2xl font-bold text-gray-900">Article Not Found</h1>
+          <p className="mt-2 text-gray-600">{error || "The article you're looking for doesn't exist."}</p>
+          <Link
+            to="/blog"
+            className="mt-6 inline-flex items-center gap-2 rounded-lg bg-[#0099D9] px-6 py-2.5 font-semibold text-white transition-opacity hover:opacity-90"
+          >
+            Back to Blog
+          </Link>
+        </div>
+      </div>
+    )
+  }
 
   // Blog-specific gradient
   const blogGradient = "linear-gradient(135deg, #0d1f5c, #0099D9)"
@@ -104,7 +136,7 @@ export function BlogDetailPage() {
                 {article.category}
               </span>
               <span className="text-secondary rounded-[50px] bg-white px-2 py-0.5 font-[Space_Grotesk,sans-serif] text-[9px] font-semibold tracking-[1.5px] uppercase sm:px-[14px] sm:py-1 sm:text-[10px]">
-                {article.readTime} read
+                {article.read_time_minutes} min read
               </span>
             </motion.div>
 
@@ -117,13 +149,13 @@ export function BlogDetailPage() {
             >
               <div className="rounded-[12px] border border-white/[0.20] bg-white/[0.12] px-3 py-2 sm:min-w-[100px] sm:flex-1 sm:px-4 sm:py-3">
                 <p className="font-heading mb-0.5 text-[clamp(14px,3vw,16px)] font-semibold text-white">
-                  {article.author}
+                  {article.author_name}
                 </p>
                 <p className="font-sans text-[11px] text-white/[0.70] sm:text-[12px]">Author</p>
               </div>
               <div className="rounded-[12px] border border-white/[0.20] bg-white/[0.12] px-3 py-2 sm:min-w-[100px] sm:flex-1 sm:px-4 sm:py-3">
                 <p className="font-heading mb-0.5 text-[clamp(14px,3vw,16px)] font-semibold text-white">
-                  {article.date}
+                  {new Date(article.published_at).toLocaleDateString("en-US", { month: "long", year: "numeric" })}
                 </p>
                 <p className="font-sans text-[11px] text-white/[0.70] sm:text-[12px]">Published</p>
               </div>

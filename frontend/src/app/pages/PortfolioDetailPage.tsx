@@ -6,42 +6,29 @@ import { useBreakpoint } from "../hooks/useBreakpoint"
 import { SiPython, SiTensorflow, SiAmazon, SiPostgresql, SiReact, SiOpenai } from "react-icons/si"
 import { motion } from "motion/react"
 import type { LucideIcon } from "lucide-react"
+import { portfolioApi, type PortfolioProject } from "../lib/api"
 
-// TODO: Replace with API types from backend
-// Type definitions for portfolio project data
-interface ProjectMetric {
-  number: string
-  label: string
-}
+// Type aliases for local use
+type ProjectMetric = PortfolioProject["metrics"][number]
+type ProjectResult = PortfolioProject["results"][number]
+type TimelineStep = PortfolioProject["timeline"][number]
 
-interface ProjectFeature {
-  icon: LucideIcon
-  title: string
-  desc: string
-}
-
-interface ProjectResult {
-  number: string
-  label: string
-}
-
-interface TimelineStep {
-  phase: string
-  duration: string
-}
-
-interface Project {
-  title: string
-  industry: string
-  tech: string
-  gradient: string
-  metrics: ProjectMetric[]
-  challenge: string
-  solution: string
-  features: ProjectFeature[]
-  results: ProjectResult[]
-  techStack: string[]
-  timeline: TimelineStep[]
+// Icon mapping for feature icons
+const ICON_MAP: Record<string, LucideIcon> = {
+  Download,
+  Brain,
+  GitBranch,
+  ShieldAlert,
+  Webhook,
+  Cpu,
+  Cloud,
+  Zap: () => null as any, // TODO: Import Zap if needed
+  Settings: () => null as any,
+  Database: () => null as any,
+  Globe: () => null as any,
+  Lock: () => null as any,
+  Users: () => null as any,
+  TrendingUp: () => null as any,
 }
 
 // Tech Icons Map
@@ -102,9 +89,34 @@ function TechBadge({ name }: TechBadgeProps) {
 export function PortfolioDetailPage() {
   const { slug } = useParams()
   const navigate = useNavigate()
+  const [project, setProject] = useState<PortfolioProject | null>(null)
+  const [isLoading, setIsLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
   const [cardsVisible, setCardsVisible] = useState(false)
   const cardsRef = useRef<HTMLDivElement>(null)
   const bp = useBreakpoint()
+
+  // TODO: Replace with actual API call
+  // API Endpoint: GET /api/v1/portfolio/projects/{slug}
+  useEffect(() => {
+    async function loadProject() {
+      try {
+        setIsLoading(true)
+        setError(null)
+        const data = await portfolioApi.getProjectBySlug(slug || "")
+        if (data) {
+          setProject(data)
+        } else {
+          setError("Project not found")
+        }
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "Failed to load project")
+      } finally {
+        setIsLoading(false)
+      }
+    }
+    loadProject()
+  }, [slug])
 
   // Intersection Observer for card entry animation
   useEffect(() => {
@@ -130,53 +142,35 @@ export function PortfolioDetailPage() {
     }
   }, [cardsVisible])
 
-  // Project data map
-  // TODO: Replace with actual API call to fetch project by slug
-  const projectData: Record<string, Project> = {
-    "claims-platform": {
-      title: "Automated Claims Intelligence Platform",
-      industry: "Insurance",
-      tech: "AI Automation",
-      gradient: "linear-gradient(135deg, #0d1f5c, #0099D9)",
-      metrics: [
-        { number: "73%", label: "Faster Processing" },
-        { number: "12k+", label: "Claims/Month" },
-        { number: "99.9%", label: "Uptime" },
-      ],
-      challenge:
-        "A major regional insurance provider was manually processing 12,000+ claims per month across a team of 40 adjusters. The process was slow, error-prone, and impossible to scale. Duplicate claims, missed deadlines, and inconsistent routing were costing the business over $800K annually in operational overhead.",
-      solution:
-        "We designed and deployed an end-to-end AI claims intelligence platform that automatically ingests incoming claims via email, portal, and API, extracts structured data using NLP, validates against policy rules, and routes to the appropriate adjuster — all within seconds of submission.",
-      features: [
-        { icon: Download, title: "Automated Ingestion", desc: "Multi-channel claim intake" },
-        { icon: Brain, title: "AI Data Extraction", desc: "NLP-powered data parsing" },
-        { icon: GitBranch, title: "Smart Routing", desc: "Intelligent adjuster assignment" },
-        { icon: ShieldAlert, title: "Anomaly Detection", desc: "Fraud pattern recognition" },
-      ],
-      results: [
-        { number: "73%", label: "Faster Processing" },
-        { number: "$650K", label: "Annual Savings" },
-        { number: "12k+", label: "Monthly Capacity" },
-      ],
-      techStack: [
-        "Python",
-        "TensorFlow",
-        "AWS Lambda",
-        "PostgreSQL",
-        "React",
-        "REST APIs",
-        "OpenAI",
-      ],
-      timeline: [
-        { phase: "Discovery", duration: "Week 1–2" },
-        { phase: "Design", duration: "Week 3–4" },
-        { phase: "Build", duration: "Week 5–12" },
-        { phase: "Deploy", duration: "Week 13–14" },
-      ],
-    },
+  // Loading state
+  if (isLoading) {
+    return (
+      <div className="flex min-h-screen items-center justify-center">
+        <div className="text-center">
+          <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-[#0099D9] border-r-transparent motion-reduce:animate-[spin_1.5s_linear_infinite]" />
+          <p className="mt-4 text-gray-600">Loading project...</p>
+        </div>
+      </div>
+    )
   }
 
-  const project = projectData[slug || ""] || projectData["claims-platform"]
+  // Error state
+  if (error || !project) {
+    return (
+      <div className="flex min-h-screen items-center justify-center">
+        <div className="text-center">
+          <h1 className="font-heading text-2xl font-bold text-gray-900">Project Not Found</h1>
+          <p className="mt-2 text-gray-600">{error || "The project you're looking for doesn't exist."}</p>
+          <Link
+            to="/portfolio"
+            className="mt-6 inline-flex items-center gap-2 rounded-lg bg-[#0099D9] px-6 py-2.5 font-semibold text-white transition-opacity hover:opacity-90"
+          >
+            Back to Portfolio
+          </Link>
+        </div>
+      </div>
+    )
+  }
 
   return (
     <>
@@ -184,7 +178,7 @@ export function PortfolioDetailPage() {
       <section
         className="relative h-screen w-full overflow-hidden"
         // Gradient background kept inline - unique per project
-        style={{ background: project.gradient }}
+        style={{ background: project.band_gradient }}
       >
         {/* Content wrapper */}
         <div className="flex h-full flex-col justify-center px-3 pt-[104px] pb-12 sm:px-4 sm:pt-[116px] sm:pb-16 lg:px-[7%] lg:pt-[96px] lg:pb-24">
@@ -262,7 +256,7 @@ export function PortfolioDetailPage() {
                 {project.industry}
               </span>
               <span className="text-secondary rounded-[50px] bg-white px-2 py-0.5 font-[Space_Grotesk,sans-serif] text-[9px] font-semibold tracking-[1.5px] uppercase sm:px-[14px] sm:py-1 sm:text-[10px]">
-                {project.tech}
+                {project.tech_category}
               </span>
             </motion.div>
 
@@ -321,54 +315,27 @@ export function PortfolioDetailPage() {
 
             {/* Feature Grid */}
             <div ref={cardsRef} className="mx-auto mt-8 grid max-w-[860px] grid-cols-2 gap-5">
-              {[
-                {
-                  number: "01",
-                  icon: Download,
-                  accent: "#0099D9",
-                  bg: "linear-gradient(135deg, #EBF5FF, #D0E8F8)",
-                  title: "Automated Ingestion",
-                  description:
-                    "Multi-channel claim intake via email, portal API, and direct upload — processed and queued within milliseconds.",
-                },
-                {
-                  number: "02",
-                  icon: Brain,
-                  accent: "#1B4A8A",
-                  bg: "linear-gradient(135deg, #EDF0FD, #D8DEFA)",
-                  title: "AI Data Extraction",
-                  description:
-                    "NLP-powered parsing pulls structured fields from unstructured documents with 97%+ accuracy across claim types.",
-                },
-                {
-                  number: "03",
-                  icon: GitBranch,
-                  accent: "#1B6FA8",
-                  bg: "linear-gradient(135deg, #E6F7FD, #C8EEFA)",
-                  title: "Smart Routing",
-                  description:
-                    "Intelligent adjuster assignment based on claim type, workload, expertise, and SLA priority rules.",
-                },
-                {
-                  number: "04",
-                  icon: ShieldAlert,
-                  accent: "#1B2A6B",
-                  bg: "linear-gradient(135deg, #E8F0FE, #C5D5F8)",
-                  title: "Anomaly Detection",
-                  description:
-                    "Real-time fraud pattern recognition flags suspicious submissions before they enter the adjuster queue.",
-                },
-              ].map((card, idx) => {
-                const Icon = card.icon
+              {project.features.map((feature, idx) => {
+                const Icon = ICON_MAP[feature.icon_name] || Download
+                const accentColors = ["#0099D9", "#1B4A8A", "#1B6FA8", "#1B2A6B"]
+                const bgGradients = [
+                  "linear-gradient(135deg, #EBF5FF, #D0E8F8)",
+                  "linear-gradient(135deg, #EDF0FD, #D8DEFA)",
+                  "linear-gradient(135deg, #E6F7FD, #C8EEFA)",
+                  "linear-gradient(135deg, #E8F0FE, #C5D5F8)",
+                ]
+                const accent = accentColors[idx % accentColors.length]
+                const bg = bgGradients[idx % bgGradients.length]
+
                 return (
                   <div
                     key={idx}
                     className="feature-card relative cursor-default overflow-hidden rounded-[20px] px-7 py-8 transition-all duration-300 ease-[cubic-bezier(0.25,0.46,0.45,0.94)]"
                     // Complex dynamic styles - kept inline for card-specific colors and animations
                     style={{
-                      background: card.bg,
+                      background: bg,
                       border: `1px solid rgba(255,255,255,0.80)`,
-                      borderLeft: `3px solid ${card.accent}`,
+                      borderLeft: `3px solid ${accent}`,
                       boxShadow:
                         "0 4px 20px rgba(27,42,107,0.08), inset 0 1px 0 rgba(255,255,255,0.60)",
                       opacity: cardsVisible ? 1 : 0,
@@ -380,8 +347,8 @@ export function PortfolioDetailPage() {
                     }}
                     onMouseEnter={(e) => {
                       e.currentTarget.style.transform = "translateY(-6px)"
-                      e.currentTarget.style.boxShadow = `0 16px 48px rgba(27,42,107,0.14), 0 4px 16px ${card.accent}33, inset 0 1px 0 rgba(255,255,255,0.60)`
-                      e.currentTarget.style.borderColor = `${card.accent}66`
+                      e.currentTarget.style.boxShadow = `0 16px 48px rgba(27,42,107,0.14), 0 4px 16px ${accent}33, inset 0 1px 0 rgba(255,255,255,0.60)`
+                      e.currentTarget.style.borderColor = `${accent}66`
                       e.currentTarget.style.filter = "brightness(1.02)"
                       const bottomLine = e.currentTarget.querySelector(
                         ".bottom-accent-line"
@@ -392,7 +359,7 @@ export function PortfolioDetailPage() {
                       ) as HTMLElement
                       if (iconContainer) {
                         iconContainer.style.transform = "scale(1.08) rotate(-4deg)"
-                        iconContainer.style.boxShadow = `0 8px 24px ${card.accent}4D`
+                        iconContainer.style.boxShadow = `0 8px 24px ${accent}4D`
                       }
                     }}
                     onMouseLeave={(e) => {
@@ -410,42 +377,42 @@ export function PortfolioDetailPage() {
                       ) as HTMLElement
                       if (iconContainer) {
                         iconContainer.style.transform = "scale(1) rotate(0deg)"
-                        iconContainer.style.boxShadow = `0 4px 16px ${card.accent}33, 0 1px 4px rgba(27,42,107,0.08)`
+                        iconContainer.style.boxShadow = `0 4px 16px ${accent}33, 0 1px 4px rgba(27,42,107,0.08)`
                       }
                     }}
                   >
                     {/* Card Number */}
                     <span
                       className="absolute top-5 right-6 font-[Space_Grotesk,sans-serif] text-[11px] font-semibold tracking-[2px] uppercase"
-                      style={{ color: `${card.accent}59` }}
+                      style={{ color: `${accent}59` }}
                     >
-                      {card.number}
+                      {String(idx + 1).padStart(2, "0")}
                     </span>
 
                     {/* Icon Container */}
                     <div
                       className="icon-container mb-5 flex h-13 w-13 items-center justify-center rounded-[14px] bg-white transition-all duration-300 ease-out"
                       style={{
-                        boxShadow: `0 4px 16px ${card.accent}33, 0 1px 4px rgba(27,42,107,0.08)`,
+                        boxShadow: `0 4px 16px ${accent}33, 0 1px 4px rgba(27,42,107,0.08)`,
                       }}
                     >
-                      <Icon size={24} strokeWidth={1.75} color={card.accent} />
+                      <Icon size={24} strokeWidth={1.75} color={accent} />
                     </div>
 
                     {/* Title */}
                     <h3 className="font-heading text-secondary mb-2 text-[17px] leading-[1.3] font-bold">
-                      {card.title}
+                      {feature.title}
                     </h3>
 
                     {/* Description */}
                     <p className="text-muted-foreground font-sans text-[14px] leading-[1.65]">
-                      {card.description}
+                      {feature.description}
                     </p>
 
                     {/* Bottom Accent Line */}
                     <div
                       className="bottom-accent-line absolute right-0 bottom-0 left-0 h-0.5 opacity-0 transition-opacity duration-300 ease-out"
-                      style={{ background: `linear-gradient(90deg, ${card.accent}, transparent)` }}
+                      style={{ background: `linear-gradient(90deg, ${accent}, transparent)` }}
                     />
                   </div>
                 )
@@ -497,7 +464,7 @@ export function PortfolioDetailPage() {
               TECH STACK
             </p>
             <div className="mx-auto flex max-w-[700px] flex-wrap justify-center gap-2.5">
-              {project.techStack.map((tech: string) => (
+              {project.tech_stack.map((tech: string) => (
                 <TechBadge key={tech} name={tech} />
               ))}
             </div>
