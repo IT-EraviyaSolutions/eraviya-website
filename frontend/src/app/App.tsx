@@ -82,7 +82,7 @@ function AppContent() {
 export default function App() {
   return (
     <ErrorBoundary>
-      <BrowserRouter basename="/eraviya-website">
+      <BrowserRouter>
         <AppContent />
       </BrowserRouter>
     </ErrorBoundary>
