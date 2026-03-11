@@ -1,6 +1,21 @@
 import { useParams, Link, useNavigate } from "react-router-dom"
 import { CTABanner } from "../components/CTABanner"
-import { Download, Brain, GitBranch, ShieldAlert, Webhook, Cpu, Cloud, Zap, Settings, Database, Globe, Lock, Users, TrendingUp } from "lucide-react"
+import {
+  Download,
+  Brain,
+  GitBranch,
+  ShieldAlert,
+  Webhook,
+  Cpu,
+  Cloud,
+  Zap,
+  Settings,
+  Database,
+  Globe,
+  Lock,
+  Users,
+  TrendingUp,
+} from "lucide-react"
 import { useState, useEffect, useRef } from "react"
 import { useBreakpoint } from "../hooks/useBreakpoint"
 import { SiPython, SiTensorflow, SiAmazon, SiPostgresql, SiReact, SiOpenai } from "react-icons/si"
@@ -120,6 +135,9 @@ export function PortfolioDetailPage() {
 
   // Intersection Observer for card entry animation
   useEffect(() => {
+    // Don't re-run if already visible (prevents infinite loops)
+    if (cardsVisible) return
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -133,14 +151,20 @@ export function PortfolioDetailPage() {
 
     if (cardsRef.current) {
       observer.observe(cardsRef.current)
+
+      // Check if element is already visible (handles page reload, direct navigation)
+      // If already in view, the observer callback won't fire since there's no state change
+      const rect = cardsRef.current.getBoundingClientRect()
+      const isVisible = rect.top < window.innerHeight * 0.85 && rect.bottom > 0
+      if (isVisible) {
+        setCardsVisible(true)
+      }
     }
 
     return () => {
-      if (cardsRef.current) {
-        observer.unobserve(cardsRef.current)
-      }
+      observer.disconnect()
     }
-  }, [cardsVisible])
+  }, [cardsVisible, project])
 
   // Loading state
   if (isLoading) {
@@ -160,7 +184,9 @@ export function PortfolioDetailPage() {
       <div className="flex min-h-screen items-center justify-center">
         <div className="text-center">
           <h1 className="font-heading text-2xl font-bold text-gray-900">Project Not Found</h1>
-          <p className="mt-2 text-gray-600">{error || "The project you're looking for doesn't exist."}</p>
+          <p className="mt-2 text-gray-600">
+            {error || "The project you're looking for doesn't exist."}
+          </p>
           <Link
             to="/portfolio"
             className="mt-6 inline-flex items-center gap-2 rounded-lg bg-[#0099D9] px-6 py-2.5 font-semibold text-white transition-opacity hover:opacity-90"
