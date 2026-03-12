@@ -183,7 +183,7 @@ function ServiceCard({ service, index }: { service: (typeof services)[0]; index:
         {service.id === 1 && breakpoint !== "mobile" && (
           <>
             {/* Card A — top-left */}
-            <div className="pointer-events-none absolute top-[15%] left-[10%] z-20 flex animate-[panelCardFloat1_2.5s_ease-in-out_infinite] flex-col gap-[3px] rounded-[10px] border border-l-2 border-white/18 border-l-[#00C4FF] bg-white/10 px-3 py-2 shadow-[0_4px_20px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-[8px]">
+            <div className="pointer-events-none absolute top-[15%] left-[10%] z-20 flex animate-[panelCardFloat1_1.2s_ease-in-out_infinite] flex-col gap-[3px] rounded-[10px] border border-l-2 border-white/18 border-l-[#00C4FF] bg-white/10 px-3 py-2 shadow-[0_4px_20px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-[8px]">
               <span className="font-heading text-[15px] leading-none font-extrabold text-white drop-shadow-[0_0_16px_rgba(0,196,255,0.35)]">
                 97%
               </span>
@@ -194,7 +194,7 @@ function ServiceCard({ service, index }: { service: (typeof services)[0]; index:
 
             {/* Card B — bottom-right */}
             <div
-              className="pointer-events-none absolute right-[10%] bottom-[18%] z-20 flex animate-[panelCardFloat2_6s_ease-in-out_infinite] flex-col gap-[3px] rounded-[10px] border border-l-2 border-white/18 border-l-[#00C4FF] bg-white/10 px-[14px] py-[10px] shadow-[0_4px_20px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-[8px]"
+              className="pointer-events-none absolute right-[10%] bottom-[18%] z-20 flex animate-[panelCardFloat2_2.5s_ease-in-out_infinite] flex-col gap-[3px] rounded-[10px] border border-l-2 border-white/18 border-l-[#00C4FF] bg-white/10 px-[14px] py-[10px] shadow-[0_4px_20px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-[8px]"
               style={{ animationDelay: "0.8s" }}
             >
               <span className="font-heading text-[18px] leading-none font-extrabold text-white drop-shadow-[0_0_16px_rgba(0,196,255,0.35)]">
@@ -207,7 +207,7 @@ function ServiceCard({ service, index }: { service: (typeof services)[0]; index:
 
             {/* Card C — middle-left */}
             <div
-              className="pointer-events-none absolute top-[48%] left-[8%] z-20 flex animate-[panelCardFloat3_4.5s_ease-in-out_infinite] flex-col gap-[3px] rounded-[10px] border border-l-2 border-white/18 border-l-[#00C4FF] bg-white/10 px-[14px] py-[10px] shadow-[0_4px_20px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-[8px]"
+              className="pointer-events-none absolute top-[48%] left-[8%] z-20 flex animate-[panelCardFloat3_2s_ease-in-out_infinite] flex-col gap-[3px] rounded-[10px] border border-l-2 border-white/18 border-l-[#00C4FF] bg-white/10 px-[14px] py-[10px] shadow-[0_4px_20px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-[8px]"
               style={{ animationDelay: "0.3s" }}
             >
               <span className="font-heading text-[18px] leading-none font-extrabold text-white drop-shadow-[0_0_16px_rgba(0,196,255,0.35)]">
@@ -224,7 +224,7 @@ function ServiceCard({ service, index }: { service: (typeof services)[0]; index:
           <>
             {/* Card A — top-right */}
             <div
-              className="pointer-events-none absolute top-[14%] right-[8%] z-20 flex animate-[panelCardFloat2_5.5s_ease-in-out_infinite] flex-col gap-[3px] rounded-[10px] border border-l-2 border-white/18 border-l-[#00C4FF] bg-white/10 px-[14px] py-[10px] shadow-[0_4px_20px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-[8px]"
+              className="pointer-events-none absolute top-[14%] right-[8%] z-20 flex animate-[panelCardFloat2_2.3s_ease-in-out_infinite] flex-col gap-[3px] rounded-[10px] border border-l-2 border-white/18 border-l-[#00C4FF] bg-white/10 px-[14px] py-[10px] shadow-[0_4px_20px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-[8px]"
               style={{ animationDelay: "0.2s" }}
             >
               <span className="font-heading text-[18px] leading-none font-extrabold text-white drop-shadow-[0_0_16px_rgba(0,196,255,0.35)]">
@@ -237,7 +237,7 @@ function ServiceCard({ service, index }: { service: (typeof services)[0]; index:
 
             {/* Card B — bottom-left */}
             <div
-              className="pointer-events-none absolute bottom-[16%] left-[8%] z-20 flex animate-[panelCardFloat1_6.5s_ease-in-out_infinite] flex-col gap-[3px] rounded-[10px] border border-l-2 border-white/18 border-l-[#00C4FF] bg-white/10 px-[14px] py-[10px] shadow-[0_4px_20px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-[8px]"
+              className="pointer-events-none absolute bottom-[16%] left-[8%] z-20 flex animate-[panelCardFloat1_2.7s_ease-in-out_infinite] flex-col gap-[3px] rounded-[10px] border border-l-2 border-white/18 border-l-[#00C4FF] bg-white/10 px-[14px] py-[10px] shadow-[0_4px_20px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-[8px]"
               style={{ animationDelay: "1s" }}
             >
               <span className="font-heading text-[18px] leading-none font-extrabold text-white drop-shadow-[0_0_16px_rgba(0,196,255,0.35)]">
@@ -250,7 +250,7 @@ function ServiceCard({ service, index }: { service: (typeof services)[0]; index:
 
             {/* Card C — top-left */}
             <div
-              className="pointer-events-none absolute top-[42%] left-[10%] z-20 flex animate-[panelCardFloat3_5s_ease-in-out_infinite] flex-col gap-[3px] rounded-[10px] border border-l-2 border-white/18 border-l-[#00C4FF] bg-white/10 px-[14px] py-[10px] shadow-[0_4px_20px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-[8px]"
+              className="pointer-events-none absolute top-[42%] left-[10%] z-20 flex animate-[panelCardFloat3_2.2s_ease-in-out_infinite] flex-col gap-[3px] rounded-[10px] border border-l-2 border-white/18 border-l-[#00C4FF] bg-white/10 px-[14px] py-[10px] shadow-[0_4px_20px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-[8px]"
               style={{ animationDelay: "0.5s" }}
             >
               <span className="font-heading text-[18px] leading-none font-extrabold text-white drop-shadow-[0_0_16px_rgba(0,196,255,0.35)]">
@@ -266,7 +266,7 @@ function ServiceCard({ service, index }: { service: (typeof services)[0]; index:
         {service.id === 3 && breakpoint !== "mobile" && (
           <>
             {/* Card A — top-left */}
-            <div className="pointer-events-none absolute top-[12%] left-[8%] z-20 flex animate-[panelCardFloat1_6s_ease-in-out_infinite] flex-col gap-[3px] rounded-[10px] border border-l-2 border-white/18 border-l-[#00C4FF] bg-white/10 px-[14px] py-[10px] shadow-[0_4px_20px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-[8px]">
+            <div className="pointer-events-none absolute top-[12%] left-[8%] z-20 flex animate-[panelCardFloat1_2.5s_ease-in-out_infinite] flex-col gap-[3px] rounded-[10px] border border-l-2 border-white/18 border-l-[#00C4FF] bg-white/10 px-[14px] py-[10px] shadow-[0_4px_20px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-[8px]">
               <span className="font-heading text-[18px] leading-none font-extrabold text-white drop-shadow-[0_0_16px_rgba(0,196,255,0.35)]">
                 99.9%
               </span>
@@ -277,7 +277,7 @@ function ServiceCard({ service, index }: { service: (typeof services)[0]; index:
 
             {/* Card B — bottom-right */}
             <div
-              className="pointer-events-none absolute right-[8%] bottom-[14%] z-20 flex animate-[panelCardFloat2_5s_ease-in-out_infinite] flex-col gap-[3px] rounded-[10px] border border-l-2 border-white/18 border-l-[#00C4FF] bg-white/10 px-[14px] py-[10px] shadow-[0_4px_20px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-[8px]"
+              className="pointer-events-none absolute right-[8%] bottom-[14%] z-20 flex animate-[panelCardFloat2_2s_ease-in-out_infinite] flex-col gap-[3px] rounded-[10px] border border-l-2 border-white/18 border-l-[#00C4FF] bg-white/10 px-[14px] py-[10px] shadow-[0_4px_20px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-[8px]"
               style={{ animationDelay: "0.7s" }}
             >
               <span className="font-heading text-[18px] leading-none font-extrabold text-white drop-shadow-[0_0_16px_rgba(0,196,255,0.35)]">
@@ -290,7 +290,7 @@ function ServiceCard({ service, index }: { service: (typeof services)[0]; index:
 
             {/* Card C — middle-right */}
             <div
-              className="pointer-events-none absolute top-[46%] right-[10%] z-20 flex animate-[panelCardFloat3_7s_ease-in-out_infinite] flex-col gap-[3px] rounded-[10px] border border-l-2 border-white/18 border-l-[#00C4FF] bg-white/10 px-[14px] py-[10px] shadow-[0_4px_20px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-[8px]"
+              className="pointer-events-none absolute top-[46%] right-[10%] z-20 flex animate-[panelCardFloat3_2.8s_ease-in-out_infinite] flex-col gap-[3px] rounded-[10px] border border-l-2 border-white/18 border-l-[#00C4FF] bg-white/10 px-[14px] py-[10px] shadow-[0_4px_20px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-[8px]"
               style={{ animationDelay: "1.2s" }}
             >
               <span className="font-heading text-[18px] leading-none font-extrabold text-white drop-shadow-[0_0_16px_rgba(0,196,255,0.35)]">
@@ -306,7 +306,7 @@ function ServiceCard({ service, index }: { service: (typeof services)[0]; index:
         {service.id === 4 && breakpoint !== "mobile" && (
           <>
             {/* Card A — top-right */}
-            <div className="pointer-events-none absolute top-[15%] right-[8%] z-20 flex animate-[panelCardFloat2_5s_ease-in-out_infinite] flex-col gap-[3px] rounded-[10px] border border-l-2 border-white/18 border-l-[#00C4FF] bg-white/10 px-[14px] py-[10px] shadow-[0_4px_20px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-[8px]">
+            <div className="pointer-events-none absolute top-[15%] right-[8%] z-20 flex animate-[panelCardFloat2_2s_ease-in-out_infinite] flex-col gap-[3px] rounded-[10px] border border-l-2 border-white/18 border-l-[#00C4FF] bg-white/10 px-[14px] py-[10px] shadow-[0_4px_20px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-[8px]">
               <span className="font-heading text-[18px] leading-none font-extrabold text-white drop-shadow-[0_0_16px_rgba(0,196,255,0.35)]">
                 24/7
               </span>
@@ -317,7 +317,7 @@ function ServiceCard({ service, index }: { service: (typeof services)[0]; index:
 
             {/* Card B — bottom-left */}
             <div
-              className="pointer-events-none absolute bottom-[16%] left-[8%] z-20 flex animate-[panelCardFloat1_6s_ease-in-out_infinite] flex-col gap-[3px] rounded-[10px] border border-l-2 border-white/18 border-l-[#00C4FF] bg-white/10 px-[14px] py-[10px] shadow-[0_4px_20px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-[8px]"
+              className="pointer-events-none absolute bottom-[16%] left-[8%] z-20 flex animate-[panelCardFloat1_2.4s_ease-in-out_infinite] flex-col gap-[3px] rounded-[10px] border border-l-2 border-white/18 border-l-[#00C4FF] bg-white/10 px-[14px] py-[10px] shadow-[0_4px_20px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-[8px]"
               style={{ animationDelay: "0.9s" }}
             >
               <span className="font-heading text-[18px] leading-none font-extrabold text-white drop-shadow-[0_0_16px_rgba(0,196,255,0.35)]">
@@ -330,7 +330,7 @@ function ServiceCard({ service, index }: { service: (typeof services)[0]; index:
 
             {/* Card C — middle-left */}
             <div
-              className="pointer-events-none absolute top-[44%] left-[8%] z-20 flex animate-[panelCardFloat3_5.5s_ease-in-out_infinite] flex-col gap-[3px] rounded-[10px] border border-l-2 border-white/18 border-l-[#00C4FF] bg-white/10 px-[14px] py-[10px] shadow-[0_4px_20px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-[8px]"
+              className="pointer-events-none absolute top-[44%] left-[8%] z-20 flex animate-[panelCardFloat3_2.3s_ease-in-out_infinite] flex-col gap-[3px] rounded-[10px] border border-l-2 border-white/18 border-l-[#00C4FF] bg-white/10 px-[14px] py-[10px] shadow-[0_4px_20px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-[8px]"
               style={{ animationDelay: "0.4s" }}
             >
               <span className="font-heading text-[18px] leading-none font-extrabold text-white drop-shadow-[0_0_16px_rgba(0,196,255,0.35)]">
