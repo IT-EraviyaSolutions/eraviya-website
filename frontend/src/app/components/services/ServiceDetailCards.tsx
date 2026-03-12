@@ -96,7 +96,6 @@ const services = [
       "Real-time inference & decision engines",
       "Explainable AI with audit trails",
     ],
-    chips: ["Real-time Processing", "Auto-scaling", "Explainable AI"],
     gradient: "linear-gradient(135deg, #0d3d6b, #0099D9)",
   },
   {
@@ -111,7 +110,6 @@ const services = [
       "Intelligent exception handling & escalation",
       "Real-time monitoring & SLA tracking",
     ],
-    chips: ["Exception Handling", "SLA Tracking", "Full Audit Log"],
     gradient: "linear-gradient(135deg, #0d2150, #1B6FA8)",
   },
   {
@@ -126,7 +124,6 @@ const services = [
       "Auto-scaling infrastructure (AWS / GCP / Azure)",
       "CI/CD pipelines & zero-downtime deploys",
     ],
-    chips: ["Multi-tenant", "Auto-scaling", "Zero Downtime"],
     gradient: "linear-gradient(135deg, #0a2440, #00C4FF)",
   },
   {
@@ -141,7 +138,6 @@ const services = [
       "CRM integration for lead qualification & handoff",
       "Full call transcription & analytics",
     ],
-    chips: ["24/7 Coverage", "CRM Sync", "Live Transcription"],
     gradient: "linear-gradient(135deg, #1B2A6B, #0d3d6b)",
   },
 ]
@@ -412,7 +408,10 @@ function ServiceCard({ service, index }: { service: (typeof services)[0]; index:
           }}
         >
           <span>Get a Custom Quote</span>
-          <ArrowRight className="arrow-icon block transition-transform duration-[280ms] ease-[cubic-bezier(0.34,1.56,0.64,1)]" size={16} />
+          <ArrowRight
+            className="arrow-icon block transition-transform duration-[280ms] ease-[cubic-bezier(0.34,1.56,0.64,1)]"
+            size={16}
+          />
         </button>
       </div>
     </motion.div>
