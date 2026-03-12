@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { motion } from "motion/react"
 import { useNavigate } from "react-router-dom"
-import { Sun, Layers, LayoutGrid, Mic, Check, Webhook, Cpu, Cloud } from "lucide-react"
+import { Sun, Layers, LayoutGrid, Mic, Check, Webhook, Cpu, Cloud, ArrowRight } from "lucide-react"
 import { useBreakpoint } from "../../hooks/useBreakpoint"
 import {
   SiPython,
@@ -385,7 +385,7 @@ function ServiceCard({ service, index }: { service: (typeof services)[0]; index:
 
         {/* CTA Button */}
         <button
-          onClick={() => navigate("/contact")}
+          onClick={() => navigate("/contact#contact-form")}
           className={`from-primary to-secondary relative mt-8 inline-flex cursor-pointer items-center justify-center gap-[10px] overflow-hidden rounded-[10px] border-none bg-gradient-to-br px-8 py-[14px] font-sans text-[15px] font-semibold text-white shadow-[0_4px_16px_rgba(0,153,217,0.25)] transition-all duration-[280ms] ease-in-out ${
             breakpoint === "mobile" ? "w-full" : "w-auto"
           }`}
@@ -394,15 +394,15 @@ function ServiceCard({ service, index }: { service: (typeof services)[0]; index:
             const el = e.currentTarget
             el.style.background = "linear-gradient(135deg, #00AAEE, #1B2A6B)"
             el.style.boxShadow = "0 8px 32px rgba(0,153,217,0.45), 0 2px 8px rgba(27,42,107,0.20)"
-            const svg = el.querySelector(".arrow-icon") as HTMLElement
-            if (svg) svg.style.transform = "translateX(5px)"
+            const icon = el.querySelector(".arrow-icon") as HTMLElement
+            if (icon) icon.style.transform = "translateX(5px)"
           }}
           onMouseLeave={(e) => {
             const el = e.currentTarget
             el.style.background = ""
             el.style.boxShadow = ""
-            const svg = el.querySelector(".arrow-icon") as HTMLElement
-            if (svg) svg.style.transform = ""
+            const icon = el.querySelector(".arrow-icon") as HTMLElement
+            if (icon) icon.style.transform = ""
           }}
           onMouseDown={(e) => {
             e.currentTarget.style.boxShadow = "0 2px 8px rgba(0,153,217,0.20)"
@@ -412,19 +412,7 @@ function ServiceCard({ service, index }: { service: (typeof services)[0]; index:
           }}
         >
           <span>Get a Custom Quote</span>
-          <svg
-            className="arrow-icon block transition-transform duration-[280ms] ease-[cubic-bezier(0.34,1.56,0.64,1)]"
-            width="13"
-            height="13"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="white"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="M5 12h14M12 5l7 7-7 7" />
-          </svg>
+          <ArrowRight className="arrow-icon block transition-transform duration-[280ms] ease-[cubic-bezier(0.34,1.56,0.64,1)]" size={16} />
         </button>
       </div>
     </motion.div>
