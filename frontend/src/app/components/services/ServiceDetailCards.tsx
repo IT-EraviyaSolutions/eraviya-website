@@ -86,6 +86,20 @@ function TechBadge({ name }: TechBadgeProps) {
 const services = [
   {
     id: 1,
+    icon: Mic,
+    tag: "24/7 AUTONOMOUS OPS",
+    title: "Intelligent Voice Agents",
+    description:
+      "AI voice agents that handle calls naturally qualifying leads, answering queries, and escalating to humans only when needed. Available 24/7.",
+    features: [
+      "Natural language understanding & context memory",
+      "CRM integration for lead qualification & handoff",
+      "Full call transcription & analytics",
+    ],
+    gradient: "linear-gradient(135deg, #1B2A6B, #0d3d6b)",
+  },
+  {
+    id: 2,
     icon: Sun,
     tag: "ADAPTIVE AI",
     title: "AI Applications",
@@ -99,7 +113,7 @@ const services = [
     gradient: "linear-gradient(135deg, #0d3d6b, #0099D9)",
   },
   {
-    id: 2,
+    id: 3,
     icon: Layers,
     tag: "WORKFLOW INTELLIGENCE",
     title: "Process Automation",
@@ -113,7 +127,7 @@ const services = [
     gradient: "linear-gradient(135deg, #0d2150, #1B6FA8)",
   },
   {
-    id: 3,
+    id: 4,
     icon: LayoutGrid,
     tag: "SCALABLE INFRASTRUCTURE",
     title: "Custom SaaS Platforms",
@@ -125,20 +139,6 @@ const services = [
       "CI/CD pipelines & zero-downtime deploys",
     ],
     gradient: "linear-gradient(135deg, #0a2440, #00C4FF)",
-  },
-  {
-    id: 4,
-    icon: Mic,
-    tag: "24/7 AUTONOMOUS OPS",
-    title: "Intelligent Voice Agents",
-    description:
-      "AI voice agents that handle calls naturally qualifying leads, answering queries, and escalating to humans only when needed. Available 24/7.",
-    features: [
-      "Natural language understanding & context memory",
-      "CRM integration for lead qualification & handoff",
-      "Full call transcription & analytics",
-    ],
-    gradient: "linear-gradient(135deg, #1B2A6B, #0d3d6b)",
   },
 ]
 
@@ -182,6 +182,46 @@ function ServiceCard({ service, index }: { service: (typeof services)[0]; index:
         {/* Floating metric cards based on service ID */}
         {service.id === 1 && breakpoint !== "mobile" && (
           <>
+            {/* Card A — top-right */}
+            <div className="pointer-events-none absolute top-[15%] right-[8%] z-20 flex animate-[panelCardFloat2_2s_ease-in-out_infinite] flex-col gap-[3px] rounded-[10px] border border-l-2 border-white/18 border-l-[#00C4FF] bg-white/10 px-[14px] py-[10px] shadow-[0_4px_20px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-[8px]">
+              <span className="font-heading text-[18px] leading-none font-extrabold text-white drop-shadow-[0_0_16px_rgba(0,196,255,0.35)]">
+                24/7
+              </span>
+              <span className="font-sans text-[10px] leading-none font-medium tracking-[0.3px] whitespace-nowrap text-white/60">
+                Always Available
+              </span>
+            </div>
+
+            {/* Card B — bottom-left */}
+            <div
+              className="pointer-events-none absolute bottom-[16%] left-[8%] z-20 flex animate-[panelCardFloat1_2.4s_ease-in-out_infinite] flex-col gap-[3px] rounded-[10px] border border-l-2 border-white/18 border-l-[#00C4FF] bg-white/10 px-[14px] py-[10px] shadow-[0_4px_20px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-[8px]"
+              style={{ animationDelay: "0.9s" }}
+            >
+              <span className="font-heading text-[18px] leading-none font-extrabold text-white drop-shadow-[0_0_16px_rgba(0,196,255,0.35)]">
+                &lt; 2s
+              </span>
+              <span className="font-sans text-[10px] leading-none font-medium tracking-[0.3px] whitespace-nowrap text-white/60">
+                Response Latency
+              </span>
+            </div>
+
+            {/* Card C — middle-left */}
+            <div
+              className="pointer-events-none absolute top-[44%] left-[8%] z-20 flex animate-[panelCardFloat3_2.3s_ease-in-out_infinite] flex-col gap-[3px] rounded-[10px] border border-l-2 border-white/18 border-l-[#00C4FF] bg-white/10 px-[14px] py-[10px] shadow-[0_4px_20px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-[8px]"
+              style={{ animationDelay: "0.4s" }}
+            >
+              <span className="font-heading text-[18px] leading-none font-extrabold text-white drop-shadow-[0_0_16px_rgba(0,196,255,0.35)]">
+                98%
+              </span>
+              <span className="font-sans text-[10px] leading-none font-medium tracking-[0.3px] whitespace-nowrap text-white/60">
+                Call Resolution Rate
+              </span>
+            </div>
+          </>
+        )}
+
+        {service.id === 2 && breakpoint !== "mobile" && (
+          <>
             {/* Card A — top-left */}
             <div className="pointer-events-none absolute top-[15%] left-[10%] z-20 flex animate-[panelCardFloat1_1.2s_ease-in-out_infinite] flex-col gap-[3px] rounded-[10px] border border-l-2 border-white/18 border-l-[#00C4FF] bg-white/10 px-3 py-2 shadow-[0_4px_20px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-[8px]">
               <span className="font-heading text-[15px] leading-none font-extrabold text-white drop-shadow-[0_0_16px_rgba(0,196,255,0.35)]">
@@ -220,7 +260,7 @@ function ServiceCard({ service, index }: { service: (typeof services)[0]; index:
           </>
         )}
 
-        {service.id === 2 && breakpoint !== "mobile" && (
+        {service.id === 3 && breakpoint !== "mobile" && (
           <>
             {/* Card A — top-right */}
             <div
@@ -263,7 +303,7 @@ function ServiceCard({ service, index }: { service: (typeof services)[0]; index:
           </>
         )}
 
-        {service.id === 3 && breakpoint !== "mobile" && (
+        {service.id === 4 && breakpoint !== "mobile" && (
           <>
             {/* Card A — top-left */}
             <div className="pointer-events-none absolute top-[12%] left-[8%] z-20 flex animate-[panelCardFloat1_2.5s_ease-in-out_infinite] flex-col gap-[3px] rounded-[10px] border border-l-2 border-white/18 border-l-[#00C4FF] bg-white/10 px-[14px] py-[10px] shadow-[0_4px_20px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-[8px]">
@@ -298,46 +338,6 @@ function ServiceCard({ service, index }: { service: (typeof services)[0]; index:
               </span>
               <span className="font-sans text-[10px] leading-none font-medium tracking-[0.3px] whitespace-nowrap text-white/60">
                 Downtime Deploys
-              </span>
-            </div>
-          </>
-        )}
-
-        {service.id === 4 && breakpoint !== "mobile" && (
-          <>
-            {/* Card A — top-right */}
-            <div className="pointer-events-none absolute top-[15%] right-[8%] z-20 flex animate-[panelCardFloat2_2s_ease-in-out_infinite] flex-col gap-[3px] rounded-[10px] border border-l-2 border-white/18 border-l-[#00C4FF] bg-white/10 px-[14px] py-[10px] shadow-[0_4px_20px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-[8px]">
-              <span className="font-heading text-[18px] leading-none font-extrabold text-white drop-shadow-[0_0_16px_rgba(0,196,255,0.35)]">
-                24/7
-              </span>
-              <span className="font-sans text-[10px] leading-none font-medium tracking-[0.3px] whitespace-nowrap text-white/60">
-                Always Available
-              </span>
-            </div>
-
-            {/* Card B — bottom-left */}
-            <div
-              className="pointer-events-none absolute bottom-[16%] left-[8%] z-20 flex animate-[panelCardFloat1_2.4s_ease-in-out_infinite] flex-col gap-[3px] rounded-[10px] border border-l-2 border-white/18 border-l-[#00C4FF] bg-white/10 px-[14px] py-[10px] shadow-[0_4px_20px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-[8px]"
-              style={{ animationDelay: "0.9s" }}
-            >
-              <span className="font-heading text-[18px] leading-none font-extrabold text-white drop-shadow-[0_0_16px_rgba(0,196,255,0.35)]">
-                &lt; 2s
-              </span>
-              <span className="font-sans text-[10px] leading-none font-medium tracking-[0.3px] whitespace-nowrap text-white/60">
-                Response Latency
-              </span>
-            </div>
-
-            {/* Card C — middle-left */}
-            <div
-              className="pointer-events-none absolute top-[44%] left-[8%] z-20 flex animate-[panelCardFloat3_2.3s_ease-in-out_infinite] flex-col gap-[3px] rounded-[10px] border border-l-2 border-white/18 border-l-[#00C4FF] bg-white/10 px-[14px] py-[10px] shadow-[0_4px_20px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-[8px]"
-              style={{ animationDelay: "0.4s" }}
-            >
-              <span className="font-heading text-[18px] leading-none font-extrabold text-white drop-shadow-[0_0_16px_rgba(0,196,255,0.35)]">
-                98%
-              </span>
-              <span className="font-sans text-[10px] leading-none font-medium tracking-[0.3px] whitespace-nowrap text-white/60">
-                Call Resolution Rate
               </span>
             </div>
           </>
