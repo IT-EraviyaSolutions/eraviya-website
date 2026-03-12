@@ -88,14 +88,13 @@ const services = [
     id: 1,
     icon: Sun,
     tag: "ADAPTIVE AI",
-    title: "AI-Powered Applications",
+    title: "AI Applications",
     description:
-      "We build intelligent applications that perceive context, learn from usage patterns, and continuously improve. From smart recommendation engines to predictive analytics dashboards — every application delivers measurable impact.",
+      "Intelligent applications that learn from usage patterns and continuously improve from recommendation engines to predictive dashboards.",
     features: [
-      "Custom ML model training and integration",
-      "Real-time inference and adaptive decision engines",
-      "Seamless integration with existing enterprise systems",
-      "Explainable AI with human-readable audit trails",
+      "Custom ML model training & integration",
+      "Real-time inference & decision engines",
+      "Explainable AI with audit trails",
     ],
     chips: ["Real-time Processing", "Auto-scaling", "Explainable AI"],
     gradient: "linear-gradient(135deg, #0d3d6b, #0099D9)",
@@ -106,12 +105,11 @@ const services = [
     tag: "WORKFLOW INTELLIGENCE",
     title: "Process Automation",
     description:
-      "We map, digitize, and automate complex operational workflows — including the edge cases that break traditional automation. Our systems handle exceptions, escalate intelligently, and give full visibility at every step.",
+      "Automate complex workflows including edge cases that break traditional automation with intelligent exception handling and full visibility at every step.",
     features: [
-      "End-to-end workflow mapping and gap analysis",
-      "Intelligent exception handling and escalation routing",
-      "RPA integration with AI decision layers on top",
-      "Real-time monitoring dashboards and SLA tracking",
+      "End-to-end workflow mapping & gap analysis",
+      "Intelligent exception handling & escalation",
+      "Real-time monitoring & SLA tracking",
     ],
     chips: ["Exception Handling", "SLA Tracking", "Full Audit Log"],
     gradient: "linear-gradient(135deg, #0d2150, #1B6FA8)",
@@ -122,12 +120,11 @@ const services = [
     tag: "SCALABLE INFRASTRUCTURE",
     title: "Custom SaaS Platforms",
     description:
-      "We architect and build cloud-native SaaS products from the ground up — multi-tenant, auto-scaling, and built for enterprise reliability. Whether you need a client-facing portal or a market-ready product, we build it right.",
+      "Cloud-native SaaS products built from the ground up multi-tenant, auto-scaling, and enterprise-ready.",
     features: [
-      "Multi-tenant architecture with role-based access control",
-      "Auto-scaling cloud infrastructure (AWS / GCP / Azure)",
-      "Full-stack: React frontend + Node/Python backend",
-      "CI/CD pipelines and zero-downtime deploys",
+      "Multi-tenant architecture with role-based access",
+      "Auto-scaling infrastructure (AWS / GCP / Azure)",
+      "CI/CD pipelines & zero-downtime deploys",
     ],
     chips: ["Multi-tenant", "Auto-scaling", "Zero Downtime"],
     gradient: "linear-gradient(135deg, #0a2440, #00C4FF)",
@@ -138,12 +135,11 @@ const services = [
     tag: "24/7 AUTONOMOUS OPS",
     title: "Intelligent Voice Agents",
     description:
-      "Our AI voice agents handle inbound and outbound calls with natural conversational intelligence — qualifying leads, answering queries, scheduling appointments, and escalating to humans only when truly needed. Available 24/7.",
+      "AI voice agents that handle calls naturally qualifying leads, answering queries, and escalating to humans only when needed. Available 24/7.",
     features: [
-      "Natural language understanding with context memory",
-      "CRM integration for live lead qualification and handoff",
-      "Configurable escalation triggers and live agent transfer",
-      "Full call transcription, analytics, and performance dashboards",
+      "Natural language understanding & context memory",
+      "CRM integration for lead qualification & handoff",
+      "Full call transcription & analytics",
     ],
     chips: ["24/7 Coverage", "CRM Sync", "Live Transcription"],
     gradient: "linear-gradient(135deg, #1B2A6B, #0d3d6b)",
@@ -164,7 +160,7 @@ function ServiceCard({ service, index }: { service: (typeof services)[0]; index:
           ? "shadow-[0_16px_48px_rgba(27,42,107,0.12)]"
           : "shadow-[0_4px_24px_rgba(27,42,107,0.07)]"
       } ${breakpoint === "mobile" ? "flex flex-col" : "grid grid-cols-2"} ${
-        breakpoint !== "mobile" ? "md:min-h-[420px]" : ""
+        breakpoint !== "mobile" ? "md:min-h-[340px]" : ""
       }`}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
@@ -178,7 +174,7 @@ function ServiceCard({ service, index }: { service: (typeof services)[0]; index:
           order: breakpoint === "mobile" ? 0 : isVisualLeft ? 0 : 1,
         }}
         className={`relative flex flex-col items-center justify-center gap-6 overflow-hidden ${
-          breakpoint === "mobile" ? "h-[220px] w-full rounded-t-3xl px-5 py-9" : "w-auto p-12"
+          breakpoint === "mobile" ? "h-[220px] w-full rounded-t-3xl px-5 py-9" : "w-auto p-8"
         }`}
       >
         {/* Icon with glow */}
@@ -355,7 +351,7 @@ function ServiceCard({ service, index }: { service: (typeof services)[0]; index:
       {/* Text Panel */}
       <div
         className={`flex flex-col justify-center ${
-          breakpoint === "mobile" ? "rounded-b-3xl px-5 py-7" : "px-[52px] py-12"
+          breakpoint === "mobile" ? "rounded-b-3xl px-5 py-7" : "px-[40px] py-8"
         }`}
       >
         {/* Tag */}
@@ -376,7 +372,7 @@ function ServiceCard({ service, index }: { service: (typeof services)[0]; index:
         </p>
 
         {/* Features List */}
-        <div className="mb-6">
+        <div className="mb-3">
           {service.features.map((feature) => (
             <div key={feature} className="mb-3 flex items-start gap-3">
               <div className="bg-primary/10 flex h-[22px] w-[22px] flex-shrink-0 items-center justify-center rounded-full">
@@ -472,7 +468,7 @@ export function ServiceDetailCards() {
               Complete Service Offerings
             </h2>
             <p className="text-muted-foreground font-sans text-[18px]">
-              Each service is a complete discipline — not a feature list.
+              Each service is a complete discipline not a feature list.
             </p>
           </div>
 
