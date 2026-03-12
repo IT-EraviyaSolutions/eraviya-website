@@ -1,6 +1,6 @@
 import darkLogo from "@/assets/eraviya-logo-white.webp"
 import letterMarkLogo from "@/assets/eraviyaLogoLetterMark.webp"
-import { Clock, Github, Linkedin, Mail, MapPin, Phone, Instagram } from "lucide-react"
+import { Clock, Github, Linkedin, Mail, MapPin, Phone, Instagram, Facebook } from "lucide-react"
 import { Link } from "react-router-dom"
 import { useBreakpoint } from "../hooks/useBreakpoint"
 
@@ -130,6 +130,11 @@ export function Footer() {
                     icon: <Instagram size={16} />,
                     label: "Instagram",
                     href: "https://instagram.com/eraviyasolutions",
+                  },
+                  {
+                    icon: <Facebook size={16} />,
+                    label: "Facebook",
+                    href: "https://www.facebook.com/share/1HNDFUwZbs/",
                   },
                   {
                     icon: <Github size={16} />,

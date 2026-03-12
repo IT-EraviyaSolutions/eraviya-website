@@ -1,4 +1,4 @@
-import { Mail, Globe, Clock, Linkedin, Github, Instagram, ArrowRight } from "lucide-react"
+import { Mail, Globe, Clock, Linkedin, Github, Instagram, Facebook, ArrowRight } from "lucide-react"
 import { ContactForm } from "./ContactForm"
 import { useBreakpoint } from "@/app/hooks/useBreakpoint"
 
@@ -103,6 +103,12 @@ export function ContactSection() {
                     label: "Instagram",
                     href: "https://instagram.com/eraviyasolutions",
                     color: "#0077B5",
+                  },
+                  {
+                    icon: <Facebook size={18} />,
+                    label: "Facebook",
+                    href: "https://www.facebook.com/share/1HNDFUwZbs/",
+                    color: "#1877F2",
                   },
                   {
                     icon: <Github size={18} />,
