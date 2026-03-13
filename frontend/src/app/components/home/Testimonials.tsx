@@ -1,5 +1,5 @@
 import { motion, useMotionValueEvent, useScroll, useTransform } from "motion/react"
-import { Quote } from "lucide-react"
+import { Quote, Star } from "lucide-react"
 import { useBreakpoint } from "../../hooks/useBreakpoint"
 import { useRef, useState } from "react"
 
@@ -27,31 +27,23 @@ export function Testimonials() {
   const testimonials = [
     {
       quote:
-        "Professional, innovative, and reliable. Eraviya's AI app solution revolutionized how we engage with our customers.",
-      author: "Emily Chen",
-      role: "Marketing Director",
-      company: "RetailMax Solutions",
+        "Good work delivered on time. Very professional approach to the project with excellent communication throughout.",
+      author: "Daniel",
     },
     {
       quote:
         "Their AI integration streamlined our entire workflow. What seemed impossible became achievable with their technical expertise.",
       author: "Michael Brown",
-      role: "CEO",
-      company: "DataFlow Systems",
     },
     {
       quote:
         "Outstanding communication throughout the project. The Eraviya team truly understands how to translate business needs into technical solutions.",
       author: "Lisa Anderson",
-      role: "Product Manager",
-      company: "InnovateTech Labs",
     },
     {
       quote:
         "We've worked with many development teams, but Eraviya stands out for their commitment to quality and innovative approach.",
       author: "David Kim",
-      role: "Founder & CEO",
-      company: "Startup Hub",
     },
   ]
 
@@ -96,9 +88,13 @@ export function Testimonials() {
                   <p className="mb-0.5 font-[Plus_Jakarta_Sans,sans-serif] text-[14px] font-bold text-[#1B2A6B]">
                     {testimonial.author}
                   </p>
-                  <p className="font-[Inter,sans-serif] text-[12px] text-[#6B7A99]">
-                    {testimonial.role}, {testimonial.company}
-                  </p>
+                  <div className="flex gap-0.5 text-[#FFD700]">
+                    <Star className="h-3.5 w-3.5 fill-[#FFD700]" />
+                    <Star className="h-3.5 w-3.5 fill-[#FFD700]" />
+                    <Star className="h-3.5 w-3.5 fill-[#FFD700]" />
+                    <Star className="h-3.5 w-3.5 fill-[#FFD700]" />
+                    <Star className="h-3.5 w-3.5 fill-[#FFD700]" />
+                  </div>
                 </div>
               </motion.div>
             ))}
@@ -132,9 +128,13 @@ export function Testimonials() {
                   <p className="mb-1 font-[Plus_Jakarta_Sans,sans-serif] text-[16px] font-bold text-[#1B2A6B]">
                     {testimonial.author}
                   </p>
-                  <p className="font-[Inter,sans-serif] text-[13px] text-[#6B7A99]">
-                    {testimonial.role}, {testimonial.company}
-                  </p>
+                  <div className="flex gap-0.5 text-[#FFD700]">
+                    <Star className="h-4 w-4 fill-[#FFD700]" />
+                    <Star className="h-4 w-4 fill-[#FFD700]" />
+                    <Star className="h-4 w-4 fill-[#FFD700]" />
+                    <Star className="h-4 w-4 fill-[#FFD700]" />
+                    <Star className="h-4 w-4 fill-[#FFD700]" />
+                  </div>
                 </div>
               </motion.div>
             ))}
@@ -203,9 +203,13 @@ export function Testimonials() {
                     <p className="mb-1.5 font-[Plus_Jakarta_Sans,sans-serif] text-[clamp(16px,1.2vw,18px)] font-bold text-[#1B2A6B]">
                       {testimonial.author}
                     </p>
-                    <p className="font-[Inter,sans-serif] text-[clamp(13px,1vw,14px)] text-[#6B7A99]">
-                      {testimonial.role}, {testimonial.company}
-                    </p>
+                    <div className="flex gap-1 text-[#FFD700]">
+                      <Star className="h-[clamp(14px,1.1vw,16px)] w-[clamp(14px,1.1vw,16px)] fill-[#FFD700]" />
+                      <Star className="h-[clamp(14px,1.1vw,16px)] w-[clamp(14px,1.1vw,16px)] fill-[#FFD700]" />
+                      <Star className="h-[clamp(14px,1.1vw,16px)] w-[clamp(14px,1.1vw,16px)] fill-[#FFD700]" />
+                      <Star className="h-[clamp(14px,1.1vw,16px)] w-[clamp(14px,1.1vw,16px)] fill-[#FFD700]" />
+                      <Star className="h-[clamp(14px,1.1vw,16px)] w-[clamp(14px,1.1vw,16px)] fill-[#FFD700]" />
+                    </div>
                   </div>
                 </motion.div>
               )
