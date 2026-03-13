@@ -125,7 +125,7 @@ export function AdminLoginPage() {
         </div>
 
         {/* Footer */}
-        <p className="mt-6 text-center text-xs text-gray-500">Eraviya Solutions — Admin Panel</p>
+        <p className="mt-6 text-center text-xs text-gray-500">Eraviya Solutions - Admin Panel</p>
       </div>
     </div>
   )

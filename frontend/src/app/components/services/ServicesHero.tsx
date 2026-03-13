@@ -62,7 +62,7 @@ export function ServicesHero() {
           transition={{ duration: 0.6, delay: 0.7 }}
         >
           We don't build demos. We build production systems that handle real load, real edge cases,
-          and real business outcomes — across four core disciplines.
+          and real business outcomes across four core disciplines.
         </motion.p>
       </div>
     </section>

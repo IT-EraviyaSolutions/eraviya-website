@@ -10,7 +10,7 @@ const services = [
     tag: "24/7 AUTONOMOUS OPS",
     title: "Intelligent Voice Agents",
     description:
-      "AI voice systems that communicate, qualify leads, resolve queries, and escalate — around the clock, every day.",
+      "AI voice systems that communicate, qualify leads, resolve queries, and escalate around the clock, every day.",
     bandGradient: "linear-gradient(135deg, #E6F7FD, #C8EEFA)",
   },
   {

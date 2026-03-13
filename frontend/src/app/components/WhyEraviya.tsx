@@ -6,19 +6,19 @@ const features = [
     icon: Users,
     title: "Human Oversight Built In",
     description:
-      "Control, accountability, and approvals where they matter most — AI that enhances human decision-making.",
+      "Control, accountability, and approvals where they matter most, with AI that enhances human decision-making.",
   },
   {
     icon: TrendingUp,
     title: "Measurable Outcomes",
     description:
-      "Every system we build is tied to real operational results — not vanity metrics, but genuine efficiency gains.",
+      "Every system we build is tied to real operational results, not vanity metrics, but genuine efficiency gains.",
   },
   {
     icon: Lock,
     title: "Security-First Architecture",
     description:
-      "Enterprise-grade security engineered alongside AI performance — never bolted on as an afterthought.",
+      "Enterprise-grade security engineered alongside AI performance, never bolted on as an afterthought.",
   },
 ]
 
@@ -49,7 +49,7 @@ export function WhyEraviya() {
             </h2>
 
             <p className="font-['DM_Sans',sans-serif] text-[17px] leading-[1.8] text-[#6B7A99]">
-              We combine advanced AI with disciplined engineering — building secure, high-impact
+              We combine advanced AI with disciplined engineering, building secure, high-impact
               digital products at minimum cost, without compromising quality or performance.
             </p>
           </motion.div>

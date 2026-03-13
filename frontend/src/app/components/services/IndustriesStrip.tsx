@@ -40,7 +40,7 @@ export function IndustriesStrip() {
             marginBottom: "40px",
           }}
         >
-          Our services are deployed across 5 verticals — each with requirements we understand
+          Our services are deployed across 5 verticals, each with requirements we understand
           deeply.
         </p>
 

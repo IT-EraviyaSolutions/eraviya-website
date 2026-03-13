@@ -215,7 +215,7 @@ export function PortfolioDetailPage() {
         {/* Content wrapper */}
         <div className="flex h-full flex-col justify-center px-3 pt-[104px] pb-12 sm:px-4 sm:pt-[116px] sm:pb-16 lg:px-[7%] lg:pt-[96px] lg:pb-24">
           <div className="w-full max-w-[600px]">
-            {/* BACK BUTTON — first element inside content wrapper */}
+            {/* BACK BUTTON - first element inside content wrapper */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}

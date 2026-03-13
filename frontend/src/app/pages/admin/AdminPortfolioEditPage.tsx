@@ -119,7 +119,7 @@ const mockProject: ProjectData = {
   tech_category: "AI Automation",
   band_gradient: "linear-gradient(135deg, #0d1f5c, #0099D9)",
   description:
-    "End-to-end AI platform triaging insurance claims, extracting key data, routing to adjusters — reducing processing time by 73%.",
+    "End-to-end AI platform triaging insurance claims, extracting key data, routing to adjusters, reducing processing time by 73%.",
   challenge:
     "A major regional insurance provider was manually processing 12,000+ claims per month across a team of 40 adjusters. The process was slow, error-prone, and impossible to scale.",
   solution:

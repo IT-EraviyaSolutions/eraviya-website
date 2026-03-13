@@ -100,7 +100,7 @@ export function HowWeWork() {
           color: "#6B7A99",
         }}
       >
-        From discovery to deployment — clear, collaborative, and always in control.
+        From discovery to deployment, clear, collaborative, and always in control.
       </p>
     </motion.div>
   )
