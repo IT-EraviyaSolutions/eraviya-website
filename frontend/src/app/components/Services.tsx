@@ -6,6 +6,15 @@ import { Sun, Layers, LayoutGrid, Mic } from "lucide-react"
 const services = [
   {
     id: 1,
+    icon: Mic,
+    tag: "24/7 AUTONOMOUS OPS",
+    title: "Intelligent Voice Agents",
+    description:
+      "AI voice systems that communicate, qualify leads, resolve queries, and escalate — around the clock, every day.",
+    bandGradient: "linear-gradient(135deg, #E6F7FD, #C8EEFA)",
+  },
+  {
+    id: 2,
     icon: Sun,
     tag: "ADAPTIVE AI",
     title: "AI Sales Automation",
@@ -14,7 +23,7 @@ const services = [
     bandGradient: "linear-gradient(135deg, #EBF5FF, #D0E8F8)",
   },
   {
-    id: 2,
+    id: 3,
     icon: Layers,
     tag: "WORKFLOW INTELLIGENCE",
     title: "Process Automation",
@@ -23,21 +32,12 @@ const services = [
     bandGradient: "linear-gradient(135deg, #EDF0FD, #D8DEFA)",
   },
   {
-    id: 3,
+    id: 4,
     icon: LayoutGrid,
     tag: "SCALABLE INFRASTRUCTURE",
     title: "Custom SaaS Applications",
     description:
       "Scalable cloud platforms engineered for enterprise performance, built around your exact operational needs.",
-    bandGradient: "linear-gradient(135deg, #E6F7FD, #C8EEFA)",
-  },
-  {
-    id: 4,
-    icon: Mic,
-    tag: "24/7 AUTONOMOUS OPS",
-    title: "Intelligent Voice Agents",
-    description:
-      "AI voice systems that communicate, qualify leads, resolve queries, and escalate — around the clock, every day.",
     bandGradient: "linear-gradient(135deg, #E8F0FE, #C5D5F8)",
   },
 ]

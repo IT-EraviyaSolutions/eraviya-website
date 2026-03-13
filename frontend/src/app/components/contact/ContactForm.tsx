@@ -7,10 +7,10 @@ import { FileUpload, FileUploadRef, FileWithId } from "./FileUpload"
 
 // Service and budget options
 const serviceOptions = [
+  "Intelligent Voice Agents",
   "AI Sales Automation",
   "Process Automation",
   "Custom SaaS Application",
-  "Intelligent Voice Agents",
   "Not Sure Yet",
 ] as const
 
