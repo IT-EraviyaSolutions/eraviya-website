@@ -5,6 +5,9 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { z } from "zod"
 import { FileUpload, FileUploadRef, FileWithId } from "./FileUpload"
 
+const WEB3FORMS_ACCESS_KEY =
+  import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || "508b1a20-0409-4bca-a575-4b79f38bc027"
+
 // Service and budget options
 const serviceOptions = [
   "Intelligent Voice Agents",
@@ -69,15 +72,31 @@ export function ContactForm() {
       try {
         setSubmitError(null)
 
-        await new Promise((resolve, reject) => {
-          setTimeout(() => {
-            if (Math.random() < 0.1) {
-              reject(new Error("Network error: Unable to submit form. Please try again."))
-            } else {
-              resolve(undefined)
-            }
-          }, 1000)
+        const response = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_ACCESS_KEY,
+            subject: "New Contact Form Submission from Eraviya Website",
+            from_name: data.name,
+            reply_to: data.email,
+            // Form data as structured fields
+            data: {
+              name: data.name,
+              email: data.email,
+              company: data.company || "Not provided",
+              service: data.service,
+              budget: data.budget || "Not specified",
+              message: data.message,
+            },
+          }),
         })
+
+        const result = await response.json()
+
+        if (!response.ok || result.success === false) {
+          throw new Error(result.message || "Failed to send message. Please try again.")
+        }
 
         setSubmitted(true)
         fileUploadRef.current?.resetFiles()
@@ -128,10 +147,7 @@ export function ContactForm() {
           </button>
         </div>
       ) : (
-        <form
-          onSubmit={handleSubmit(submitHandler)}
-          className="space-y-4"
-        >
+        <form onSubmit={handleSubmit(submitHandler)} className="space-y-4">
           <input
             id="name"
             type="text"
