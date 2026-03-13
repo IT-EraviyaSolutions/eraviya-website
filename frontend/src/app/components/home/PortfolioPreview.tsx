@@ -4,36 +4,36 @@ import { useNavigate, Link } from "react-router-dom"
 import { useBreakpoint } from "../../hooks/useBreakpoint"
 
 const bigProject = {
-  slug: "claims-platform",
-  title: "Automated Claims Intelligence Platform",
+  slug: "guerilla-fi",
+  title: "Guerilla Fi Automation",
   description:
-    "End-to-end AI platform that triages incoming insurance claims, extracts key data, routes to the right adjuster, and flags anomalies — reducing processing time by 73%.",
-  metrics: "73% faster processing · 12k+ claims/month · Insurance",
-  industryTag: "Insurance",
-  techTag: "AI Automation",
+    "GuerillaFi's onboarding system is a fully automated client delivery engine that orchestrates payment processing, contract signing, AI build deployment, and multi-platform ad campaign launches.",
+  metrics: "67% faster launch · 7 days to live · Sales & Marketing",
+  industryTag: "Sales & Marketing",
+  techTag: "Process Automation",
   gradient: "linear-gradient(135deg, #0d1f5c, #0099D9)",
 }
 
 const smallProjects = [
   {
-    slug: "voice-agent",
-    title: "Patient Intake Voice Agent",
+    slug: "conexus-ai",
+    title: "Conexus AI",
     description:
-      "AI voice agent handling appointment scheduling and patient triage across 3 healthcare networks.",
-    metrics: "40% admin reduction · 24/7 coverage",
-    industryTag: "Healthcare",
-    techTag: "Voice AI",
+      "Conexus is an Agentic AI platform that uses advanced sentiment analysis to identify high-intent buyers within target companies, analyzing signals from LinkedIn, Reddit, and YouTube.",
+    metrics: "85% less prospecting · 3× response rate",
+    industryTag: "Sales & Marketing",
+    techTag: "AI Automation",
     gradient: "linear-gradient(135deg, #0a2440, #1B6FA8)",
   },
   {
-    slug: "solar-saas",
-    title: "Solar Lead Automation SaaS",
+    slug: "resrank-ai",
+    title: "ResRank AI",
     description:
-      "Custom SaaS qualifying inbound solar leads, generating proposals, and routing to sales reps with AI scoring.",
-    metrics: "3× lead conversion · Real-time scoring",
-    industryTag: "Solar Energy",
-    techTag: "SaaS Application",
-    gradient: "linear-gradient(135deg, #1B2A6B, #0099D9)",
+      "ResRank is an AI-powered assistant that helps HR professionals match job descriptions with the most suitable candidates, rapidly analyzing millions of resumes.",
+    metrics: "90% faster screening · 40% better hire ratio",
+    industryTag: "Human Resource",
+    techTag: "AI Automation",
+    gradient: "linear-gradient(135deg, #0d2150, #0099D9)",
   },
 ]
 

@@ -15,6 +15,9 @@ import {
   Lock,
   Users,
   TrendingUp,
+  ShoppingCart,
+  Calendar,
+  Mic,
 } from "lucide-react"
 import { useState, useEffect, useRef } from "react"
 import { useBreakpoint } from "../hooks/useBreakpoint"
@@ -44,6 +47,9 @@ const ICON_MAP: Record<string, LucideIcon> = {
   Lock,
   Users,
   TrendingUp,
+  ShoppingCart,
+  Calendar,
+  Mic,
 }
 
 // Tech Icons Map

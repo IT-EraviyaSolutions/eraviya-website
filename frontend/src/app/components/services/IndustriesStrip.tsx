@@ -1,7 +1,8 @@
 import { useNavigate } from "react-router-dom"
-import { Shield, Sun, Activity, Plus, Target } from "lucide-react"
+import { Shield, Sun, Activity, Plus, Target, TrendingUp } from "lucide-react"
 
 const industries = [
+  { name: "Sales & Marketing", icon: TrendingUp },
   { name: "Insurance", icon: Shield },
   { name: "Solar Energy", icon: Sun },
   { name: "Healthcare", icon: Activity },
