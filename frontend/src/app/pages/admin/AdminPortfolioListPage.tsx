@@ -78,7 +78,7 @@ const mockProjects = [
   },
   {
     id: "9",
-    title: "David - Reply.io",
+    title: "Reply.io",
     slug: "reply-io",
     industry: "Sales & Marketing",
     tech_category: "Process Automation",

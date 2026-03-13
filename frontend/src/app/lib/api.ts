@@ -541,7 +541,16 @@ export const portfolioApi = {
           { number: "15%", label: "Increase in Team Win Rate" },
           { number: "Data-Driven", label: "Coaching Approach" },
         ],
-        tech_stack: ["Python", "FastAPI", "LangChain", "OpenAI", "GoHighLevel", "Pinecone", "React", "AWS"],
+        tech_stack: [
+          "Python",
+          "FastAPI",
+          "LangChain",
+          "OpenAI",
+          "GoHighLevel",
+          "Pinecone",
+          "React",
+          "AWS",
+        ],
         features: [
           {
             icon_name: "Mic",
@@ -702,7 +711,15 @@ export const portfolioApi = {
           { number: "Instant", label: "Error Detection" },
           { number: "Usage-Based", label: "Billing Accuracy" },
         ],
-        tech_stack: ["FastAPI", "PostgreSQL", "React", "Docker", "Retell AI", "Stripe", "LangChain"],
+        tech_stack: [
+          "FastAPI",
+          "PostgreSQL",
+          "React",
+          "Docker",
+          "Retell AI",
+          "Stripe",
+          "LangChain",
+        ],
         features: [
           {
             icon_name: "Phone",
@@ -735,7 +752,7 @@ export const portfolioApi = {
       "reply-io": {
         id: "9",
         slug: "reply-io",
-        title: "David - Reply.io",
+        title: "Reply.io",
         industry: "Sales & Marketing",
         tech_category: "Process Automation",
         band_gradient: "linear-gradient(135deg, #0d2150, #1B6FA8)",
@@ -862,7 +879,15 @@ export const portfolioApi = {
           { number: "100%", label: "Tool Calls Included" },
           { number: "Non-template", label: "Dynamic Interactions" },
         ],
-        tech_stack: ["Python", "FastAPI", "LangChain", "OpenAI GPT-4o", "Gemini 3 Preview", "PostgreSQL", "WhatsApp"],
+        tech_stack: [
+          "Python",
+          "FastAPI",
+          "LangChain",
+          "OpenAI GPT-4o",
+          "Gemini 3 Preview",
+          "PostgreSQL",
+          "WhatsApp",
+        ],
         features: [
           {
             icon_name: "Wallet",

@@ -118,7 +118,7 @@ const projects = [
     bandGradient: "linear-gradient(135deg, #0d2150, #1B6FA8)",
     industryTag: "Sales & Marketing",
     techTag: "Process Automation",
-    title: "David - Reply.io",
+    title: "Reply.io",
     description:
       "An automated outreach system that helps businesses generate new customers through personalized emails, SMS, and AI-powered calls at scale. Capable of handling large contact lists (18,000+ leads) while maintaining smooth delivery and performance.",
     metrics: "18,000+ leads · Multi-channel · Human-like AI calls",
