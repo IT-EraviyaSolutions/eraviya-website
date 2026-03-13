@@ -166,86 +166,10 @@ export function BlogDetailPage() {
 
       {/* Article Body */}
       <section className="z-[1] bg-white/60 px-[7%] py-16">
-        <div className="mx-auto max-w-[720px] bg-white">
-          <h2
-            style={{
-              fontFamily: "Plus Jakarta Sans, sans-serif",
-              fontSize: "28px",
-              fontWeight: 700,
-              color: "#1B2A6B",
-              marginTop: "40px",
-              marginBottom: "16px",
-            }}
-          >
-            The Problem With Starting With Tools
-          </h2>
-          <p
-            style={{
-              fontFamily: "Inter, sans-serif",
-              fontSize: "17px",
-              color: "#0D1B3E",
-              lineHeight: 1.85,
-              marginBottom: "16px",
-            }}
-          >
-            Most organizations approach AI backwards. They start by evaluating tools — comparing GPT
-            models, testing automation platforms, demoing voice agents — before understanding
-            whether their processes are ready for AI at all.
-          </p>
-          <p
-            style={{
-              fontFamily: "Inter, sans-serif",
-              fontSize: "17px",
-              color: "#0D1B3E",
-              lineHeight: 1.85,
-              marginBottom: "32px",
-            }}
-          >
-            The result? AI projects that look promising in demos but fail spectacularly in
-            production. Not because the AI wasn't good enough — but because it was applied to broken
-            processes.
-          </p>
-
-          <blockquote
-            style={{
-              borderLeft: "3px solid #0099D9",
-              paddingLeft: "24px",
-              margin: "32px 0",
-              fontFamily: "Inter, sans-serif",
-              fontSize: "19px",
-              fontStyle: "italic",
-              color: "#1B2A6B",
-            }}
-          >
-            "AI doesn't fix broken processes — it amplifies them."
-          </blockquote>
-
-          <h2
-            style={{
-              fontFamily: "Plus Jakarta Sans, sans-serif",
-              fontSize: "28px",
-              fontWeight: 700,
-              color: "#1B2A6B",
-              marginTop: "40px",
-              marginBottom: "16px",
-            }}
-          >
-            What Process Maturity Actually Means
-          </h2>
-          <p
-            style={{
-              fontFamily: "Inter, sans-serif",
-              fontSize: "17px",
-              color: "#0D1B3E",
-              lineHeight: 1.85,
-              marginBottom: "16px",
-            }}
-          >
-            Before deploying AI, ask yourself: Is this process documented? Is it repeatable? Do we
-            have clear success metrics? If the answer to any of these is no, AI will only create
-            expensive chaos.
-          </p>
-        </div>
+        <div
+          className="blog-content mx-auto max-w-[720px] bg-white"
+          dangerouslySetInnerHTML={{ __html: article.content }}
+        />
       </section>
 
       <CTABanner />

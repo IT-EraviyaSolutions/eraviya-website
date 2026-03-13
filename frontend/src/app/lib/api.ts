@@ -107,14 +107,25 @@ export const blogApi = {
    * TODO: GET /api/v1/blog/articles/{slug}
    */
   async getArticleBySlug(slug: string): Promise<BlogArticle | null> {
-    // Mock implementation
+    // Mock implementation with full article content
     const mockData: Record<string, BlogArticle> = {
       "ai-projects-fail": {
         id: "1",
         slug: "ai-projects-fail",
         title: "Why Most AI Projects Fail Before They Start",
         excerpt: "How to diagnose process maturity before investing in AI tooling.",
-        content: "",
+        content: `
+          <h2>The Problem With Starting With Tools</h2>
+          <p>Most organizations approach AI backwards. They start by evaluating tools — comparing GPT models, testing automation platforms, demoing voice agents — before understanding whether their processes are ready for AI at all.</p>
+          <p>The result? AI projects that look promising in demos but fail spectacularly in production. Not because the AI wasn't good enough — but because it was applied to broken processes.</p>
+          <blockquote>"AI doesn't fix broken processes — it amplifies them."</blockquote>
+          <h2>What Process Maturity Actually Means</h2>
+          <p>Before deploying AI, ask yourself: Is this process documented? Is it repeatable? Do we have clear success metrics? If the answer to any of these is no, AI will only create expensive chaos.</p>
+          <p>At Eraviya, we've developed a Process Maturity Framework that evaluates readiness across five dimensions: documentation, repeatability, measurability, handoff clarity, and exception handling. Only when a process scores sufficiently high do we recommend AI automation.</p>
+          <h2>The Right Way to Start</h2>
+          <p>Start with the problem, not the tool. Map your current process. Identify the friction points. Calculate the ROI of improvement. Then — and only then — evaluate whether AI is the right solution.</p>
+          <p>Sometimes the answer is a simple workflow change. Sometimes it's process reengineering. And sometimes — when the foundation is solid — AI can deliver transformative results.</p>
+        `,
         category: "AI Strategy",
         author_name: "Eraviya Team",
         read_time_minutes: 8,
@@ -123,8 +134,149 @@ export const blogApi = {
         cover_image_url: "",
         published_at: "2024-12-01",
       },
+      "voice-agents-scale": {
+        id: "2",
+        slug: "voice-agents-scale",
+        title: "Building Voice Agents That Actually Work at Scale",
+        excerpt: "The technical architecture behind production-grade AI voice systems.",
+        content: `
+          <h2>The Voice Agent Architecture Gap</h2>
+          <p>Most voice agent demos are impressive. They handle a single turn well, respond reasonably to a scripted set of queries, and seem ready for production. But when you send 1,000 calls their way, things break down fast.</p>
+          <p>Latency spikes. Conversations lose context. Intent detection accuracy drops. The agent starts hallucinating features your product doesn't have. These aren't model limitations — they're architectural issues.</p>
+          <h2>The Three-Layer Architecture</h2>
+          <p>Production-grade voice agents need three distinct layers: a telephony layer for low-latency audio streaming, an orchestration layer for conversation state management, and an intelligence layer for intent and response generation.</p>
+          <p>The telephony layer handles WebRTC or SIP connections, streaming audio in both directions with sub-200ms latency. This isn't where LLMs live — it's where raw audio becomes transcribed text and vice versa.</p>
+          <h2>State Management at Scale</h2>
+          <p>The biggest failure point we see is poor conversation state management. Each turn needs context: user identity, conversation history, business rules, pending actions, and exit conditions. Without robust state management, every call starts from zero.</p>
+          <p>We use a combination of Redis for hot state and PostgreSQL for persistence, with state machines that define valid conversation paths. This lets us handle complex multi-turn conversations while maintaining the ability to hand off to human agents seamlessly.</p>
+          <h2>When to Scale vs. When to Simplify</h2>
+          <p>Not every voice agent needs enterprise-scale architecture. For simple FAQ bots, a single-function implementation works fine. But for transactional voice agents — those that handle bookings, purchases, or account changes — you need the full architecture from day one.</p>
+        `,
+        category: "Engineering",
+        author_name: "Eraviya Team",
+        read_time_minutes: 12,
+        featured: false,
+        status: "published",
+        cover_image_url: "",
+        published_at: "2024-11-15",
+      },
+      "claims-73-percent": {
+        id: "3",
+        slug: "claims-73-percent",
+        title: "How We Cut Insurance Claims Processing by 73%",
+        excerpt: "A deep-dive into the architecture, challenges, and results.",
+        content: `
+          <h2>The Baseline: Manual Chaos</h2>
+          <p>Our client, a mid-sized insurance carrier, was processing 2,500 claims per month with a team of 12 adjusters. The average claim took 4.2 days from submission to decision, with customers complaining about lack of visibility and repeated requests for the same information.</p>
+          <p>The process was entirely manual: emails to request documents, phone calls for clarifications, handwritten notes on physical files, and data entry into three separate systems. It was expensive, slow, and error-prone.</p>
+          <h2>The Discovery Phase</h2>
+          <p>We spent two weeks shadowing the claims team, mapping every step in their process. We identified 47 distinct handoffs, 8 systems that didn't talk to each other, and 3 approval bottlenecks that accounted for 60% of delays.</p>
+          <p>Critically, we found that 80% of claims were straightforward — same documentation types, same decision rules, same approval paths. These were prime candidates for automation. The complex 20% would still need human expertise, but even those could benefit from better orchestration.</p>
+          <h2>The Solution Architecture</h2>
+          <p>We built a three-tiered system: an intake layer that uses OCR and NLP to extract and classify claim data, an orchestration layer that routes claims to the appropriate workflow, and a decision layer that combines rules engines with AI recommendations.</p>
+          <p>Simple claims flow through automatically with human spot-checks. Complex claims are augmented with AI assistance — document summaries, inconsistency flags, and decision recommendations — but always require human approval.</p>
+          <h2>The Results</h2>
+          <p>Six months after launch: average claim processing time dropped from 4.2 days to 1.1 days (73% reduction). The same 12 adjusters now handle 6,800 claims per month — a 172% capacity increase. Customer satisfaction scores rose from 62% to 89%, with the biggest gain coming from transparency about claim status.</p>
+          <blockquote>The lesson: start by understanding the process, then apply AI where it matters most.</blockquote>
+        `,
+        category: "Case Studies",
+        author_name: "Eraviya Team",
+        read_time_minutes: 10,
+        featured: false,
+        status: "published",
+        cover_image_url: "",
+        published_at: "2024-11-01",
+      },
+      "ai-healthcare-2025": {
+        id: "4",
+        slug: "ai-healthcare-2025",
+        title: "AI in Healthcare: What's Real vs. Hype in 2025",
+        excerpt: "Separating the deployable from the demo — a practitioner's guide.",
+        content: `
+          <h2>The Hype Cycle</h2>
+          <p>Every healthcare conference in 2024 had an AI track. And every presentation promised revolutionary change: AI that diagnoses diseases better than doctors, AI that discovers drugs in weeks instead of years, AI that personalizes treatment at scale.</p>
+          <p>Some of this is real. Much of it isn't. The gap between demo and deployment in healthcare is wider than in any other industry — and for good reason.</p>
+          <h2>What's Actually Working</h2>
+          <p>Three areas have proven genuinely deployable: medical documentation, imaging triage, and patient engagement.</p>
+          <p><strong>Documentation:</strong> Ambient scribes that listen to patient visits and generate structured notes are reducing physician burnout while improving record completeness. The technology works because it's augmenting, not replacing, clinical judgment.</p>
+          <p><strong>Imaging triage:</strong> AI flagging urgent cases for radiologist review is cutting diagnosis times for stroke, cancer, and trauma. The key is that AI doesn't diagnose — it prioritizes. The human still decides.</p>
+          <p><strong>Patient engagement:</strong> Chatbots that handle appointment scheduling, medication reminders, and basic FAQ are improving access while reducing staff burden. The successes are narrowly scoped with clear handoff protocols.</p>
+          <h2>What's Still Hype</h2>
+          <p>AI diagnosis, treatment recommendation, and drug discovery are impressive in research settings but face massive deployment challenges: regulatory uncertainty, liability questions, data integration complexity, and validation requirements.</p>
+          <blockquote>The difference between deployable and demoable in healthcare is often measured in years, not months.</blockquote>
+          <h2>The Realistic Timeline</h2>
+          <p>Expect incremental progress in 2025, not revolution. Documentation and engagement tools will mature. Imaging AI will expand beyond flagship hospitals. But autonomous diagnosis and AI-driven treatment plans remain 3-5 years out for mainstream deployment.</p>
+        `,
+        category: "Industry Insights",
+        author_name: "Eraviya Team",
+        read_time_minutes: 9,
+        featured: false,
+        status: "published",
+        cover_image_url: "",
+        published_at: "2024-10-20",
+      },
+      "n8n-vs-custom": {
+        id: "5",
+        slug: "n8n-vs-custom",
+        title: "Why We Chose n8n Over Custom Automation Pipelines",
+        excerpt: "Trade-offs, gotchas, and when it makes sense for enterprise workflows.",
+        content: `
+          <h2>The Build vs. Buy Decision</h2>
+          <p>Every technical team faces this question repeatedly: do we build this automation ourselves or use a platform? For workflow automation specifically, the ecosystem has matured to the point where "buy" is often the right answer.</p>
+          <p>Last year, we evaluated building custom Python automation scripts vs. adopting n8n (an open-source workflow automation platform). Here's our analysis and decision.</p>
+          <h2>The Custom Build Appeal</h2>
+          <p>Building custom automation gives you complete control. No limitations on logic, no dependency on a third-party platform, total flexibility in deployment. For one-off automations, custom scripts are often faster — no learning curve, just code.</p>
+          <p>But as automation count grows, the hidden costs emerge: error handling, logging, monitoring, credential management, retry logic, rate limiting, and version control. Each custom script needs all of this infrastructure.</p>
+          <h2>The n8n Advantage</h2>
+          <p>n8n handles the boring infrastructure: retry logic, credential vault, execution logs, error handling, webhook management, and scheduling. It provides a visual editor that non-technical stakeholders can understand, which dramatically improves collaboration.</p>
+          <p>Most importantly, n8n has 400+ integrations pre-built. Connecting to Salesforce, Slack, Google Sheets, or a dozen other services is configuration, not development.</p>
+          <h2>The Gotchas</h2>
+          <p>n8n isn't perfect. Complex business logic sometimes requires custom code nodes. The hosted version has pricing that scales with execution volume. Self-hosting requires infrastructure management you were trying to avoid.</p>
+          <p>The workflow versioning story is weaker than git. Multi-environment management requires manual configuration. And debugging complex workflows can be challenging compared to stepping through code.</p>
+          <h2>Our Decision Framework</h2>
+          <p>We now default to n8n for any workflow that involves multiple external integrations or has business stakeholders who need visibility. We build custom only when: logic is highly algorithmic, performance requirements exceed platform capabilities, or the automation is a one-off internal tool.</p>
+          <blockquote>The right tool depends on workflow complexity, team skills, and organizational maturity — not engineering purity.</blockquote>
+        `,
+        category: "Engineering",
+        author_name: "Eraviya Team",
+        read_time_minutes: 7,
+        featured: false,
+        status: "published",
+        cover_image_url: "",
+        published_at: "2024-10-05",
+      },
+      "ai-pilot-anatomy": {
+        id: "6",
+        slug: "ai-pilot-anatomy",
+        title: "The Anatomy of a Successful AI Pilot",
+        excerpt: "Scope, success metrics, stakeholder alignment — the framework we use every time.",
+        content: `
+          <h2>Why Pilots Fail</h2>
+          <p>Most AI pilots fail for predictable reasons: scope creep, vague success criteria, insufficient data quality, or lack of stakeholder buy-in. The technology is rarely the problem — the pilot design is.</p>
+          <p>After running dozens of AI pilots across industries, we've developed a framework that addresses these failure modes before they happen.</p>
+          <h2>The 6-Question Framework</h2>
+          <p><strong>1. What specific problem are we solving?</strong> Vague problems like "improve efficiency" doom pilots. Specific problems like "reduce customer service response time by 50%" create focus.</p>
+          <p><strong>2. What does success look like?</strong> Quantitative metrics are mandatory. Response time, cost reduction, accuracy improvement, throughput increase. If you can't measure it, you can't claim success.</p>
+          <p><strong>3. What's the baseline?</strong> You can't improve what you don't measure. Every pilot should start with 2-4 weeks of baseline measurement — capturing current performance before AI touches the process.</p>
+          <p><strong>4. What data do we need?</strong> AI needs data. Is it available? Is it clean? Is it representative? Missing or low-quality data is the most common pilot-killer we encounter.</p>
+          <p><strong>5. Who needs to approve?</strong> Identify stakeholders upfront. Legal, security, compliance, operations, finance. Get their requirements and sign-offs before building.</p>
+          <p><strong>6. What happens after success?</strong> Pilot success without a path to production is worse than failure — it wastes momentum. Define the scale-up path before starting.</p>
+          <h2>The Timeline Reality</h2>
+          <p>Proper pilots take 8-12 weeks: 2-4 weeks for baseline measurement and design, 4-6 weeks for development and testing, 2-4 weeks for live pilot and measurement. Anything shorter is likely skipping critical preparation.</p>
+          <blockquote>The best pilots are scoped for learning, not just for success. Negative results are valuable if they're well-measured.</blockquote>
+          <h2>The Go/No-Go Decision</h2>
+          <p>At pilot end, you should have clear quantitative results and a qualitative assessment of organizational readiness. The decision to scale, modify, or cancel should be data-driven, not emotional.</p>
+        `,
+        category: "AI Strategy",
+        author_name: "Eraviya Team",
+        read_time_minutes: 6,
+        featured: false,
+        status: "published",
+        cover_image_url: "",
+        published_at: "2024-09-15",
+      },
     }
-    return mockData[slug] || mockData["ai-projects-fail"] || null
+    return mockData[slug] || null
   },
 
   /**
