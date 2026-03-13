@@ -2,6 +2,7 @@ import { Outlet } from "react-router-dom"
 import { Footer } from "./Footer"
 import { GlobalParticleCanvas } from "./GlobalParticleCanvas"
 import { Navigation } from "./Navigation"
+import { CalFloatingButton } from "./contact/CalFloatingButton"
 
 /**
  * Layout wrapper for public pages.
@@ -16,6 +17,7 @@ export function PublicLayout() {
         <Navigation />
         <Outlet />
         <Footer />
+        <CalFloatingButton />
       </div>
     </>
   )

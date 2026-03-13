@@ -1,5 +1,6 @@
-import { Mail, Globe, Clock, Linkedin, Github, Instagram, Facebook, ArrowRight } from "lucide-react"
+import { Mail, Globe, Clock, Linkedin, Github, Instagram, Facebook } from "lucide-react"
 import { ContactForm } from "./ContactForm"
+import { CalEmbed } from "./CalEmbed"
 import { useBreakpoint } from "@/app/hooks/useBreakpoint"
 
 export function ContactSection() {
@@ -63,26 +64,9 @@ export function ContactSection() {
               </div>
             </div>
 
-            {/* Calendar Placeholder */}
-            <div className="border-border mb-6 flex items-center gap-4 rounded-[16px] border bg-[#F5F8FF] px-6 py-5">
-              <div className="bg-primary/[0.10] flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-[12px]">
-                <Clock className="text-primary h-5 w-5" />
-              </div>
-              <div className="flex-1">
-                <p className="text-muted-foreground font-[Space_Grotesk,sans-serif] text-[10px] font-semibold tracking-[2px] uppercase">
-                  SCHEDULE A CALL
-                </p>
-                <p className="text-secondary font-sans text-[15px] font-medium">
-                  Free 30-minute discovery call
-                </p>
-              </div>
-              <button className="border-primary text-primary hover:bg-primary group flex cursor-pointer items-center gap-1 rounded-[10px] border bg-transparent px-5 py-2 font-sans text-[13px] font-semibold transition-all duration-[250ms] ease-out hover:text-white">
-                Book
-                <ArrowRight
-                  size={16}
-                  className="transition-transform duration-[250ms] ease-out group-hover:translate-x-1"
-                />
-              </button>
+            {/* Cal.com Scheduling */}
+            <div className="mb-6">
+              <CalEmbed variant="button" />
             </div>
 
             {/* Social Links */}
