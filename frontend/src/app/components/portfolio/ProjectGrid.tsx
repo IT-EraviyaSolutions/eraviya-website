@@ -3,8 +3,24 @@ import { useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { useBreakpoint } from "../../hooks/useBreakpoint"
 
+// Portfolio images
+import conexusAiImage from "@/assets/images/portfolio/conexus-ai.webp"
+import fruitpunchAiImage from "@/assets/images/portfolio/fruitpunch-ai.webp"
+import ohshiAnalyticsImage from "@/assets/images/portfolio/ohshi-analytics.webp"
+import predictionBotImage from "@/assets/images/portfolio/prediction-bot.webp"
+import resrankAiImage from "@/assets/images/portfolio/resrank-ai.webp"
+
 interface ProjectGridProps {
   activeFilter?: string
+}
+
+// Image mapping for projects
+const PROJECT_IMAGES: Record<string, string> = {
+  "conexus-ai": conexusAiImage,
+  "fruit-punch-ai": fruitpunchAiImage,
+  "ohshi-analytic": ohshiAnalyticsImage,
+  "prediction-bot": predictionBotImage,
+  "resrank-ai": resrankAiImage,
 }
 
 const projects = [
@@ -188,18 +204,27 @@ function ProjectCard({ project }: { project: (typeof projects)[0] }) {
       whileHover={{ y: -8 }}
       onClick={() => navigate(`/portfolio/${project.slug}`)}
     >
-      {/* Visual Band */}
-      {/* Inline style required: dynamic gradient per project */}
-      <div
-        className="flex items-center justify-center py-[60px]"
-        style={{ background: project.bandGradient }}
-      >
-        <svg width="120" height="80" viewBox="0 0 120 80" className="opacity-30">
-          <rect x="10" y="40" width="20" height="30" fill="white" opacity="0.7" />
-          <rect x="40" y="30" width="20" height="40" fill="white" opacity="0.7" />
-          <rect x="70" y="20" width="20" height="50" fill="white" opacity="0.7" />
-        </svg>
-      </div>
+      {/* Visual Band / Project Image */}
+      {PROJECT_IMAGES[project.slug] ? (
+        <div className="flex items-center justify-center overflow-hidden bg-white">
+          <img
+            src={PROJECT_IMAGES[project.slug]}
+            alt={project.title}
+            className="h-auto w-full object-cover"
+          />
+        </div>
+      ) : (
+        <div
+          className="flex items-center justify-center py-[60px]"
+          style={{ background: project.bandGradient }}
+        >
+          <svg width="120" height="80" viewBox="0 0 120 80" className="opacity-30">
+            <rect x="10" y="40" width="20" height="30" fill="white" opacity="0.7" />
+            <rect x="40" y="30" width="20" height="40" fill="white" opacity="0.7" />
+            <rect x="70" y="20" width="20" height="50" fill="white" opacity="0.7" />
+          </svg>
+        </div>
+      )}
 
       {/* Content */}
       <div className="flex flex-1 flex-col px-7 pt-6 pb-7">
