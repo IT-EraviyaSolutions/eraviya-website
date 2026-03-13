@@ -8,7 +8,7 @@ const services = [
     id: 1,
     icon: Sun,
     tag: "ADAPTIVE AI",
-    title: "AI-Powered Applications",
+    title: "AI Sales Automation",
     description:
       "Custom intelligent applications that learn from data, adapt to context, and act with precision across your operations.",
     bandGradient: "linear-gradient(135deg, #EBF5FF, #D0E8F8)",
@@ -26,7 +26,7 @@ const services = [
     id: 3,
     icon: LayoutGrid,
     tag: "SCALABLE INFRASTRUCTURE",
-    title: "Custom SaaS Platforms",
+    title: "Custom SaaS Applications",
     description:
       "Scalable cloud platforms engineered for enterprise performance, built around your exact operational needs.",
     bandGradient: "linear-gradient(135deg, #E6F7FD, #C8EEFA)",

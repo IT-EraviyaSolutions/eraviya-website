@@ -35,7 +35,7 @@ const projects = [
     industry: "solar",
     bandGradient: "linear-gradient(135deg, #0d2150, #0099D9)",
     industryTag: "Solar Energy",
-    techTag: "SaaS Platform",
+    techTag: "SaaS Application",
     title: "Solar Lead Automation SaaS",
     description:
       "SaaS platform qualifying inbound solar leads, generating proposals automatically, and routing to sales reps with AI scoring.",

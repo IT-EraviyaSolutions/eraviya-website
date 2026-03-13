@@ -27,7 +27,7 @@ const mockProjects = [
     title: "Solar Lead Automation SaaS",
     slug: "solar-saas",
     industry: "Solar Energy",
-    tech_category: "SaaS Platform",
+    tech_category: "SaaS Application",
     status: "published",
     created_at: "2024-09-20",
   },

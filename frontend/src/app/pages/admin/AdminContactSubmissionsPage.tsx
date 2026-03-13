@@ -8,7 +8,7 @@ const mockSubmissions = [
     name: "John Smith",
     email: "john.smith@acme-corp.com",
     company: "Acme Corporation",
-    service_interest: "AI-Powered Applications",
+    service_interest: "AI Sales Automation",
     budget: "75k-150k",
     message:
       "We're looking to automate our customer service with AI. Currently have a team of 15 support agents handling ~5000 tickets daily.",
@@ -36,7 +36,7 @@ const mockSubmissions = [
     name: "Michael Chen",
     email: "mchen@logistics-co.com",
     company: "Logistics Co",
-    service_interest: "Custom SaaS Platform",
+    service_interest: "Custom SaaS Application",
     budget: "150k+",
     message:
       "Need a custom platform for fleet management and route optimization. Have 50+ vehicles in our fleet.",
@@ -66,7 +66,7 @@ const mockSubmissions = [
     name: "Robert Wilson",
     email: "rwilson@manufacturing.net",
     company: "Precision Manufacturing",
-    service_interest: "AI-Powered Applications",
+    service_interest: "AI Sales Automation",
     budget: "discuss",
     message: "Exploring AI for quality control and defect detection in our production line.",
     attachments: [],
@@ -84,9 +84,9 @@ const statusConfig = {
 }
 
 const serviceLabels: Record<string, string> = {
-  "AI-Powered Applications": "AI Apps",
+  "AI Sales Automation": "AI Sales",
   "Process Automation": "Automation",
-  "Custom SaaS Platform": "SaaS",
+  "Custom SaaS Application": "SaaS",
   "Intelligent Voice Agents": "Voice AI",
   "Not Sure Yet": "Unsure",
 }

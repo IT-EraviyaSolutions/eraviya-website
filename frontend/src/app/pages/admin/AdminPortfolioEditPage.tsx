@@ -19,7 +19,7 @@ const industryOptions = [
 const techCategoryOptions = [
   "AI Automation",
   "Voice AI",
-  "SaaS Platform",
+  "SaaS Application",
   "Process Automation",
   "AI Platform",
   "SaaS + AI",

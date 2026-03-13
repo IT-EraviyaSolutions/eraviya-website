@@ -32,7 +32,7 @@ const smallProjects = [
       "Custom SaaS qualifying inbound solar leads, generating proposals, and routing to sales reps with AI scoring.",
     metrics: "3× lead conversion · Real-time scoring",
     industryTag: "Solar Energy",
-    techTag: "SaaS Platform",
+    techTag: "SaaS Application",
     gradient: "linear-gradient(135deg, #1B2A6B, #0099D9)",
   },
 ]

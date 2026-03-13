@@ -102,7 +102,7 @@ const services = [
     id: 2,
     icon: Sun,
     tag: "ADAPTIVE AI",
-    title: "AI Applications",
+    title: "AI Sales Automation",
     description:
       "Intelligent applications that learn from usage patterns and continuously improve from recommendation engines to predictive dashboards.",
     features: [
@@ -130,7 +130,7 @@ const services = [
     id: 4,
     icon: LayoutGrid,
     tag: "SCALABLE INFRASTRUCTURE",
-    title: "Custom SaaS Platforms",
+    title: "Custom SaaS Applications",
     description:
       "Cloud-native SaaS products built from the ground up multi-tenant, auto-scaling, and enterprise-ready.",
     features: [

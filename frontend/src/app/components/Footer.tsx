@@ -180,9 +180,9 @@ export function Footer() {
             <FooterColumn
               header="Services"
               links={[
-                { label: "AI Applications", to: "/services" },
+                { label: "AI Sales Automation", to: "/services" },
                 { label: "Process Automation", to: "/services" },
-                { label: "SaaS Platforms", to: "/services" },
+                { label: "SaaS Applications", to: "/services" },
                 { label: "Voice Agents", to: "/services" },
               ]}
             />
