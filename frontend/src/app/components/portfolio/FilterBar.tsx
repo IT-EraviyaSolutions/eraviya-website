@@ -1,10 +1,8 @@
 const filterOptions = [
   { id: "all", label: "All Projects" },
-  { id: "insurance", label: "Insurance" },
-  { id: "solar", label: "Solar Energy" },
-  { id: "healthcare", label: "Healthcare" },
-  { id: "medical", label: "Medical Services" },
-  { id: "defense", label: "Tactical Defense" },
+  { id: "sales", label: "Sales & Marketing" },
+  { id: "hr", label: "Human Resource" },
+  { id: "ecommerce", label: "E-Commerce" },
 ]
 
 interface FilterBarProps {
