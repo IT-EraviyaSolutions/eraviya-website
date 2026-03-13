@@ -74,6 +74,61 @@ const projects = [
       "PredictionBot is an intelligent Discord bot that integrates with Prediction Market APIs, enabling users to query the likelihood of real-world events via simple commands and delivering clean, interactive graphs.",
     metrics: "<2s response · 100% uptime during events",
   },
+  {
+    slug: "sunflower-ultimate-insurance",
+    industry: "sales",
+    bandGradient: "linear-gradient(135deg, #1B2A6B, #0099D9)",
+    industryTag: "Sales & Marketing",
+    techTag: "Voice Agents",
+    title: "Sunflower Medicine & Ultimate Insurance",
+    description:
+      "AI-powered automated appointment booking for medical practices and intelligent lead qualification system for insurance services. The medical agent handles patient inquiries and schedules doctor visits, while the insurance agent qualifies leads and books appointments for interested prospects.",
+    metrics: "Automated booking · Lead qualification · 24/7 availability",
+  },
+  {
+    slug: "ai-call-evaluator",
+    industry: "sales",
+    bandGradient: "linear-gradient(135deg, #0a2440, #00C4FF)",
+    industryTag: "Sales & Marketing",
+    techTag: "AI Platform",
+    title: "AI Call Evaluator",
+    description:
+      "A full-stack AI call evaluation platform that automatically pulls call recordings, scores them using OpenAI via LangChain, and surfaces KPIs through a clean dashboard. Integrates with GoHighLevel CRM, Stripe for billing, and sends real-time alerts via Gmail.",
+    metrics: "Automated scoring · Multi-tenant · Real-time alerts",
+  },
+  {
+    slug: "reply-io",
+    industry: "sales",
+    bandGradient: "linear-gradient(135deg, #0d2150, #1B6FA8)",
+    industryTag: "Sales & Marketing",
+    techTag: "Process Automation",
+    title: "David - Reply.io",
+    description:
+      "An automated outreach system that helps businesses generate new customers through personalized emails, SMS, and AI-powered calls at scale. Capable of handling large contact lists (18,000+ leads) while maintaining smooth delivery and performance.",
+    metrics: "18,000+ leads · Multi-channel · Human-like AI calls",
+  },
+  {
+    slug: "multi-channel-sales-agent",
+    industry: "sales",
+    bandGradient: "linear-gradient(135deg, #1B2A6B, #0099D9)",
+    industryTag: "Sales & Marketing",
+    techTag: "Voice Agents",
+    title: "Multi-Channel Sales Agent",
+    description:
+      "AI-powered inbound voice agent that automatically answers calls, understands customer intent, and transfers to multiple sales representatives. Integrates with CRM and booking platforms for seamless workflows, reducing manual handling and standardizing the sales process.",
+    metrics: "10+ sales reps · Call routing · Standardized process",
+  },
+  {
+    slug: "builder-buddy",
+    industry: "sales",
+    bandGradient: "linear-gradient(135deg, #0a1628, #00C4FF)",
+    industryTag: "Sales & Marketing",
+    techTag: "AI Automation",
+    title: "Builder Buddy",
+    description:
+      "A WhatsApp-based AI agent for construction workers that helps manage project budgets, track expenses, and handle all project-related tasks. Reduced response time from 50 seconds to under 10 seconds by migrating from N8N to a pure Python backend with LangChain and FastAPI.",
+    metrics: "50s → 10s latency · Budget tracking · Project management",
+  },
 ]
 
 function ProjectCard({ project }: { project: (typeof projects)[0] }) {

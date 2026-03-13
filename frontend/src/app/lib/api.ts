@@ -625,6 +625,272 @@ export const portfolioApi = {
           { phase: "Deploy", duration: "May 2025" },
         ],
       },
+      "sunflower-ultimate-insurance": {
+        id: "7",
+        slug: "sunflower-ultimate-insurance",
+        title: "Sunflower Medicine & Ultimate Insurance",
+        industry: "Sales & Marketing",
+        tech_category: "Voice Agents",
+        band_gradient: "linear-gradient(135deg, #1B2A6B, #0099D9)",
+        description:
+          "A dual AI agent system: Sunflower Family Medicine automates patient appointment bookings with doctor visits scheduled in advance, while Ultimate Insurance qualifies leads for insurance purchases and books appointments for interested prospects.",
+        challenge:
+          "The client was experiencing slow response times due to a high volume of leads. Previously, all leads were contacted manually, causing delays and missed opportunities. The medical practice needed efficient appointment scheduling, while the insurance service needed lead qualification and automated booking.",
+        solution:
+          "We built two automated AI voice agents using N8N and Retell AI. For Sunflower Medicine, the agent integrates with Advanced MD APIs to get book slots, block slots, get schedules, book/cancel/update appointments, and create/update patient records. For Ultimate Insurance, the agent uses a knowledge base (RAG via Retell AI) to handle objections and qualify leads before booking appointments. A daily refreshing token workflow generates new API tokens automatically.",
+        status: "published",
+        metrics: [
+          { number: "Automated", label: "Appointment Booking" },
+          { number: "RAG", label: "Lead Qualification" },
+          { number: "24/7", label: "Availability" },
+        ],
+        results: [
+          { number: "Zero", label: "Manual Booking Required" },
+          { number: "Instant", label: "Lead Response" },
+          { number: "All", label: "Objections Handled" },
+        ],
+        tech_stack: ["N8N", "Retell AI", "Advanced MD", "GoHighLevel"],
+        features: [
+          {
+            icon_name: "Calendar",
+            title: "Automated Booking",
+            description: "Book, cancel, and update patient appointments",
+          },
+          {
+            icon_name: "Database",
+            title: "Patient Management",
+            description: "Create and update patient records automatically",
+          },
+          {
+            icon_name: "Brain",
+            title: "Lead Qualification",
+            description: "RAG-based knowledge base for handling objections",
+          },
+          {
+            icon_name: "RefreshCw",
+            title: "Token Management",
+            description: "Daily refreshing token workflow for API security",
+          },
+        ],
+        timeline: [
+          { phase: "Discovery", duration: "January 2026" },
+          { phase: "Build", duration: "February 2026" },
+          { phase: "Deploy", duration: "March 2026" },
+        ],
+      },
+      "ai-call-evaluator": {
+        id: "8",
+        slug: "ai-call-evaluator",
+        title: "AI Call Evaluator",
+        industry: "Sales & Marketing",
+        tech_category: "AI Platform",
+        band_gradient: "linear-gradient(135deg, #0a2440, #00C4FF)",
+        description:
+          "A full-stack AI call evaluation platform that automatically pulls call recordings from Retell AI, scores them using OpenAI via LangChain, and surfaces KPIs through a clean dashboard. Features multi-tenant support, real-time monitoring, and subscription-based billing.",
+        challenge:
+          "The client was struggling to efficiently evaluate agent calls, monitor performance across workspaces, detect performance issues in real time, and manage usage-based billing. All of this was handled manually without centralized visibility and automation.",
+        solution:
+          "We built a modular FastAPI backend with clean architecture (Routes → Interactors → Services → Database) and React frontend. The system integrates with Retell AI for call data, GoHighLevel for CRM sync, Stripe for subscription billing, and Gmail for alerts. Dockerized deployment on DigitalOcean ensures scalability.",
+        status: "published",
+        metrics: [
+          { number: "Automated", label: "Call Scoring" },
+          { number: "Multi-tenant", label: "Workspace Support" },
+          { number: "Real-time", label: "Performance Alerts" },
+        ],
+        results: [
+          { number: "100%", label: "Manual Review Eliminated" },
+          { number: "Instant", label: "Error Detection" },
+          { number: "Usage-Based", label: "Billing Accuracy" },
+        ],
+        tech_stack: ["FastAPI", "PostgreSQL", "React", "Docker", "Retell AI", "Stripe", "LangChain"],
+        features: [
+          {
+            icon_name: "Phone",
+            title: "Retell Integration",
+            description: "Pull call recordings and transcriptions automatically",
+          },
+          {
+            icon_name: "Brain",
+            title: "AI Scoring",
+            description: "OpenAI-powered call evaluation via LangChain",
+          },
+          {
+            icon_name: "CreditCard",
+            title: "Stripe Billing",
+            description: "Subscription and usage-based billing management",
+          },
+          {
+            icon_name: "Bell",
+            title: "Real-time Alerts",
+            description: "Email notifications for errors and performance issues",
+          },
+        ],
+        timeline: [
+          { phase: "Discovery", duration: "February 2026" },
+          { phase: "Design", duration: "February 2026" },
+          { phase: "Build", duration: "March 2026" },
+          { phase: "Deploy", duration: "March 2026" },
+        ],
+      },
+      "reply-io": {
+        id: "9",
+        slug: "reply-io",
+        title: "David - Reply.io",
+        industry: "Sales & Marketing",
+        tech_category: "Process Automation",
+        band_gradient: "linear-gradient(135deg, #0d2150, #1B6FA8)",
+        description:
+          "An automated outreach system that helps businesses generate new customers through personalized emails, SMS, and AI-powered calls that sound like real humans. Capable of handling large contact lists (18,000+ leads) while maintaining smooth delivery and performance.",
+        challenge:
+          "Before this solution, the client was manually sending emails and making calls to generate leads, which was time-consuming and inefficient. They needed a way to scale outreach without losing the personal touch that makes outreach effective.",
+        solution:
+          "We built an automation workflow using N8N that orchestrates multi-channel outreach campaigns. The system integrates with GoHighLevel for CRM, Smartlead for email deliverability, and Retell AI for human-sounding voice calls. Using OpenAI GPT-4.1, the system generates personalized outreach that feels authentic while handling thousands of prospects simultaneously.",
+        status: "published",
+        metrics: [
+          { number: "18,000+", label: "Leads Managed" },
+          { number: "Multi-channel", label: "Outreach" },
+          { number: "Human-like", label: "AI Voice Calls" },
+        ],
+        results: [
+          { number: "100%", label: "Manual Outreach Replaced" },
+          { number: "High", label: "Delivery Rate" },
+          { number: "Scalable", label: "Contact Processing" },
+        ],
+        tech_stack: ["N8N", "GoHighLevel", "Smartlead", "Retell AI", "OpenAI GPT-4.1"],
+        features: [
+          {
+            icon_name: "Mail",
+            title: "Email Automation",
+            description: "Personalized email campaigns at scale",
+          },
+          {
+            icon_name: "MessageSquare",
+            title: "SMS Outreach",
+            description: "Automated text message sequences",
+          },
+          {
+            icon_name: "Phone",
+            title: "AI Voice Calls",
+            description: "Human-sounding voice calls via Retell AI",
+          },
+          {
+            icon_name: "Users",
+            title: "Lead Management",
+            description: "Handle thousands of prospects simultaneously",
+          },
+        ],
+        timeline: [
+          { phase: "Discovery", duration: "February 2026" },
+          { phase: "Build", duration: "March 2026" },
+          { phase: "Deploy", duration: "March 2026" },
+        ],
+      },
+      "multi-channel-sales-agent": {
+        id: "10",
+        slug: "multi-channel-sales-agent",
+        title: "Multi-Channel Sales Agent",
+        industry: "Sales & Marketing",
+        tech_category: "Voice Agents",
+        band_gradient: "linear-gradient(135deg, #1B2A6B, #0099D9)",
+        description:
+          "AI-powered inbound voice agent that automatically answers calls, understands customer intent, and transfers to multiple sales representatives. Integrates with CRM and booking platforms for seamless workflows, reducing manual handling and standardizing the sales process.",
+        challenge:
+          "The client needed an inbound voice agent that could transfer calls to many sales reps efficiently. Additional projects included fixing errors in Sunflower APIs, getting sales approvals from site owners, and standardizing multi-channel agent operations.",
+        solution:
+          "We built a modular voice agent system using Retell AI and N8N with GoHighLevel and Mindbody API integrations. The agent handles real-time call transfer to 10+ sales reps based on customer input. OpenAI GPT-4.1 and GPT-5.2 models power the conversations. For the multi-channel agent, we implemented a centralized database for standardization across channels. API key-based authentication and secure webhook validation ensure security.",
+        status: "published",
+        metrics: [
+          { number: "10+", label: "Sales Reps" },
+          { number: "Real-time", label: "Call Transfer" },
+          { number: "Standardized", label: "Sales Process" },
+        ],
+        results: [
+          { number: "Zero", label: "Manual Intervention Needed" },
+          { number: "Reduced", label: "Manual Handling" },
+          { number: "Improved", label: "Response Speed" },
+        ],
+        tech_stack: ["Retell AI", "N8N", "GoHighLevel", "Mindbody API", "OpenAI GPT-4.1/5.2"],
+        features: [
+          {
+            icon_name: "Phone",
+            title: "Intelligent Routing",
+            description: "Transfer calls to 10+ sales representatives",
+          },
+          {
+            icon_name: "Calendar",
+            title: "Booking Integration",
+            description: "Seamless CRM and booking platform sync",
+          },
+          {
+            icon_name: "Database",
+            title: "Centralized Database",
+            description: "Standardized data across all channels",
+          },
+          {
+            icon_name: "Shield",
+            title: "Secure Authentication",
+            description: "API key-based auth and webhook validation",
+          },
+        ],
+        timeline: [
+          { phase: "Discovery", duration: "February 2026" },
+          { phase: "Build", duration: "March 2026" },
+          { phase: "Deploy", duration: "March 2026" },
+        ],
+      },
+      "builder-buddy": {
+        id: "11",
+        slug: "builder-buddy",
+        title: "Builder Buddy",
+        industry: "Sales & Marketing",
+        tech_category: "AI Automation",
+        band_gradient: "linear-gradient(135deg, #0a1628, #00C4FF)",
+        description:
+          "A WhatsApp-based AI agent for construction workers that helps manage project budgets, track expenses, add/delete projects, and handle all project-related tasks. Reduced response time from 50 seconds to under 10 seconds by migrating from N8N to pure Python backend.",
+        challenge:
+          "The agent was taking 50 seconds on average to answer queries. The client wanted to reduce response time significantly. The previous N8N system used three different agents (Orchestrator, Transaction, Budget) making multiple tool calls, each adding latency. A template-based approach wouldn't work because users don't follow templates.",
+        solution:
+          "We migrated the entire project from N8N to a pure Python backend using LangChain and FastAPI. This eliminated the overhead of multiple N8N tool calls. By shifting to Python, we achieved dynamic conversation handling without templates while dramatically reducing latency. The project is hosted on AWS EC2 and uses OpenAI GPT-4o as the primary model with Gemini 3 Preview for extracting information from docs, images, and PDFs. PostgreSQL (Supabase) serves as the main database.",
+        status: "published",
+        metrics: [
+          { number: "50s → 10s", label: "Response Time" },
+          { number: "80%", label: "Latency Reduction" },
+          { number: "Dynamic", label: "Conversation Handling" },
+        ],
+        results: [
+          { number: "<10s", label: "Average Response Time" },
+          { number: "100%", label: "Tool Calls Included" },
+          { number: "Non-template", label: "Dynamic Interactions" },
+        ],
+        tech_stack: ["Python", "FastAPI", "LangChain", "OpenAI GPT-4o", "Gemini 3 Preview", "PostgreSQL", "WhatsApp"],
+        features: [
+          {
+            icon_name: "Wallet",
+            title: "Budget Management",
+            description: "Track and update construction project budgets",
+          },
+          {
+            icon_name: "Receipt",
+            title: "Expense Tracking",
+            description: "Record and manage project expenses",
+          },
+          {
+            icon_name: "FileText",
+            title: "Document Processing",
+            description: "Extract info from docs, images, and PDFs via Gemini",
+          },
+          {
+            icon_name: "MessageSquare",
+            title: "WhatsApp Native",
+            description: "Conversational interface for construction workers",
+          },
+        ],
+        timeline: [
+          { phase: "Discovery", duration: "February 2026" },
+          { phase: "Migration", duration: "March 2026" },
+          { phase: "Deploy", duration: "March 2026" },
+        ],
+      },
     }
     return mockData[slug] || null
   },
@@ -652,8 +918,8 @@ export const dashboardApi = {
     return {
       total_blog_posts: 6,
       blog_posts_change: "+2 this month",
-      portfolio_projects: 6,
-      projects_change: "+1 this month",
+      portfolio_projects: 11,
+      projects_change: "+5 this month",
       contact_messages: 24,
       messages_change: "+8 this week",
     }

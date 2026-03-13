@@ -18,6 +18,15 @@ import {
   ShoppingCart,
   Calendar,
   Mic,
+  Phone,
+  CreditCard,
+  Mail,
+  Shield,
+  Wallet,
+  Receipt,
+  FileText,
+  RefreshCw,
+  Bell,
 } from "lucide-react"
 import { useState, useEffect, useRef } from "react"
 import { useBreakpoint } from "../hooks/useBreakpoint"
@@ -50,6 +59,15 @@ const ICON_MAP: Record<string, LucideIcon> = {
   ShoppingCart,
   Calendar,
   Mic,
+  Phone,
+  CreditCard,
+  Mail,
+  Shield,
+  Wallet,
+  Receipt,
+  FileText,
+  RefreshCw,
+  Bell,
 }
 
 // Tech Icons Map
@@ -302,7 +320,7 @@ export function PortfolioDetailPage() {
               {project.metrics.map((metric: ProjectMetric, idx: number) => (
                 <div
                   key={idx}
-                  className="rounded-[12px] border border-white/[0.20] bg-white/[0.12] px-3 py-2 sm:min-w-[100px] sm:flex-1 sm:px-4 sm:py-3"
+                  className="rounded-[12px] border border-white/[0.20] bg-white/[0.12] px-3 py-2 sm:min-w-[200px] sm:flex-1 sm:px-4 sm:py-3"
                 >
                   <p className="font-heading mb-0.5 text-[clamp(20px,6vw,28px)] font-extrabold text-white sm:mb-1 sm:text-[clamp(24px,4vw,32px)]">
                     {metric.number}
