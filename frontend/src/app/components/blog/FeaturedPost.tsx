@@ -1,5 +1,6 @@
 import { useNavigate } from "react-router-dom"
 import { useBreakpoint } from "../../hooks/useBreakpoint"
+import aiProjectsFailImage from "@/assets/images/blogs/ai-projects-fail.webp"
 
 export function FeaturedPost() {
   const navigate = useNavigate()
@@ -24,36 +25,27 @@ export function FeaturedPost() {
         }}
       >
         {/* Visual Card */}
-        {/* Inline styles required: responsive dimensions and gradient background */}
+        {/* Inline styles required: responsive dimensions */}
         <div
-          className="flex w-full items-center justify-center overflow-hidden"
+          className="relative w-full overflow-hidden"
           style={{
             height: bp === "mobile" ? "220px" : "400px",
             aspectRatio: bp === "mobile" ? "16 / 9" : undefined,
             maxHeight: bp === "mobile" ? "220px" : undefined,
             borderRadius: bp === "mobile" ? "16px 16px 0 0" : "20px",
-            background: "linear-gradient(135deg, #0d2150, #0099D9)",
             boxShadow: "0 8px 40px rgba(27, 42, 107, 0.15)",
           }}
         >
-          <svg width="200" height="200" viewBox="0 0 200 200" className="opacity-30">
-            <circle cx="50" cy="100" r="15" fill="white" opacity="0.7" />
-            <circle cx="100" cy="50" r="15" fill="white" opacity="0.7" />
-            <circle cx="150" cy="100" r="15" fill="white" opacity="0.7" />
-            <circle cx="100" cy="150" r="15" fill="white" opacity="0.7" />
-            <line x1="50" y1="100" x2="100" y2="50" stroke="white" strokeWidth="2" opacity="0.5" />
-            <line x1="100" y1="50" x2="150" y2="100" stroke="white" strokeWidth="2" opacity="0.5" />
-            <line x1="50" y1="100" x2="100" y2="150" stroke="white" strokeWidth="2" opacity="0.5" />
-            <line
-              x1="100"
-              y1="150"
-              x2="150"
-              y2="100"
-              stroke="white"
-              strokeWidth="2"
-              opacity="0.5"
-            />
-          </svg>
+          <img
+            src={aiProjectsFailImage}
+            alt="Why Most AI Projects Fail Before They Start"
+            className="h-full w-full object-cover"
+          />
+          {/* Gradient overlay */}
+          <div
+            className="absolute inset-0 opacity-10"
+            style={{ background: "linear-gradient(135deg, #0d2150, #0099D9)" }}
+          />
         </div>
 
         {/* Content */}
