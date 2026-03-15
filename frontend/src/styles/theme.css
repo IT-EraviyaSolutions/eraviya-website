@@ -173,11 +173,11 @@
     font-size: var(--font-size);
   }
 
-  /* Mobile overflow prevention */
+  /* Mobile overflow prevention - using clip instead of hidden to preserve position: sticky */
   @media (max-width: 767px) {
     html,
     body {
-      overflow-x: hidden;
+      overflow-x: clip;
       max-width: 100%;
     }
   }

@@ -187,10 +187,10 @@ export const blogApi = {
         cover_image_url: "",
         published_at: "2024-11-01",
       },
-      "ai-healthcare-2025": {
+      "ai-healthcare-2026": {
         id: "4",
-        slug: "ai-healthcare-2025",
-        title: "AI in Healthcare: What's Real vs. Hype in 2025",
+        slug: "ai-healthcare-2026",
+        title: "AI in Healthcare: What's Real vs. Hype in 2026",
         excerpt: "Separating the deployable from the demo, a practitioner's guide.",
         content: `
           <h2>The Hype Cycle</h2>
@@ -205,7 +205,7 @@ export const blogApi = {
           <p>AI diagnosis, treatment recommendation, and drug discovery are impressive in research settings but face massive deployment challenges: regulatory uncertainty, liability questions, data integration complexity, and validation requirements.</p>
           <blockquote>The difference between deployable and demoable in healthcare is often measured in years, not months.</blockquote>
           <h2>The Realistic Timeline</h2>
-          <p>Expect incremental progress in 2025, not revolution. Documentation and engagement tools will mature. Imaging AI will expand beyond flagship hospitals. But autonomous diagnosis and AI-driven treatment plans remain 3-5 years out for mainstream deployment.</p>
+          <p>Expect incremental progress in 2026, not revolution. Documentation and engagement tools will mature. Imaging AI will expand beyond flagship hospitals. But autonomous diagnosis and AI-driven treatment plans remain 3-5 years out for mainstream deployment.</p>
         `,
         category: "Industry Insights",
         author_name: "Eraviya Team",
