@@ -118,7 +118,7 @@ export function Testimonials() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="relative rounded-[20px] bg-[#F5F8FF] p-7 shadow-[0_2px_16px_rgba(27,42,107,0.08)]"
+                className="relative rounded-2xl bg-[#F5F8FF] p-7 shadow-[0_2px_16px_rgba(27,42,107,0.08)]"
               >
                 <Quote className="mb-4 h-8 w-8 text-[#0099D9] opacity-25" />
                 <p className="mb-5 font-[Inter,sans-serif] text-[15px] leading-[1.7] text-[#1B2A6B] italic">

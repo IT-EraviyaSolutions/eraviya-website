@@ -1,5 +1,5 @@
 // import heroVideo from "@/assets/videos/hero-background-video.mp4"
-import heroImg from "@/assets/images/hero-background-image.jpg"
+import heroImg from "@/assets/images/hero-background-image.webp"
 
 interface VideoBackgroundProps {
   videoSrc?: string

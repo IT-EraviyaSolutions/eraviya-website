@@ -299,7 +299,7 @@ export function Industries() {
   const breakpoint = useBreakpoint()
 
   // Responsive grid columns - 3 columns across tablet/desktop, 2 on mobile
-  const gridCols = breakpoint === "mobile" ? "repeat(2, 1fr)" : "repeat(3, 1fr)"
+  const gridCols = breakpoint === "mobile" ? "repeat(1, 1fr)" : "repeat(3, 1fr)"
   const gap = breakpoint === "mobile" ? "16px" : "20px"
   const sectionPaddingY =
     breakpoint === "mobile" ? "60px" : breakpoint === "tablet" ? "80px" : "110px"

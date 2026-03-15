@@ -3,6 +3,18 @@ import { useState } from "react"
 import { useNavigate, Link } from "react-router-dom"
 import { useBreakpoint } from "../../hooks/useBreakpoint"
 
+// Portfolio images
+import conexusAiImage from "@/assets/images/portfolio/conexusAiImage.webp"
+import guerillaFiImage from "@/assets/images/portfolio/guerilla-fi.webp"
+import resrankAiImage from "@/assets/images/portfolio/resrankAiImage.webp"
+
+// Image mapping for projects
+const PROJECT_IMAGES: Record<string, string> = {
+  "guerilla-fi": guerillaFiImage,
+  "conexus-ai": conexusAiImage,
+  "resrank-ai": resrankAiImage,
+}
+
 const bigProject = {
   slug: "guerilla-fi",
   title: "Guerilla Fi Automation",
@@ -55,31 +67,38 @@ function BigProjectCard() {
           : "0 2px 16px rgba(27, 42, 107, 0.06)",
         transition: "all 300ms ease",
       }}
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-50px" }}
+      transition={{ duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       whileHover={{ y: -6 }}
       onClick={() => navigate(`/portfolio/${bigProject.slug}`)}
     >
-      {/* Visual Band */}
-      {/* Inline styles required: dynamic gradient per project */}
-      <div
-        className="relative flex h-[260px] items-center justify-center"
-        style={{ background: bigProject.gradient }}
-      >
-        {/* Simple SVG illustration placeholder */}
-        <svg width="200" height="120" viewBox="0 0 200 120" className="opacity-30">
-          <rect x="20" y="60" width="30" height="40" fill="white" opacity="0.7" />
-          <rect x="60" y="40" width="30" height="60" fill="white" opacity="0.7" />
-          <rect x="100" y="20" width="30" height="80" fill="white" opacity="0.7" />
-          <polyline
-            points="20,80 60,50 100,30 140,60"
-            fill="none"
-            stroke="white"
-            strokeWidth="2"
-            opacity="0.5"
+      {/* Visual Band / Project Image */}
+      {PROJECT_IMAGES[bigProject.slug] ? (
+        <div className="relative flex h-[260px] items-center justify-center overflow-hidden">
+          <motion.img
+            src={PROJECT_IMAGES[bigProject.slug]}
+            alt={bigProject.title}
+            className="h-full w-full object-cover"
+            animate={{ scale: isHovered ? 1.05 : 1 }}
+            transition={{ duration: 0.5 }}
           />
-        </svg>
-      </div>
+        </div>
+      ) : (
+        <div
+          className="relative flex h-[260px] items-center justify-center"
+          style={{ background: bigProject.gradient }}
+        >
+          <svg width="200" height="120" viewBox="0 0 200 120" className="opacity-30">
+            <rect x="20" y="60" width="30" height="40" fill="white" opacity="0.7" />
+            <rect x="60" y="40" width="30" height="60" fill="white" opacity="0.7" />
+            <rect x="100" y="20" width="30" height="80" fill="white" opacity="0.7" />
+          </svg>
+        </div>
+      )}
 
       {/* Content */}
       <div className="p-8">
@@ -138,7 +157,13 @@ function BigProjectCard() {
   )
 }
 
-function SmallProjectCard({ project }: { project: (typeof smallProjects)[0] }) {
+function SmallProjectCard({
+  project,
+  index,
+}: {
+  project: (typeof smallProjects)[0]
+  index: number
+}) {
   const [isHovered, setIsHovered] = useState(false)
   const navigate = useNavigate()
 
@@ -156,25 +181,38 @@ function SmallProjectCard({ project }: { project: (typeof smallProjects)[0] }) {
           : "0 2px 16px rgba(27, 42, 107, 0.06)",
         transition: "all 300ms ease",
       }}
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-50px" }}
+      transition={{ duration: 0.5, delay: 0.15 * index, ease: [0.25, 0.46, 0.45, 0.94] }}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       whileHover={{ y: -6 }}
       onClick={() => navigate(`/portfolio/${project.slug}`)}
     >
-      {/* Visual Band */}
-      {/* Inline style required: dynamic gradient per project */}
-      <div
-        className="flex h-[140px] items-center justify-center"
-        style={{ background: project.gradient }}
-      >
-        <svg width="80" height="60" viewBox="0 0 80 60" className="opacity-30">
-          <circle cx="20" cy="30" r="8" fill="white" opacity="0.7" />
-          <circle cx="40" cy="30" r="8" fill="white" opacity="0.7" />
-          <circle cx="60" cy="30" r="8" fill="white" opacity="0.7" />
-          <line x1="28" y1="30" x2="32" y2="30" stroke="white" strokeWidth="2" opacity="0.5" />
-          <line x1="48" y1="30" x2="52" y2="30" stroke="white" strokeWidth="2" opacity="0.5" />
-        </svg>
-      </div>
+      {/* Visual Band / Project Image */}
+      {PROJECT_IMAGES[project.slug] ? (
+        <div className="flex h-[140px] items-center justify-center overflow-hidden">
+          <motion.img
+            src={PROJECT_IMAGES[project.slug]}
+            alt={project.title}
+            className="h-full w-full object-cover"
+            animate={{ scale: isHovered ? 1.08 : 1 }}
+            transition={{ duration: 0.5 }}
+          />
+        </div>
+      ) : (
+        <div
+          className="flex h-[140px] items-center justify-center"
+          style={{ background: project.gradient }}
+        >
+          <svg width="80" height="60" viewBox="0 0 80 60" className="opacity-30">
+            <circle cx="20" cy="30" r="8" fill="white" opacity="0.7" />
+            <circle cx="40" cy="30" r="8" fill="white" opacity="0.7" />
+            <circle cx="60" cy="30" r="8" fill="white" opacity="0.7" />
+          </svg>
+        </div>
+      )}
 
       {/* Content */}
       <div className="px-7 pt-6 pb-7">
@@ -295,14 +333,20 @@ export function PortfolioPreview() {
 
           {/* Small Cards */}
           <div className="flex flex-col gap-6">
-            {smallProjects.map((project) => (
-              <SmallProjectCard key={project.slug} project={project} />
+            {smallProjects.map((project, index) => (
+              <SmallProjectCard key={project.slug} project={project} index={index} />
             ))}
           </div>
         </div>
 
         {/* View All Button */}
-        <div className="text-center">
+        <motion.div
+          className="text-center"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.3 }}
+        >
           <Link to="/portfolio">
             <button
               className="relative inline-flex cursor-pointer items-center gap-2.5 overflow-hidden rounded-[10px] px-8 py-[14px] font-sans text-[15px] font-semibold text-white transition-all duration-[280ms]"
@@ -354,7 +398,7 @@ export function PortfolioPreview() {
               </svg>
             </button>
           </Link>
-        </div>
+        </motion.div>
       </div>
     </section>
   )
