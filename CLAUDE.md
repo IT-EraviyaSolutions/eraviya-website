@@ -8,38 +8,39 @@ Before writing or modifying ANY code, you MUST follow this sequence. No exceptio
 
 Understand the folder structure and how things are organized:
 
-**Identify the App Router structure:**
-- Entry point: `src/main.tsx` (renders `<App />` into #root)
-- Main app: `src/app/App.tsx` (React Router setup with BrowserRouter, basename `/eraviya-website/`)
-- Page routes: `src/app/pages/` directory (HomePage, ServicesPage, PortfolioPage, PortfolioDetailPage, BlogPage, BlogDetailPage, ContactPage)
-- Admin routes: `src/app/pages/admin/` (AdminDashboard, AdminBlogList, AdminPortfolioList, AdminContactSubmissions, etc.)
-- Dynamic routes: `/portfolio/:slug`, `/blog/:slug`, `/admin/blog/:id/edit`, `/admin/portfolio/:id/edit`
-- Global components: `src/app/components/Navigation.tsx`, `src/app/components/Footer.tsx`, `src/app/components/ScrollToTop.tsx`
-- Global styles: `src/styles/index.css`, `src/styles/tailwind.css` (Tailwind v4 CSS-based config), `src/styles/theme.css` (CSS variables), `src/styles/fonts.css`
+**Identify the Project Structure:**
+- **Monorepo Structure:** This is a monorepo with `frontend/` (Vite + React) and `backend/` (FastAPI) directories
+- **Entry point:** `frontend/src/main.tsx` (renders `<App />` into #root)
+- **Main app:** `frontend/src/app/App.tsx` (React Router setup with BrowserRouter)
+- **Page routes:** `frontend/src/app/pages/` directory (HomePage, ServicesPage, PortfolioPage, PortfolioDetailPage, BlogPage, BlogDetailPage, ContactPage, NotFoundPage)
+- **Admin routes:** `frontend/src/app/pages/admin/` (AdminDashboard, AdminBlogList, AdminPortfolioList, AdminContactSubmissions, AdminNotFound)
+- **Dynamic routes:** `/portfolio/:slug`, `/blog/:slug`, `/admin/blog/:id/edit`, `/admin/portfolio/:id/edit`
+- **Global components:** `frontend/src/app/components/Navigation.tsx`, `frontend/src/app/components/Footer.tsx`, `frontend/src/app/components/ScrollToTop.tsx`, `frontend/src/app/components/PublicLayout.tsx`
+- **Global styles:** `frontend/src/styles/index.css`, `frontend/src/styles/tailwind.css` (Tailwind v4 CSS-based config), `frontend/src/styles/theme.css` (CSS variables), `frontend/src/styles/fonts.css`
 
 **Identify component layers:**
-- Reusable UI components: `src/app/components/ui/` (51 Radix UI primitives + shadcn/ui components)
-- Page-specific components: `src/app/components/home/`, `src/app/components/services/`, `src/app/components/portfolio/`, `src/app/components/contact/`, `src/app/components/blog/`
-- Shared layout components: Navigation, Footer, ScrollToTop
-- Global components: ErrorBoundary, GlobalParticleCanvas, Hero, Industries, Services, WhyEraviya, CTABanner
-- Custom hooks: `src/app/hooks/useBreakpoint.ts`
+- **Reusable UI components:** `frontend/src/app/components/ui/` (47 Radix UI primitives + shadcn/ui components)
+- **Page-specific components:** `frontend/src/app/components/home/`, `frontend/src/app/components/services/`, `frontend/src/app/components/portfolio/`, `frontend/src/app/components/contact/`, `frontend/src/app/components/blog/`
+- **Shared layout components:** PublicLayout (wraps public pages with Nav, Footer, ParticleCanvas), Navigation, Footer, ScrollToTop
+- **Global components:** ErrorBoundary, GlobalParticleCanvas, Hero, Industries, Services, WhyEraviya, CTABanner
+- **Custom hooks:** `frontend/src/app/hooks/useBreakpoint.ts`
 
 **Identify configuration files:**
-- `vite.config.ts` — Vite configuration with React, Tailwind plugins, `@/` path alias, base `/eraviya-website/`
-- `tsconfig.json` — TypeScript configuration with `@/` path alias matching Vite config
-- `postcss.config.mjs` — Minimal config (Tailwind v4 handles PostCSS automatically)
-- `package.json` — Dependencies and scripts
-- `.prettierrc` — Prettier configuration with tailwind plugin
+- `frontend/vite.config.ts` — Vite configuration with React, Tailwind plugins, `@/` path alias, base `/`
+- `frontend/tsconfig.json` — TypeScript configuration with `@/` path alias matching Vite config
+- `frontend/postcss.config.mjs` — Minimal config (Tailwind v4 handles PostCSS automatically)
+- `frontend/package.json` — Dependencies and scripts
+- `frontend/.prettierrc` — Prettier configuration with tailwind plugin
 
 **Identify utilities and libraries:**
-- `src/app/hooks/useBreakpoint.ts` — Returns 'mobile' | 'tablet' | 'desktop' based on screen width
-- `src/app/lib/api.ts` — API client for backend communication
-- `src/app/lib/auth.ts` — Authentication utilities (localStorage-based)
-- `src/app/components/ui/utils.ts` — `cn()` utility for class name merging
+- `frontend/src/app/hooks/useBreakpoint.ts` — Returns 'mobile' | 'tablet' | 'desktop' based on screen width
+- `frontend/src/app/lib/api.ts` — API client for backend communication
+- `frontend/src/app/lib/auth.ts` — Authentication utilities (localStorage-based)
+- `frontend/src/app/components/ui/utils.ts` — `cn()` utility for class name merging
 
 **Identify assets:**
-- `src/assets/` — Static images (logos, brand assets, hero background)
-- `src/assets/videos/` — Video assets (hero background video)
+- `frontend/src/assets/` — Static images (logos, brand assets, hero background)
+- `frontend/src/assets/videos/` — Video assets (hero background video)
 - Import images using `@/assets/...` path alias (NOT `figma:asset/...`)
 
 Do NOT skip this step even if you think you know the codebase.
@@ -49,10 +50,10 @@ Do NOT skip this step even if you think you know the codebase.
 Once you know the structure, read the files that are DIRECTLY related to the user's request. Read them fully, not partially.
 
 For example:
-- If asked to modify the navbar → read `src/app/components/Navigation.tsx` and understand the scroll progress logic
+- If asked to modify the navbar → read `frontend/src/app/components/Navigation.tsx` and understand the scroll progress logic
 - If asked to add a new page → read an existing page file, the App.tsx routing structure, and understand the component pattern
-- If asked to add a UI component → read an existing UI component from `src/app/components/ui/` to understand the pattern
-- If asked to fix a styling bug → read the component, check Tailwind classes, and review `src/styles/theme.css` for CSS variables
+- If asked to add a UI component → read an existing UI component from `frontend/src/app/components/ui/` to understand the pattern
+- If asked to fix a styling bug → read the component, check Tailwind classes, and review `frontend/src/styles/theme.css` for CSS variables
 
 ### Step 3 — State Your Understanding
 
@@ -70,12 +71,13 @@ Wait for confirmation before implementing.
 ## RULE 2: Never Assume, Always Verify
 
 Do NOT assume file paths, component names, or props from memory. Read the actual files.
-Do NOT assume Vite or React versions. Check `package.json` for exact versions.
-Do NOT assume which UI components are available. Check `src/app/components/ui/` directory.
-Do NOT assume Tailwind config values. Check `src/styles/theme.css` for CSS variables (Tailwind v4 uses CSS-based config).
-Do NOT assume color tokens or spacing. Check `src/styles/theme.css` for CSS variables (Tailwind v4 uses CSS-based config).
-Do NOT assume path aliases work a certain way. Imports use `@/` which resolves to `src/` via vite.config.ts and tsconfig.json.
-Do NOT assume asset paths. Images are in `src/assets/` and should be imported with `@/assets/...`.
+Do NOT assume Vite or React versions. Check `frontend/package.json` for exact versions.
+Do NOT assume which UI components are available. Check `frontend/src/app/components/ui/` directory.
+Do NOT assume Tailwind config values. Check `frontend/src/styles/theme.css` for CSS variables (Tailwind v4 uses CSS-based config).
+Do NOT assume color tokens or spacing. Check `frontend/src/styles/theme.css` for CSS variables (Tailwind v4 uses CSS-based config).
+Do NOT assume path aliases work a certain way. Imports use `@/` which resolves to `frontend/src/` via vite.config.ts and tsconfig.json.
+Do NOT assume asset paths. Images are in `frontend/src/assets/` and should be imported with `@/assets/...`.
+**IMPORTANT:** All source code is in the `frontend/` directory, not at the project root.
 
 ---
 
@@ -93,7 +95,7 @@ This codebase has established patterns. Follow them.
 **How are icons used?** (Lucide React via `lucide-react`, react-icons)
 **How is responsive design handled?** (breakpoints via useBreakpoint hook returning 'mobile' | 'tablet' | 'desktop')
 **How are forms handled?** (react-hook-form with zod validation)
-**How is API communication done?** (via `src/app/lib/api.ts`)
+**How is API communication done?** (via `frontend/src/app/lib/api.ts`)
 
 Then replicate the same patterns in your new code. Do NOT introduce a new pattern unless explicitly asked.
 
@@ -115,7 +117,7 @@ For every change, verify before presenting:
 
 [ ] I read the directory structure first
 [ ] I read all relevant files completely (not just the component I'm changing)
-[ ] I understand how the current flow works end-to-end
+[ ] I understand the current flow works end-to-end
 [ ] My changes follow existing code patterns (naming, structure, imports)
 [ ] I haven't broken any existing functionality
 [ ] I've handled edge cases (empty states, loading states, error states)
@@ -130,19 +132,19 @@ For every change, verify before presenting:
 ## RULE 6: How to Handle Different Request Types
 
 ### "Add a new page"
-1. Check `src/app/pages/` for existing page structure
+1. Check `frontend/src/app/pages/` for existing page structure
 2. Read 1-2 existing pages as reference (component structure, imports, styling approach)
-3. Add route in `src/app/App.tsx` `<Routes>` section
+3. Add route in `frontend/src/app/App.tsx` `<Routes>` section
 4. Implement following existing page patterns (inline styles or Tailwind, responsive via useBreakpoint)
 
 ### "Add a new component"
-1. Determine if it's a reusable UI component (goes in `src/app/components/ui/`) or feature component
+1. Determine if it's a reusable UI component (goes in `frontend/src/app/components/ui/`) or feature component
 2. Read similar existing components for pattern reference
 3. Follow naming conventions (PascalCase for files and components)
 4. Implement with proper TypeScript types and responsive classes
 
 ### "Add a shadcn/ui component"
-1. Use the existing Radix UI-based components in `src/app/components/ui/` as reference
+1. Use the existing Radix UI-based components in `frontend/src/app/components/ui/` as reference
 2. Components are built with Radix UI primitives + Tailwind CSS
 3. Follow the existing pattern (import from Radix, apply Tailwind classes, export variants)
 4. No CLI tool — manually create based on existing patterns
@@ -164,7 +166,7 @@ For every change, verify before presenting:
 ### "Update styling"
 1. Read the component and current Tailwind classes or inline styles
 2. Understand the design system (CSS variables in theme.css, colors, spacing, typography)
-3. Check `src/styles/theme.css` for custom CSS variables and theme values
+3. Check `frontend/src/styles/theme.css` for custom CSS variables and theme values
 4. Maintain consistency with similar components
 5. Test across breakpoints and components
 
@@ -192,10 +194,10 @@ This is the **Eraviya Solutions** corporate website — a modern React + Vite si
 
 **Platform:** Vite 6.3.5 with React 18.3.1 (Client-side rendering, NOT Next.js)
 **Router:** React Router v7.13.0/v7.13.1 (BrowserRouter, NOT Next.js App Router)
-**Styling:** Tailwind CSS v4.1.12 (CSS-based configuration in `src/styles/tailwind.css`)
+**Styling:** Tailwind CSS v4.1.12 (CSS-based configuration in `frontend/src/styles/tailwind.css`)
 **Styling:** CSS custom properties in theme.css for brand colors
 **TypeScript:** tsconfig.json with strict mode enabled
-**Path Alias:** `@/` resolves to `src/` (configured in both vite.config.ts and tsconfig.json)
+**Path Alias:** `@/` resolves to `frontend/src/` (configured in both vite.config.ts and tsconfig.json)
 **Content Areas:** Home, Blog, Contact, Portfolio, Services, Admin Dashboard
 **Key Components:** Navigation, Footer, ScrollToTop, ErrorBoundary, GlobalParticleCanvas, Page-specific sections
 **Design Accent:** Electric blue primary color (#0099D9), Navy blue (#1B2A6B), Accent cyan (#00C4FF)
@@ -209,8 +211,8 @@ This is the **Eraviya Solutions** corporate website — a modern React + Vite si
 - Responsive design via useBreakpoint hook ('mobile' | 'tablet' | 'desktop')
 - Animations: Use Framer Motion for complex interactions, CSS transitions for simple effects
 - Images: Import from `@/assets/...` path alias
-- API calls: Use `src/app/lib/api.ts` for backend communication
-- Auth: Use `src/app/lib/auth.ts` for authentication utilities
+- API calls: Use `frontend/src/app/lib/api.ts` for backend communication
+- Auth: Use `frontend/src/app/lib/auth.ts` for authentication utilities
 
 **When working on any feature, consider:**
 - Responsive behavior across all breakpoints (useBreakpoint hook)
@@ -221,7 +223,7 @@ This is the **Eraviya Solutions** corporate website — a modern React + Vite si
 
 ## RULE 9: Common Commands
 
-**Install dependencies:** `npm install` (or `pnpm install`)
+**Install dependencies:** `npm install` (run in `frontend/` directory)
 **Run dev server:** `npm run dev` (runs on http://localhost:5173 by default)
 **Build for production:** `npm run build`
 **Preview production build:** `npm run preview` (after build)
@@ -246,7 +248,7 @@ This is the **Eraviya Solutions** corporate website — a modern React + Vite si
 - **Icon Libraries:** lucide-react 0.487.0, react-icons 5.5.0
 
 **Styling:**
-- **Tailwind CSS:** 4.1.12 (CSS-based configuration in `src/styles/tailwind.css`)
+- **Tailwind CSS:** 4.1.12 (CSS-based configuration in `frontend/src/styles/tailwind.css`)
 - **@tailwindcss/vite:** 4.1.12 (Vite plugin)
 - **tw-animate-css:** 1.3.8 (Tailwind animation utilities)
 - **Class Utilities:** clsx 2.1.1, tailwind-merge 3.2.0, class-variance-authority 0.7.1
@@ -276,6 +278,9 @@ This is the **Eraviya Solutions** corporate website — a modern React + Vite si
 - **input-otp:** 1.4.2
 - **embla-carousel-react:** 8.6.0
 
+**Scheduling:**
+- **@calcom/embed-react:** 1.5.3 (Cal.com scheduling widget)
+
 **Development Tools:**
 - **@vitejs/plugin-react:** 4.7.0
 - **gh-pages:** 6.3.0 (GitHub Pages deployment)
@@ -297,7 +302,7 @@ This is the **Eraviya Solutions** corporate website — a modern React + Vite si
 Do NOT suggest adding these unless explicitly requested by the user.
 
 **Note:** The project DOES have:
-- Admin authentication (localStorage-based, see ProtectedRoute component and src/app/lib/auth.ts)
+- Admin authentication (localStorage-based, see ProtectedRoute component and frontend/src/app/lib/auth.ts)
 - Backend API (FastAPI with PostgreSQL database)
 - Database migrations (Alembic)
 
@@ -324,17 +329,16 @@ The `figma:asset/...` paths are generated by Figma-to-code export tools and are 
 - `@/assets/eraviya-logo-colored.webp` - Colored logo
 - `@/assets/eraviya-logo-white.webp` - White logo
 - `@/assets/eraviyaLogoLetterMark.webp` - Letter mark logo
-- `@/assets/images/hero-background-image.jpg` - Hero background image
-- `@/assets/videos/hero-background-video.mp4` - Hero background video
+- `@/assets/images/` - Contains blog and portfolio images
 
 ---
 
 ## RULE 13: Vite Configuration
 
-The `vite.config.ts` contains important configuration:
+The `frontend/vite.config.ts` contains important configuration:
 
-- **Base Path:** `/eraviya-website/` for GitHub Pages deployment
-- **Path Alias:** `@/` resolves to `./src/`
+- **Base Path:** `/` for Contabo/Vercel/Netlify deployment (changed from `/eraviya-website/`)
+- **Path Alias:** `@/` resolves to `./src/` (which is `frontend/src/`)
 - **Plugins:** React (@vitejs/plugin-react) and Tailwind (@tailwindcss/vite)
 - **Assets Include:** SVG and CSV files can be imported as raw strings
 - **Server:** allowedHosts: true (for network access in development)
@@ -347,13 +351,13 @@ When adding new imports or resolving paths, remember that Vite handles module re
 
 This project uses **Tailwind CSS v4**, which has a different configuration approach:
 
-1. **Configuration via CSS:** No `tailwind.config.js` file. Configuration is in `src/styles/tailwind.css`:
+1. **Configuration via CSS:** No `tailwind.config.js` file. Configuration is in `frontend/src/styles/tailwind.css`:
    ```css
    @import 'tailwindcss' source(none);
    @source '../**/*.{js,ts,jsx,tsx}';
    ```
 
-2. **CSS Variables:** Theme colors and tokens are in `src/styles/theme.css` using CSS custom properties
+2. **CSS Variables:** Theme colors and tokens are in `frontend/src/styles/theme.css` using CSS custom properties
 
 3. **Do NOT create** a `tailwind.config.js` file — it will conflict with v4's CSS-based config
 
@@ -380,10 +384,10 @@ Use this hook in components to conditionally render or style based on screen siz
 
 ## RULE 16: Component Structure Reference
 
-**UI Components (`src/app/components/ui/`):**
-51 reusable components: accordion, alert, alert-dialog, aspect-ratio, avatar, badge, breadcrumb, button, calendar, card, carousel, chart, checkbox, collapsible, command, context-menu, dialog, drawer, dropdown-menu, form, hover-card, input, input-otp, label, menubar, navigation-menu, pagination, popover, progress, radio-group, resizable, scroll-area, select, separator, sheet, sidebar, skeleton, slider, switch, table, tabs, textarea, toggle, toggle-group, tooltip
+**UI Components (`frontend/src/app/components/ui/`):**
+47 reusable components: accordion, alert, alert-dialog, aspect-ratio, avatar, badge, breadcrumb, button, calendar, card, carousel, chart, checkbox, collapsible, command, context-menu, dialog, drawer, dropdown-menu, form, hover-card, input, input-otp, label, menubar, navigation-menu, pagination, popover, progress, radio-group, resizable, scroll-area, select, separator, sheet, sidebar, skeleton, slider, switch, table, tabs, textarea, timeline, toggle, toggle-group, tooltip
 
-**Global Components (`src/app/components/`):**
+**Global Components (`frontend/src/app/components/`):**
 - `Navigation.tsx` - Main navigation bar with scroll progress
 - `Footer.tsx` - Site footer
 - `ScrollToTop.tsx` - Scrolls to top on route changes
@@ -394,8 +398,9 @@ Use this hook in components to conditionally render or style based on screen siz
 - `Services.tsx` - Services preview section
 - `WhyEraviya.tsx` - Why choose Eraviya section
 - `CTABanner.tsx` - Call-to-action banner
+- `PublicLayout.tsx` - Layout wrapper for public pages (Nav, Footer, ParticleCanvas)
 
-**Page Components (`src/app/pages/`):**
+**Page Components (`frontend/src/app/pages/`):**
 - `HomePage.tsx`
 - `ServicesPage.tsx`
 - `PortfolioPage.tsx`
@@ -403,8 +408,10 @@ Use this hook in components to conditionally render or style based on screen siz
 - `BlogPage.tsx`
 - `BlogDetailPage.tsx`
 - `ContactPage.tsx`
+- `NotFoundPage.tsx` - 404 page for public routes
 
-**Admin Pages (`src/app/pages/admin/`):**
+**Admin Pages (`frontend/src/app/pages/admin/`):**
+- `index.ts` - Admin page exports
 - `AdminLoginPage.tsx`
 - `AdminDashboardPage.tsx`
 - `AdminBlogListPage.tsx`
@@ -412,17 +419,18 @@ Use this hook in components to conditionally render or style based on screen siz
 - `AdminPortfolioListPage.tsx`
 - `AdminPortfolioEditPage.tsx`
 - `AdminContactSubmissionsPage.tsx`
+- `AdminNotFoundPage.tsx` - 404 page for admin routes
 
-**Feature Components (`src/app/components/`):**
+**Feature Components (`frontend/src/app/components/`):**
 - `home/` (homepage-specific sections): PortfolioPreview, StatsStrip, Testimonials, video-background
 - `services/` (services page components): HowWeWork, IndustriesStrip, ServiceDetailCards, ServicesHero
-- `portfolio/` (portfolio components): FilterBar, PortfolioHero, ProjectGrid
+- `portfolio/` (portfolio components): FilterBar, PortfolioHero, ProjectGrid, PortfolioTimeline
 - `blog/` (blog components): ArticleGrid, BlogHero, FeaturedPost
-- `contact/` (contact form and related): ContactForm, ContactHero, ContactSection, FAQSection, FileUpload
+- `contact/` (contact form and related): ContactForm, ContactHero, ContactSection, FAQSection, FileUpload, CalEmbed, CalFloatingButton
 - `admin/` (admin dashboard components): AdminLayout, ProtectedRoute
 - `figma/` (Figma-related): ImageWithFallback
 
-**Libraries (`src/app/lib/`):**
+**Libraries (`frontend/src/app/lib/`):**
 - `api.ts` - API client for backend communication
 - `auth.ts` - Authentication utilities (token management in localStorage)
 
@@ -438,7 +446,7 @@ When code is exported from Figma design tools, it may contain:
 Always verify and fix Figma exports before integrating them into the codebase.
 
 **Figma Components:**
-- `src/app/components/figma/ImageWithFallback.tsx` - Image component with fallback handling
+- `frontend/src/app/components/figma/ImageWithFallback.tsx` - Image component with fallback handling
 
 ---
 
@@ -488,7 +496,7 @@ backend/
 
 The admin dashboard is protected and requires authentication:
 
-**Admin Components (`src/app/components/admin/`):**
+**Admin Components (`frontend/src/app/components/admin/`):**
 - `ProtectedRoute.tsx` - Wrapper component that checks authentication
 - `AdminLayout.tsx` - Layout wrapper for admin pages with sidebar/navigation
 
@@ -507,10 +515,11 @@ The admin dashboard is protected and requires authentication:
   <Route path="portfolio/new" element={<AdminPortfolioEditPage />} />
   <Route path="portfolio/:id/edit" element={<AdminPortfolioEditPage />} />
   <Route path="contact" element={<AdminContactSubmissionsPage />} />
+  <Route path="*" element={<AdminNotFoundPage />} />
 </Route>
 ```
 
-**Authentication:** Uses localStorage for token storage. Check `src/app/lib/auth.ts` for exact implementation.
+**Authentication:** Uses localStorage for token storage. Check `frontend/src/app/lib/auth.ts` for exact implementation.
 
 ---
 
@@ -609,41 +618,40 @@ git push origin master
 ```
 
 **Remote Repository:**
-- SSH: `git@github.com-personal:Ervaiya-Interns/eraviya-website.git`
 - HTTPS: `https://github.com/Ervaiya-Interns/eraviya-website`
 
 ---
 
-## RULE 24: GitHub Pages Deployment
+## RULE 24: Deployment
 
-The frontend is configured for GitHub Pages deployment:
+The frontend can be deployed to multiple platforms:
 
-**Deployment Configuration:**
-- **Base Path:** `/eraviya-website/` (set in `frontend/vite.config.ts`)
-- **Router basename:** `/eraviya-website/` (set in `frontend/src/main.tsx` via BrowserRouter)
+**Vite Configuration:**
+- **Base Path:** `/` (set in `frontend/vite.config.ts`)
 - **Build Output:** `frontend/dist/`
 
-**Deploy Commands:**
+**GitHub Pages Deployment:**
 ```bash
 cd frontend
 npm run deploy  # Builds and pushes to gh-pages branch
 ```
-
-**GitHub Pages Settings:**
-- Source: `gh-pages` branch
-- Folder: `/ (root)`
 - URL: `https://ervaiya-interns.github.io/eraviya-website/`
+
+**Other Platforms:**
+- **Contabo/Vercel/Netlify:** Use base path `/` (already configured)
+- Build command: `npm run build`
+- Output directory: `dist/`
 
 **Important Notes:**
 - Only the frontend can be hosted on GitHub Pages (static site only)
 - The backend (FastAPI) requires separate hosting (Railway, Render, Fly.io, etc.)
-- When changing the repository name, update `base` in vite.config.ts and router basename
+- When changing deployment target, update `base` in vite.config.ts if needed
 
 ---
 
 ## RULE 25: TypeScript Configuration
 
-The project uses `tsconfig.json` with the following key settings:
+The project uses `frontend/tsconfig.json` with the following key settings:
 
 - **Strict mode enabled** - All type checking is strict
 - **Path alias** - `@/*` resolves to `./src/*` (matches Vite config)
@@ -655,7 +663,7 @@ The project uses `tsconfig.json` with the following key settings:
 
 ## RULE 26: API Integration
 
-For backend API communication, use the API client in `src/app/lib/api.ts`:
+For backend API communication, use the API client in `frontend/src/app/lib/api.ts`:
 
 ```tsx
 import { api } from '@/app/lib/api';
@@ -698,9 +706,9 @@ For route-specific error handling, consider:
 
 The `GlobalParticleCanvas` component renders an animated particle background on public pages:
 
-- Only rendered on non-admin routes (controlled via `isAdminPath` check)
+- Only rendered on non-admin routes (controlled via PublicLayout)
 - Positioned behind content with CSS z-index
-- Import and usage example in `src/app/App.tsx`
+- Import and usage in `frontend/src/app/components/PublicLayout.tsx`
 
 ---
 
@@ -708,7 +716,7 @@ The `GlobalParticleCanvas` component renders an animated particle background on 
 
 The project uses Prettier with Tailwind CSS plugin:
 
-**Configuration (`.prettierrc`):**
+**Configuration (`frontend/.prettierrc`):**
 - Uses `prettier-plugin-tailwindcss` for class name sorting
 - Run with `npm run format`
 
@@ -761,7 +769,7 @@ Update this file when:
 
 **What to Document:**
 
-- File paths and directory structures
+- File paths and directory structures (always include `frontend/` prefix)
 - Component names and their purposes
 - Dependencies and versions (especially in RULE 10)
 - Configuration details
