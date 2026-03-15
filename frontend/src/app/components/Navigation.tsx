@@ -1,6 +1,6 @@
 import eraviyaLogoBW from "@/assets/eraviya-logo-white.webp"
 import eraviyaLogoColored from "@/assets/eraviya-logo-colored.webp"
-import { useEffect, useState } from "react"
+import { useEffect, useState, useRef } from "react"
 import { Link, useLocation } from "react-router-dom"
 import { useBreakpoint } from "../hooks/useBreakpoint"
 import { motion } from "motion/react"
@@ -20,7 +20,7 @@ export function Navigation() {
   const [scrollProgress, setScrollProgress] = useState(0)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [scrollDirection, setScrollDirection] = useState<"up" | "down">("up")
-  const [lastScrollY, setLastScrollY] = useState(0)
+  const lastScrollYRef = useRef(0)
   const bp = useBreakpoint()
 
   // Scroll progress tracking with direction detection
@@ -31,13 +31,13 @@ export function Navigation() {
       setScrollProgress(progress)
 
       // Determine scroll direction - hide navbar when scrolling down, show when scrolling up
-      if (currentScrollY > lastScrollY && currentScrollY > 100) {
+      if (currentScrollY > lastScrollYRef.current && currentScrollY > 100) {
         setScrollDirection("down")
-      } else if (currentScrollY < lastScrollY) {
+      } else if (currentScrollY < lastScrollYRef.current) {
         setScrollDirection("up")
       }
 
-      setLastScrollY(currentScrollY)
+      lastScrollYRef.current = currentScrollY
 
       // Close mobile menu on scroll
       if (mobileMenuOpen) {
@@ -46,7 +46,7 @@ export function Navigation() {
     }
     window.addEventListener("scroll", handleScroll, { passive: true })
     return () => window.removeEventListener("scroll", handleScroll)
-  }, [mobileMenuOpen, lastScrollY])
+  }, [mobileMenuOpen])
 
   // Close mobile menu when route changes
   useEffect(() => {

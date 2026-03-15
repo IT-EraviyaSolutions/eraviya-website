@@ -1,4 +1,5 @@
-import heroVideo from "@/assets/videos/hero-background-video.mp4"
+// import heroVideo from "@/assets/videos/hero-background-video.mp4"
+import heroImg from "@/assets/images/hero-background-image.webp"
 
 interface VideoBackgroundProps {
   videoSrc?: string
@@ -7,15 +8,15 @@ interface VideoBackgroundProps {
 }
 
 export function VideoBackground({
-  videoSrc = heroVideo,
-  posterSrc = "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1920&q=80",
+  // videoSrc = heroVideo,
+  posterSrc = heroImg,
   className = "",
 }: VideoBackgroundProps) {
   return (
     <div className={`absolute inset-0 overflow-hidden ${className} -z-10`}>
       <video
         className="absolute inset-0 h-full w-full object-cover"
-        src={videoSrc}
+        // src={videoSrc}
         poster={posterSrc}
         autoPlay
         muted

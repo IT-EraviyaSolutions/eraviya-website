@@ -1,10 +1,18 @@
 import { motion, useInView } from "motion/react"
-import { Shield, Sun, Activity, Plus, Target } from "lucide-react"
+import { Shield, Sun, Activity, Plus, Target, TrendingUp } from "lucide-react"
 import { useState, useEffect, useRef } from "react"
 import { Link } from "react-router-dom"
 import { useBreakpoint } from "../hooks/useBreakpoint"
 
 const industries = [
+  {
+    icon: TrendingUp,
+    name: "Sales & Marketing",
+    tag: "REVENUE ACCELERATION",
+    description: "Lead scoring, campaign automation, and AI-powered customer engagement platforms.",
+    accentColor: "#EC4899",
+    projectSlug: "sales-automation",
+  },
   {
     icon: Shield,
     name: "Insurance",
@@ -51,7 +59,7 @@ const industries = [
 ]
 
 const stats = [
-  { value: 5, suffix: "+", label: "Industries Served" },
+  { value: 6, suffix: "+", label: "Industries Served" },
   { value: 20, suffix: "+", label: "AI Systems Deployed" },
   { value: 99.9, suffix: "%", label: "Uptime SLA" },
   { value: 3, suffix: "×", label: "Avg. Efficiency Gain" },
@@ -290,13 +298,8 @@ function IndustryCard({ industry, index }: { industry: (typeof industries)[0]; i
 export function Industries() {
   const breakpoint = useBreakpoint()
 
-  // Responsive grid columns
-  const gridCols =
-    breakpoint === "mobile"
-      ? "repeat(2, 1fr)"
-      : breakpoint === "tablet"
-        ? "repeat(3, 1fr)"
-        : "repeat(5, 1fr)"
+  // Responsive grid columns - 3 columns across tablet/desktop, 2 on mobile
+  const gridCols = breakpoint === "mobile" ? "repeat(1, 1fr)" : "repeat(3, 1fr)"
   const gap = breakpoint === "mobile" ? "16px" : "20px"
   const sectionPaddingY =
     breakpoint === "mobile" ? "60px" : breakpoint === "tablet" ? "80px" : "110px"

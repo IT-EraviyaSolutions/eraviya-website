@@ -60,7 +60,7 @@ export function PortfolioHero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.7 }}
         >
-          Every project here is a production system — built, deployed, and actively delivering value
+          Every project here is a production system built, deployed, and actively delivering value
           for our clients across 5 industries.
         </motion.p>
       </div>

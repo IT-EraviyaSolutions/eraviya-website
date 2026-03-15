@@ -10,12 +10,12 @@ const faqs = [
   {
     question: "Do you work with companies outside your region?",
     answer:
-      "Yes — we are fully remote-first and work with clients globally. Our team operates across time zones and can align to your working hours.",
+      "Yes we are fully remote-friendly and work with clients globally. Our team operates across time zones and can align to your working hours.",
   },
   {
     question: "What does the engagement look like from our side?",
     answer:
-      "Typically 2–3 hours per week for stakeholder reviews and feedback sessions. We handle the heavy lifting — you stay in control without getting buried in the details.",
+      "Typically 2–3 hours per week for stakeholder reviews and feedback sessions. We handle the heavy lifting you stay in control without getting buried in the details.",
   },
   {
     question: "Do you offer ongoing support after launch?",
@@ -25,12 +25,12 @@ const faqs = [
   {
     question: "What industries do you specialize in?",
     answer:
-      "Insurance, Solar Energy, Healthcare, Medical Services, and Tactical Defense. These are the verticals where we have the deepest domain knowledge and the strongest track record.",
+      "Sales & Marketing, Insurance, Solar Energy, Healthcare, Medical Services, and Tactical Defense. These are the verticals where we have the deepest domain knowledge and the strongest track record.",
   },
   {
     question: "Can you work with our existing tech stack?",
     answer:
-      "Yes. We audit your existing infrastructure during discovery and design solutions that integrate cleanly — not ones that require you to tear everything down and start over.",
+      "Yes. We audit your existing infrastructure during discovery and design solutions that integrate cleanly not ones that require you to tear everything down and start over.",
   },
 ]
 
@@ -38,12 +38,7 @@ export function FAQSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(null)
 
   return (
-    <section
-      style={{
-        background: "rgba(255, 255, 255, 0.60)",
-        padding: "80px 7% 110px",
-      }}
-    >
+    <section className="z-[1] bg-white/60 px-[7%] pt-[80px] pb-[110px]">
       <div className="mx-auto max-w-[800px]">
         {/* Section Header */}
         <div className="mb-12 text-center">

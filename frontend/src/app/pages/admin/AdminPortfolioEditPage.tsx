@@ -19,7 +19,7 @@ const industryOptions = [
 const techCategoryOptions = [
   "AI Automation",
   "Voice AI",
-  "SaaS Platform",
+  "SaaS Application",
   "Process Automation",
   "AI Platform",
   "SaaS + AI",
@@ -73,6 +73,26 @@ const projectFormSchema = z.object({
 
 type ProjectFormValues = z.infer<typeof projectFormSchema>
 
+// TODO: Replace with actual API types from backend
+// Type for project data from API (includes fields not in form)
+interface ProjectData {
+  id: string
+  title: string
+  slug: string
+  industry: (typeof industryOptions)[number]
+  tech_category: string
+  band_gradient: string
+  description: string
+  challenge: string
+  solution: string
+  status: "draft" | "published"
+  metrics: Array<{ number: string; label: string }>
+  results: Array<{ number: string; label: string }>
+  tech_stack: string[]
+  features: Array<{ icon_name: string; title: string; description: string }>
+  timeline: Array<{ phase: string; duration: string }>
+}
+
 const iconOptions = [
   "Download",
   "Brain",
@@ -91,7 +111,7 @@ const iconOptions = [
 ]
 
 // TODO: Replace with actual API call
-const mockProject = {
+const mockProject: ProjectData = {
   id: "1",
   title: "Automated Claims Intelligence Platform",
   slug: "claims-platform",
@@ -99,7 +119,7 @@ const mockProject = {
   tech_category: "AI Automation",
   band_gradient: "linear-gradient(135deg, #0d1f5c, #0099D9)",
   description:
-    "End-to-end AI platform triaging insurance claims, extracting key data, routing to adjusters — reducing processing time by 73%.",
+    "End-to-end AI platform triaging insurance claims, extracting key data, routing to adjusters, reducing processing time by 73%.",
   challenge:
     "A major regional insurance provider was manually processing 12,000+ claims per month across a team of 40 adjusters. The process was slow, error-prone, and impossible to scale.",
   solution:
@@ -242,8 +262,27 @@ export function AdminPortfolioEditPage() {
     if (isEditing) {
       // TODO: Fetch actual project from API
       const project = mockProject
-      Object.entries(project).forEach(([key, value]) => {
-        setValue(key as keyof ProjectFormValues, value as any)
+      // Type-safe: only set fields that exist in ProjectFormValues
+      const formFields: (keyof ProjectFormValues)[] = [
+        "title",
+        "slug",
+        "industry",
+        "tech_category",
+        "band_gradient",
+        "description",
+        "challenge",
+        "solution",
+        "status",
+        "metrics",
+        "results",
+        "tech_stack",
+        "features",
+        "timeline",
+      ]
+      formFields.forEach((key) => {
+        if (key in project) {
+          setValue(key, project[key] as ProjectFormValues[typeof key])
+        }
       })
     }
   }, [isEditing, setValue])
@@ -255,7 +294,6 @@ export function AdminPortfolioEditPage() {
 
     try {
       // TODO: Call actual API
-      console.log("Saving project:", data)
       await new Promise((resolve) => setTimeout(resolve, 1000))
       setSuccess(true)
       setTimeout(() => {

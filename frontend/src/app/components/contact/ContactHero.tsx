@@ -60,7 +60,7 @@ export function ContactHero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.7 }}
         >
-          Whether you have a specific project in mind or just want to explore what's possible — we'd
+          Whether you have a specific project in mind or just want to explore what's possible, we'd
           love to hear from you.
         </motion.p>
       </div>

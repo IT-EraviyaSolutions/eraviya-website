@@ -3,76 +3,159 @@ import { useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { useBreakpoint } from "../../hooks/useBreakpoint"
 
+// Portfolio images
+import aiCallEvaluatorImage from "@/assets/images/portfolio/ai-call-evaluator.webp"
+import builderBuddyImage from "@/assets/images/portfolio/builder-buddy.webp"
+import conexusAiImage from "@/assets/images/portfolio/conexusAiImage.webp"
+import fruitpunchAiImage from "@/assets/images/portfolio/fruitpunchAiImage.webp"
+import guerillaFiImage from "@/assets/images/portfolio/guerilla-fi.webp"
+import multiChannelSalesAgentImage from "@/assets/images/portfolio/multi-channel-sales-agent.webp"
+import ohshiAnalyticsImage from "@/assets/images/portfolio/ohshiAnalyticsImage.webp"
+import predictionBotImage from "@/assets/images/portfolio/predictionBotImage.webp"
+import replyIoImage from "@/assets/images/portfolio/reply-io.webp"
+import resrankAiImage from "@/assets/images/portfolio/resrankAiImage.webp"
+import sunflowerUltimateInsuranceImage from "@/assets/images/portfolio/sunflower-ultimate-insurance.webp"
+
 interface ProjectGridProps {
   activeFilter?: string
 }
 
+// Image mapping for projects
+const PROJECT_IMAGES: Record<string, string> = {
+  "ai-call-evaluator": aiCallEvaluatorImage,
+  "builder-buddy": builderBuddyImage,
+  "conexus-ai": conexusAiImage,
+  "fruit-punch-ai": fruitpunchAiImage,
+  "guerilla-fi": guerillaFiImage,
+  "multi-channel-sales-agent": multiChannelSalesAgentImage,
+  "ohshi-analytic": ohshiAnalyticsImage,
+  "prediction-bot": predictionBotImage,
+  "reply-io": replyIoImage,
+  "resrank-ai": resrankAiImage,
+  "sunflower-ultimate-insurance": sunflowerUltimateInsuranceImage,
+}
+
 const projects = [
   {
-    slug: "claims-platform",
-    industry: "insurance",
+    slug: "guerilla-fi",
+    industry: "sales",
     bandGradient: "linear-gradient(135deg, #0d1f5c, #0099D9)",
-    industryTag: "Insurance",
-    techTag: "AI Automation",
-    title: "Automated Claims Intelligence Platform",
-    description:
-      "End-to-end AI platform triaging insurance claims, extracting key data, routing to adjusters — reducing processing time by 73%.",
-    metrics: "73% faster processing · 12k+ claims/month",
-  },
-  {
-    slug: "voice-agent",
-    industry: "healthcare",
-    bandGradient: "linear-gradient(135deg, #0a2440, #1B6FA8)",
-    industryTag: "Healthcare",
-    techTag: "Voice AI",
-    title: "Patient Intake Voice Agent",
-    description:
-      "AI voice agent handling appointment scheduling, pre-visit data collection, and patient triage across 3 healthcare networks.",
-    metrics: "40% admin reduction · 24/7 coverage",
-  },
-  {
-    slug: "solar-saas",
-    industry: "solar",
-    bandGradient: "linear-gradient(135deg, #0d2150, #0099D9)",
-    industryTag: "Solar Energy",
-    techTag: "SaaS Platform",
-    title: "Solar Lead Automation SaaS",
-    description:
-      "SaaS platform qualifying inbound solar leads, generating proposals automatically, and routing to sales reps with AI scoring.",
-    metrics: "3× lead conversion · Real-time scoring",
-  },
-  {
-    slug: "billing-engine",
-    industry: "medical",
-    bandGradient: "linear-gradient(135deg, #1B2A6B, #1B6FA8)",
-    industryTag: "Medical Services",
+    industryTag: "Sales & Marketing",
     techTag: "Process Automation",
-    title: "Medical Billing Automation Engine",
+    title: "Guerilla Fi Automation",
     description:
-      "Intelligent billing workflow auto-generating claims, validating codes, submitting to insurers, and tracking payment status end to end.",
-    metrics: "85% less manual entry · $2M+ processed/month",
+      "GuerillaFi's onboarding system is a fully automated client delivery engine that orchestrates payment processing, contract signing, AI build deployment, and multi-platform ad campaign launches.",
+    metrics: "67% faster launch · 7 days to live · 100% automated",
   },
   {
-    slug: "logistics-system",
-    industry: "defense",
+    slug: "conexus-ai",
+    industry: "sales",
+    bandGradient: "linear-gradient(135deg, #0a2440, #1B6FA8)",
+    industryTag: "Sales & Marketing",
+    techTag: "AI Automation",
+    title: "Conexus AI",
+    description:
+      "Conexus is an Agentic AI platform that uses advanced sentiment analysis to identify high-intent buyers within target companies, analyzing public signals from LinkedIn, Reddit, Stack Overflow, and YouTube.",
+    metrics: "85% less prospecting · 3× response rate · 24/7",
+  },
+  {
+    slug: "resrank-ai",
+    industry: "hr",
+    bandGradient: "linear-gradient(135deg, #0d2150, #0099D9)",
+    industryTag: "Human Resource",
+    techTag: "AI Automation",
+    title: "ResRank AI",
+    description:
+      "ResRank is an AI-powered assistant that helps HR professionals and staffing agencies match job descriptions with the most suitable candidates, rapidly analyzing millions of resumes to deliver ranked recommendations.",
+    metrics: "90% faster screening · 40% better hire ratio",
+  },
+  {
+    slug: "fruit-punch-ai",
+    industry: "ecommerce",
+    bandGradient: "linear-gradient(135deg, #1B2A6B, #1B6FA8)",
+    industryTag: "E-Commerce",
+    techTag: "Intelligent Voice Agents",
+    title: "Fruit Punch AI",
+    description:
+      "FruitPunch is an AI-powered SaaS platform designed to automate customer interactions across social media platforms like Facebook and Instagram, delivering instant, brand-aligned responses and booking meetings.",
+    metrics: "100% instant response · 25% more conversions · 24/7",
+  },
+  {
+    slug: "ohshi-analytic",
+    industry: "sales",
     bandGradient: "linear-gradient(135deg, #0a1628, #1B2A6B)",
-    industryTag: "Tactical Defense",
+    industryTag: "Sales & Marketing",
     techTag: "AI Platform",
-    title: "Logistics Intelligence Command System",
+    title: "Ohshi Analytic",
     description:
-      "Secure AI system providing real-time logistics visibility, predictive supply chain optimization, and automated procurement decisions.",
-    metrics: "60% faster decisions · 99.99% uptime",
+      "Ohshi is an AI-powered RAG platform that analyzes sales meetings, enabling leadership to ask questions about call summaries, deals, client concerns, and emerging trends to improve sales team performance.",
+    metrics: "50% less training time · 15% higher win rate",
   },
   {
-    slug: "clinical-platform",
-    industry: "healthcare",
+    slug: "prediction-bot",
+    industry: "sales",
     bandGradient: "linear-gradient(135deg, #0d1f5c, #00C4FF)",
-    industryTag: "Healthcare",
-    techTag: "SaaS + AI",
-    title: "Clinical Operations Management Platform",
+    industryTag: "Sales & Marketing",
+    techTag: "AI Automation",
+    title: "Prediction Bot",
     description:
-      "Full-stack SaaS managing clinical staff scheduling, patient flow, and capacity optimization across multi-location health systems.",
-    metrics: "35% efficiency gain · 8 facilities deployed",
+      "PredictionBot is an intelligent Discord bot that integrates with Prediction Market APIs, enabling users to query the likelihood of real-world events via simple commands and delivering clean, interactive graphs.",
+    metrics: "<2s response · 100% uptime during events",
+  },
+  {
+    slug: "sunflower-ultimate-insurance",
+    industry: "sales",
+    bandGradient: "linear-gradient(135deg, #1B2A6B, #0099D9)",
+    industryTag: "Sales & Marketing",
+    techTag: "Voice Agents",
+    title: "Sunflower Medicine & Ultimate Insurance",
+    description:
+      "AI-powered automated appointment booking for medical practices and intelligent lead qualification system for insurance services. The medical agent handles patient inquiries and schedules doctor visits, while the insurance agent qualifies leads and books appointments for interested prospects.",
+    metrics: "Automated booking · Lead qualification · 24/7 availability",
+  },
+  {
+    slug: "ai-call-evaluator",
+    industry: "sales",
+    bandGradient: "linear-gradient(135deg, #0a2440, #00C4FF)",
+    industryTag: "Sales & Marketing",
+    techTag: "AI Platform",
+    title: "AI Call Evaluator",
+    description:
+      "A full-stack AI call evaluation platform that automatically pulls call recordings, scores them using OpenAI via LangChain, and surfaces KPIs through a clean dashboard. Integrates with GoHighLevel CRM, Stripe for billing, and sends real-time alerts via Gmail.",
+    metrics: "Automated scoring · Multi-tenant · Real-time alerts",
+  },
+  {
+    slug: "reply-io",
+    industry: "sales",
+    bandGradient: "linear-gradient(135deg, #0d2150, #1B6FA8)",
+    industryTag: "Sales & Marketing",
+    techTag: "Process Automation",
+    title: "Reply.io",
+    description:
+      "An automated outreach system that helps businesses generate new customers through personalized emails, SMS, and AI-powered calls at scale. Capable of handling large contact lists (18,000+ leads) while maintaining smooth delivery and performance.",
+    metrics: "18,000+ leads · Multi-channel · Human-like AI calls",
+  },
+  {
+    slug: "multi-channel-sales-agent",
+    industry: "sales",
+    bandGradient: "linear-gradient(135deg, #1B2A6B, #0099D9)",
+    industryTag: "Sales & Marketing",
+    techTag: "Voice Agents",
+    title: "Multi-Channel Sales Agent",
+    description:
+      "AI-powered inbound voice agent that automatically answers calls, understands customer intent, and transfers to multiple sales representatives. Integrates with CRM and booking platforms for seamless workflows, reducing manual handling and standardizing the sales process.",
+    metrics: "10+ sales reps · Call routing · Standardized process",
+  },
+  {
+    slug: "builder-buddy",
+    industry: "sales",
+    bandGradient: "linear-gradient(135deg, #0a1628, #00C4FF)",
+    industryTag: "Sales & Marketing",
+    techTag: "AI Automation",
+    title: "Builder Buddy",
+    description:
+      "A WhatsApp-based AI agent for construction workers that helps manage project budgets, track expenses, and handle all project-related tasks. Reduced response time from 50 seconds to under 10 seconds by migrating from N8N to a pure Python backend with LangChain and FastAPI.",
+    metrics: "50s → 10s latency · Budget tracking · Project management",
   },
 ]
 
@@ -110,7 +193,7 @@ function ProjectCard({ project }: { project: (typeof projects)[0] }) {
           box.style.borderColor = "#0099D9"
           box.style.transform = "translateX(4px)"
         }
-        if (svg) (svg as any).style.stroke = "white"
+        if (svg) svg.setAttribute("stroke", "white")
         if (ctaText) ctaText.style.color = "#007BB5"
       }}
       onMouseLeave={(e) => {
@@ -127,24 +210,33 @@ function ProjectCard({ project }: { project: (typeof projects)[0] }) {
           box.style.borderColor = "rgba(0,153,217,0.20)"
           box.style.transform = "translateX(0)"
         }
-        if (svg) (svg as any).style.stroke = "#0099D9"
+        if (svg) svg.setAttribute("stroke", "#0099D9")
         if (ctaText) ctaText.style.color = "#0099D9"
       }}
       whileHover={{ y: -8 }}
       onClick={() => navigate(`/portfolio/${project.slug}`)}
     >
-      {/* Visual Band */}
-      {/* Inline style required: dynamic gradient per project */}
-      <div
-        className="flex items-center justify-center py-[60px]"
-        style={{ background: project.bandGradient }}
-      >
-        <svg width="120" height="80" viewBox="0 0 120 80" className="opacity-30">
-          <rect x="10" y="40" width="20" height="30" fill="white" opacity="0.7" />
-          <rect x="40" y="30" width="20" height="40" fill="white" opacity="0.7" />
-          <rect x="70" y="20" width="20" height="50" fill="white" opacity="0.7" />
-        </svg>
-      </div>
+      {/* Visual Band / Project Image */}
+      {PROJECT_IMAGES[project.slug] ? (
+        <div className="flex items-center justify-center overflow-hidden bg-white">
+          <img
+            src={PROJECT_IMAGES[project.slug]}
+            alt={project.title}
+            className="h-auto w-full object-cover"
+          />
+        </div>
+      ) : (
+        <div
+          className="flex items-center justify-center py-[60px]"
+          style={{ background: project.bandGradient }}
+        >
+          <svg width="120" height="80" viewBox="0 0 120 80" className="opacity-30">
+            <rect x="10" y="40" width="20" height="30" fill="white" opacity="0.7" />
+            <rect x="40" y="30" width="20" height="40" fill="white" opacity="0.7" />
+            <rect x="70" y="20" width="20" height="50" fill="white" opacity="0.7" />
+          </svg>
+        </div>
+      )}
 
       {/* Content */}
       <div className="flex flex-1 flex-col px-7 pt-6 pb-7">
@@ -236,7 +328,7 @@ export function ProjectGrid({ activeFilter = "all" }: ProjectGridProps) {
     <>
       {/* Inline styles required: responsive padding and overflow based on breakpoint */}
       <section
-        className="bg-[rgba(255, 255, 255, 0.60)]"
+        className="z-[1] bg-white/60"
         style={{
           padding: bp === "mobile" ? "52px 20px" : "60px 7% 110px",
           overflowX: bp === "mobile" ? "hidden" : "visible",
@@ -252,14 +344,19 @@ export function ProjectGrid({ activeFilter = "all" }: ProjectGridProps) {
                 ? "1fr"
                 : bp === "tablet"
                   ? "repeat(2, 1fr)"
-                  : "repeat(auto-fit, minmax(360px, 1fr))",
-            maxWidth: bp === "mobile" ? "100%" : "1280px",
+                  : "repeat(auto-fit, minmax(300px, 1fr))",
+            maxWidth: bp === "mobile" ? "100%" : bp === "tablet" ? "600px" : "900px",
             margin: "0 auto",
             overflow: bp === "mobile" ? "hidden" : "visible",
           }}
         >
           {filteredProjects.map((project) => (
-            <div key={project.slug} id={`project-${project.slug}`}>
+            <div
+              key={project.slug}
+              id={`project-${project.slug}`}
+              className="mx-auto w-full"
+              style={{ maxWidth: bp === "mobile" ? "340px" : "100%" }}
+            >
               <ProjectCard project={project} />
             </div>
           ))}

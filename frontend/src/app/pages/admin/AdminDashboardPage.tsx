@@ -1,5 +1,7 @@
 import { ArrowRight, Briefcase, FileText, MessageSquare, TrendingUp } from "lucide-react"
 import { Link } from "react-router-dom"
+import { useState, useEffect } from "react"
+import { dashboardApi, type DashboardStats, type RecentActivity } from "../../lib/api"
 
 interface StatCardProps {
   title: string
@@ -42,40 +44,72 @@ function StatCard({ title, value, change, icon: Icon, href, color }: StatCardPro
 }
 
 export function AdminDashboardPage() {
-  // TODO: Fetch actual stats from API
-  const stats = [
-    {
-      title: "Total Blog Posts",
-      value: "6",
-      change: "+2 this month",
-      icon: FileText,
-      href: "/admin/blog",
-      color: "bg-blue-500 text-blue-500",
-    },
-    {
-      title: "Portfolio Projects",
-      value: "6",
-      change: "+1 this month",
-      icon: Briefcase,
-      href: "/admin/portfolio",
-      color: "bg-purple-500 text-purple-500",
-    },
-    {
-      title: "Contact Messages",
-      value: "24",
-      change: "+8 this week",
-      icon: MessageSquare,
-      href: "/admin/contact",
-      color: "bg-green-500 text-green-500",
-    },
-  ]
+  const [stats, setStats] = useState<DashboardStats | null>(null)
+  const [recentActivity, setRecentActivity] = useState<RecentActivity[]>([])
+  const [isLoading, setIsLoading] = useState(true)
 
-  const recentActivity = [
-    { type: "blog", title: "New blog post published", time: "2 hours ago" },
-    { type: "contact", title: "New contact form submission", time: "5 hours ago" },
-    { type: "portfolio", title: "Project updated", time: "1 day ago" },
-    { type: "blog", title: "Blog post edited", time: "2 days ago" },
-  ]
+  // TODO: Replace with actual API calls
+  // API Endpoints: GET /api/v1/admin/dashboard/stats, GET /api/v1/admin/dashboard/activity
+  useEffect(() => {
+    async function loadDashboardData() {
+      try {
+        setIsLoading(true)
+        const [statsData, activityData] = await Promise.all([
+          dashboardApi.getStats(),
+          dashboardApi.getRecentActivity(),
+        ])
+        setStats(statsData)
+        setRecentActivity(activityData)
+      } catch (err) {
+        // Error is silently ignored - UI shows default values
+      } finally {
+        setIsLoading(false)
+      }
+    }
+    loadDashboardData()
+  }, [])
+
+  // Loading state
+  if (isLoading) {
+    return (
+      <div className="flex min-h-[400px] items-center justify-center">
+        <div className="text-center">
+          <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-[#0099D9] border-r-transparent motion-reduce:animate-[spin_1.5s_linear_infinite]" />
+          <p className="mt-4 text-gray-600">Loading dashboard...</p>
+        </div>
+      </div>
+    )
+  }
+
+  // Transform stats API response to stat cards format
+  const statCards = stats
+    ? [
+        {
+          title: "Total Blog Posts",
+          value: stats.total_blog_posts,
+          change: stats.blog_posts_change,
+          icon: FileText,
+          href: "/admin/blog",
+          color: "bg-blue-500 text-blue-500",
+        },
+        {
+          title: "Portfolio Projects",
+          value: stats.portfolio_projects,
+          change: stats.projects_change,
+          icon: Briefcase,
+          href: "/admin/portfolio",
+          color: "bg-purple-500 text-purple-500",
+        },
+        {
+          title: "Contact Messages",
+          value: stats.contact_messages,
+          change: stats.messages_change,
+          icon: MessageSquare,
+          href: "/admin/contact",
+          color: "bg-green-500 text-green-500",
+        },
+      ]
+    : []
 
   const quickActions = [
     { label: "New Blog Post", href: "/admin/blog/new", icon: FileText, color: "bg-blue-500" },
@@ -106,7 +140,7 @@ export function AdminDashboardPage() {
 
       {/* Stats Grid */}
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {stats.map((stat) => (
+        {statCards.map((stat) => (
           <StatCard key={stat.href} {...stat} />
         ))}
       </div>
@@ -117,8 +151,8 @@ export function AdminDashboardPage() {
         <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
           <h2 className="mb-4 text-lg font-semibold text-gray-900">Recent Activity</h2>
           <div className="space-y-4">
-            {recentActivity.map((activity, idx) => (
-              <div key={idx} className="flex items-start gap-3">
+            {recentActivity.map((activity) => (
+              <div key={activity.id} className="flex items-start gap-3">
                 <div
                   className={`mt-0.5 flex h-2 w-2 rounded-full ${
                     activity.type === "blog"
@@ -143,20 +177,17 @@ export function AdminDashboardPage() {
           <div className="space-y-4">
             <div className="flex items-center justify-between pb-3">
               <span className="text-sm text-gray-600">Published Blog Posts</span>
-              <span className="text-sm font-semibold text-gray-900">6</span>
-            </div>
-            <div className="flex items-center justify-between border-t border-gray-100 pt-3 pb-3">
-              <span className="text-sm text-gray-600">Draft Blog Posts</span>
-              <span className="text-sm font-semibold text-gray-900">0</span>
+              <span className="text-sm font-semibold text-gray-900">{stats?.total_blog_posts || "0"}</span>
             </div>
             <div className="flex items-center justify-between border-t border-gray-100 pt-3 pb-3">
               <span className="text-sm text-gray-600">Published Projects</span>
-              <span className="text-sm font-semibold text-gray-900">6</span>
+              <span className="text-sm font-semibold text-gray-900">{stats?.portfolio_projects || "0"}</span>
             </div>
             <div className="flex items-center justify-between border-t border-gray-100 pt-3">
               <span className="text-sm text-gray-600">Unread Messages</span>
               <span className="flex items-center gap-1.5 text-sm font-semibold text-gray-900">
-                <span className="flex h-2 w-2 rounded-full bg-[#0099D9]" />5
+                <span className="flex h-2 w-2 rounded-full bg-[#0099D9]" />
+                {stats?.contact_messages || "0"}
               </span>
             </div>
           </div>

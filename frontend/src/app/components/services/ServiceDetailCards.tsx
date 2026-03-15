@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { motion } from "motion/react"
 import { useNavigate } from "react-router-dom"
-import { Sun, Layers, LayoutGrid, Mic, Check, Webhook, Cpu, Cloud } from "lucide-react"
+import { Sun, Layers, LayoutGrid, Mic, Check, Webhook, Cpu, Cloud, ArrowRight } from "lucide-react"
 import { useBreakpoint } from "../../hooks/useBreakpoint"
 import {
   SiPython,
@@ -86,67 +86,59 @@ function TechBadge({ name }: TechBadgeProps) {
 const services = [
   {
     id: 1,
-    icon: Sun,
-    tag: "ADAPTIVE AI",
-    title: "AI-Powered Applications",
-    description:
-      "We build intelligent applications that perceive context, learn from usage patterns, and continuously improve. From smart recommendation engines to predictive analytics dashboards — every application delivers measurable impact.",
-    features: [
-      "Custom ML model training and integration",
-      "Real-time inference and adaptive decision engines",
-      "Seamless integration with existing enterprise systems",
-      "Explainable AI with human-readable audit trails",
-    ],
-    chips: ["Real-time Processing", "Auto-scaling", "Explainable AI"],
-    gradient: "linear-gradient(135deg, #0d3d6b, #0099D9)",
-  },
-  {
-    id: 2,
-    icon: Layers,
-    tag: "WORKFLOW INTELLIGENCE",
-    title: "Process Automation",
-    description:
-      "We map, digitize, and automate complex operational workflows — including the edge cases that break traditional automation. Our systems handle exceptions, escalate intelligently, and give full visibility at every step.",
-    features: [
-      "End-to-end workflow mapping and gap analysis",
-      "Intelligent exception handling and escalation routing",
-      "RPA integration with AI decision layers on top",
-      "Real-time monitoring dashboards and SLA tracking",
-    ],
-    chips: ["Exception Handling", "SLA Tracking", "Full Audit Log"],
-    gradient: "linear-gradient(135deg, #0d2150, #1B6FA8)",
-  },
-  {
-    id: 3,
-    icon: LayoutGrid,
-    tag: "SCALABLE INFRASTRUCTURE",
-    title: "Custom SaaS Platforms",
-    description:
-      "We architect and build cloud-native SaaS products from the ground up — multi-tenant, auto-scaling, and built for enterprise reliability. Whether you need a client-facing portal or a market-ready product, we build it right.",
-    features: [
-      "Multi-tenant architecture with role-based access control",
-      "Auto-scaling cloud infrastructure (AWS / GCP / Azure)",
-      "Full-stack: React frontend + Node/Python backend",
-      "CI/CD pipelines and zero-downtime deploys",
-    ],
-    chips: ["Multi-tenant", "Auto-scaling", "Zero Downtime"],
-    gradient: "linear-gradient(135deg, #0a2440, #00C4FF)",
-  },
-  {
-    id: 4,
     icon: Mic,
     tag: "24/7 AUTONOMOUS OPS",
     title: "Intelligent Voice Agents",
     description:
-      "Our AI voice agents handle inbound and outbound calls with natural conversational intelligence — qualifying leads, answering queries, scheduling appointments, and escalating to humans only when truly needed. Available 24/7.",
+      "AI voice agents that handle calls naturally qualifying leads, answering queries, and escalating to humans only when needed. Available 24/7.",
     features: [
-      "Natural language understanding with context memory",
-      "CRM integration for live lead qualification and handoff",
-      "Configurable escalation triggers and live agent transfer",
-      "Full call transcription, analytics, and performance dashboards",
+      "Natural language understanding & context memory",
+      "CRM integration for lead qualification & handoff",
+      "Full call transcription & analytics",
     ],
-    chips: ["24/7 Coverage", "CRM Sync", "Live Transcription"],
     gradient: "linear-gradient(135deg, #1B2A6B, #0d3d6b)",
+  },
+  {
+    id: 2,
+    icon: Sun,
+    tag: "ADAPTIVE AI",
+    title: "AI Sales Automation",
+    description:
+      "Intelligent applications that learn from usage patterns and continuously improve from recommendation engines to predictive dashboards.",
+    features: [
+      "Custom ML model training & integration",
+      "Real-time inference & decision engines",
+      "Explainable AI with audit trails",
+    ],
+    gradient: "linear-gradient(135deg, #0d3d6b, #0099D9)",
+  },
+  {
+    id: 3,
+    icon: Layers,
+    tag: "WORKFLOW INTELLIGENCE",
+    title: "Process Automation",
+    description:
+      "Automate complex workflows including edge cases that break traditional automation with intelligent exception handling and full visibility at every step.",
+    features: [
+      "End-to-end workflow mapping & gap analysis",
+      "Intelligent exception handling & escalation",
+      "Real-time monitoring & SLA tracking",
+    ],
+    gradient: "linear-gradient(135deg, #0d2150, #1B6FA8)",
+  },
+  {
+    id: 4,
+    icon: LayoutGrid,
+    tag: "SCALABLE INFRASTRUCTURE",
+    title: "Custom SaaS Applications",
+    description:
+      "Cloud-native SaaS products built from the ground up multi-tenant, auto-scaling, and enterprise-ready.",
+    features: [
+      "Multi-tenant architecture with role-based access",
+      "Auto-scaling infrastructure (AWS / GCP / Azure)",
+      "CI/CD pipelines & zero-downtime deploys",
+    ],
+    gradient: "linear-gradient(135deg, #0a2440, #00C4FF)",
   },
 ]
 
@@ -164,7 +156,7 @@ function ServiceCard({ service, index }: { service: (typeof services)[0]; index:
           ? "shadow-[0_16px_48px_rgba(27,42,107,0.12)]"
           : "shadow-[0_4px_24px_rgba(27,42,107,0.07)]"
       } ${breakpoint === "mobile" ? "flex flex-col" : "grid grid-cols-2"} ${
-        breakpoint !== "mobile" ? "md:min-h-[420px]" : ""
+        breakpoint !== "mobile" ? "md:min-h-[340px]" : ""
       }`}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
@@ -178,7 +170,7 @@ function ServiceCard({ service, index }: { service: (typeof services)[0]; index:
           order: breakpoint === "mobile" ? 0 : isVisualLeft ? 0 : 1,
         }}
         className={`relative flex flex-col items-center justify-center gap-6 overflow-hidden ${
-          breakpoint === "mobile" ? "h-[220px] w-full rounded-t-3xl px-5 py-9" : "w-auto p-12"
+          breakpoint === "mobile" ? "h-[220px] w-full rounded-t-3xl px-5 py-9" : "w-auto p-8"
         }`}
       >
         {/* Icon with glow */}
@@ -190,131 +182,8 @@ function ServiceCard({ service, index }: { service: (typeof services)[0]; index:
         {/* Floating metric cards based on service ID */}
         {service.id === 1 && breakpoint !== "mobile" && (
           <>
-            {/* Card A — top-left */}
-            <div className="pointer-events-none absolute top-[15%] left-[10%] z-20 flex animate-[panelCardFloat1_2.5s_ease-in-out_infinite] flex-col gap-[3px] rounded-[10px] border border-l-2 border-white/18 border-l-[#00C4FF] bg-white/10 px-3 py-2 shadow-[0_4px_20px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-[8px]">
-              <span className="font-heading text-[15px] leading-none font-extrabold text-white drop-shadow-[0_0_16px_rgba(0,196,255,0.35)]">
-                97%
-              </span>
-              <span className="font-sans text-[9px] leading-none font-medium tracking-[0.3px] whitespace-nowrap text-white/60">
-                Model Accuracy
-              </span>
-            </div>
-
-            {/* Card B — bottom-right */}
-            <div
-              className="pointer-events-none absolute right-[10%] bottom-[18%] z-20 flex animate-[panelCardFloat2_6s_ease-in-out_infinite] flex-col gap-[3px] rounded-[10px] border border-l-2 border-white/18 border-l-[#00C4FF] bg-white/10 px-[14px] py-[10px] shadow-[0_4px_20px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-[8px]"
-              style={{ animationDelay: "0.8s" }}
-            >
-              <span className="font-heading text-[18px] leading-none font-extrabold text-white drop-shadow-[0_0_16px_rgba(0,196,255,0.35)]">
-                &lt; 50ms
-              </span>
-              <span className="font-sans text-[10px] leading-none font-medium tracking-[0.3px] whitespace-nowrap text-white/60">
-                Inference Time
-              </span>
-            </div>
-
-            {/* Card C — middle-left */}
-            <div
-              className="pointer-events-none absolute top-[48%] left-[8%] z-20 flex animate-[panelCardFloat3_4.5s_ease-in-out_infinite] flex-col gap-[3px] rounded-[10px] border border-l-2 border-white/18 border-l-[#00C4FF] bg-white/10 px-[14px] py-[10px] shadow-[0_4px_20px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-[8px]"
-              style={{ animationDelay: "0.3s" }}
-            >
-              <span className="font-heading text-[18px] leading-none font-extrabold text-white drop-shadow-[0_0_16px_rgba(0,196,255,0.35)]">
-                24/7
-              </span>
-              <span className="font-sans text-[10px] leading-none font-medium tracking-[0.3px] whitespace-nowrap text-white/60">
-                Live Monitoring
-              </span>
-            </div>
-          </>
-        )}
-
-        {service.id === 2 && breakpoint !== "mobile" && (
-          <>
             {/* Card A — top-right */}
-            <div
-              className="pointer-events-none absolute top-[14%] right-[8%] z-20 flex animate-[panelCardFloat2_5.5s_ease-in-out_infinite] flex-col gap-[3px] rounded-[10px] border border-l-2 border-white/18 border-l-[#00C4FF] bg-white/10 px-[14px] py-[10px] shadow-[0_4px_20px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-[8px]"
-              style={{ animationDelay: "0.2s" }}
-            >
-              <span className="font-heading text-[18px] leading-none font-extrabold text-white drop-shadow-[0_0_16px_rgba(0,196,255,0.35)]">
-                85%
-              </span>
-              <span className="font-sans text-[10px] leading-none font-medium tracking-[0.3px] whitespace-nowrap text-white/60">
-                Manual Work Saved
-              </span>
-            </div>
-
-            {/* Card B — bottom-left */}
-            <div
-              className="pointer-events-none absolute bottom-[16%] left-[8%] z-20 flex animate-[panelCardFloat1_6.5s_ease-in-out_infinite] flex-col gap-[3px] rounded-[10px] border border-l-2 border-white/18 border-l-[#00C4FF] bg-white/10 px-[14px] py-[10px] shadow-[0_4px_20px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-[8px]"
-              style={{ animationDelay: "1s" }}
-            >
-              <span className="font-heading text-[18px] leading-none font-extrabold text-white drop-shadow-[0_0_16px_rgba(0,196,255,0.35)]">
-                0
-              </span>
-              <span className="font-sans text-[10px] leading-none font-medium tracking-[0.3px] whitespace-nowrap text-white/60">
-                Missed Escalations
-              </span>
-            </div>
-
-            {/* Card C — top-left */}
-            <div
-              className="pointer-events-none absolute top-[42%] left-[10%] z-20 flex animate-[panelCardFloat3_5s_ease-in-out_infinite] flex-col gap-[3px] rounded-[10px] border border-l-2 border-white/18 border-l-[#00C4FF] bg-white/10 px-[14px] py-[10px] shadow-[0_4px_20px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-[8px]"
-              style={{ animationDelay: "0.5s" }}
-            >
-              <span className="font-heading text-[18px] leading-none font-extrabold text-white drop-shadow-[0_0_16px_rgba(0,196,255,0.35)]">
-                Real-time
-              </span>
-              <span className="font-sans text-[10px] leading-none font-medium tracking-[0.3px] whitespace-nowrap text-white/60">
-                SLA Tracking
-              </span>
-            </div>
-          </>
-        )}
-
-        {service.id === 3 && breakpoint !== "mobile" && (
-          <>
-            {/* Card A — top-left */}
-            <div className="pointer-events-none absolute top-[12%] left-[8%] z-20 flex animate-[panelCardFloat1_6s_ease-in-out_infinite] flex-col gap-[3px] rounded-[10px] border border-l-2 border-white/18 border-l-[#00C4FF] bg-white/10 px-[14px] py-[10px] shadow-[0_4px_20px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-[8px]">
-              <span className="font-heading text-[18px] leading-none font-extrabold text-white drop-shadow-[0_0_16px_rgba(0,196,255,0.35)]">
-                99.9%
-              </span>
-              <span className="font-sans text-[10px] leading-none font-medium tracking-[0.3px] whitespace-nowrap text-white/60">
-                Uptime SLA
-              </span>
-            </div>
-
-            {/* Card B — bottom-right */}
-            <div
-              className="pointer-events-none absolute right-[8%] bottom-[14%] z-20 flex animate-[panelCardFloat2_5s_ease-in-out_infinite] flex-col gap-[3px] rounded-[10px] border border-l-2 border-white/18 border-l-[#00C4FF] bg-white/10 px-[14px] py-[10px] shadow-[0_4px_20px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-[8px]"
-              style={{ animationDelay: "0.7s" }}
-            >
-              <span className="font-heading text-[18px] leading-none font-extrabold text-white drop-shadow-[0_0_16px_rgba(0,196,255,0.35)]">
-                Auto
-              </span>
-              <span className="font-sans text-[10px] leading-none font-medium tracking-[0.3px] whitespace-nowrap text-white/60">
-                Scaling Infra
-              </span>
-            </div>
-
-            {/* Card C — middle-right */}
-            <div
-              className="pointer-events-none absolute top-[46%] right-[10%] z-20 flex animate-[panelCardFloat3_7s_ease-in-out_infinite] flex-col gap-[3px] rounded-[10px] border border-l-2 border-white/18 border-l-[#00C4FF] bg-white/10 px-[14px] py-[10px] shadow-[0_4px_20px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-[8px]"
-              style={{ animationDelay: "1.2s" }}
-            >
-              <span className="font-heading text-[18px] leading-none font-extrabold text-white drop-shadow-[0_0_16px_rgba(0,196,255,0.35)]">
-                0
-              </span>
-              <span className="font-sans text-[10px] leading-none font-medium tracking-[0.3px] whitespace-nowrap text-white/60">
-                Downtime Deploys
-              </span>
-            </div>
-          </>
-        )}
-
-        {service.id === 4 && breakpoint !== "mobile" && (
-          <>
-            {/* Card A — top-right */}
-            <div className="pointer-events-none absolute top-[15%] right-[8%] z-20 flex animate-[panelCardFloat2_5s_ease-in-out_infinite] flex-col gap-[3px] rounded-[10px] border border-l-2 border-white/18 border-l-[#00C4FF] bg-white/10 px-[14px] py-[10px] shadow-[0_4px_20px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-[8px]">
+            <div className="pointer-events-none absolute top-[15%] right-[8%] z-20 flex animate-[panelCardFloat2_2s_ease-in-out_infinite] flex-col gap-[3px] rounded-[10px] border border-l-2 border-white/18 border-l-[#00C4FF] bg-white/10 px-[14px] py-[10px] shadow-[0_4px_20px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-[8px]">
               <span className="font-heading text-[18px] leading-none font-extrabold text-white drop-shadow-[0_0_16px_rgba(0,196,255,0.35)]">
                 24/7
               </span>
@@ -325,7 +194,7 @@ function ServiceCard({ service, index }: { service: (typeof services)[0]; index:
 
             {/* Card B — bottom-left */}
             <div
-              className="pointer-events-none absolute bottom-[16%] left-[8%] z-20 flex animate-[panelCardFloat1_6s_ease-in-out_infinite] flex-col gap-[3px] rounded-[10px] border border-l-2 border-white/18 border-l-[#00C4FF] bg-white/10 px-[14px] py-[10px] shadow-[0_4px_20px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-[8px]"
+              className="pointer-events-none absolute bottom-[16%] left-[8%] z-20 flex animate-[panelCardFloat1_2.4s_ease-in-out_infinite] flex-col gap-[3px] rounded-[10px] border border-l-2 border-white/18 border-l-[#00C4FF] bg-white/10 px-[14px] py-[10px] shadow-[0_4px_20px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-[8px]"
               style={{ animationDelay: "0.9s" }}
             >
               <span className="font-heading text-[18px] leading-none font-extrabold text-white drop-shadow-[0_0_16px_rgba(0,196,255,0.35)]">
@@ -338,7 +207,7 @@ function ServiceCard({ service, index }: { service: (typeof services)[0]; index:
 
             {/* Card C — middle-left */}
             <div
-              className="pointer-events-none absolute top-[44%] left-[8%] z-20 flex animate-[panelCardFloat3_5.5s_ease-in-out_infinite] flex-col gap-[3px] rounded-[10px] border border-l-2 border-white/18 border-l-[#00C4FF] bg-white/10 px-[14px] py-[10px] shadow-[0_4px_20px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-[8px]"
+              className="pointer-events-none absolute top-[44%] left-[8%] z-20 flex animate-[panelCardFloat3_2.3s_ease-in-out_infinite] flex-col gap-[3px] rounded-[10px] border border-l-2 border-white/18 border-l-[#00C4FF] bg-white/10 px-[14px] py-[10px] shadow-[0_4px_20px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-[8px]"
               style={{ animationDelay: "0.4s" }}
             >
               <span className="font-heading text-[18px] leading-none font-extrabold text-white drop-shadow-[0_0_16px_rgba(0,196,255,0.35)]">
@@ -350,12 +219,135 @@ function ServiceCard({ service, index }: { service: (typeof services)[0]; index:
             </div>
           </>
         )}
+
+        {service.id === 2 && breakpoint !== "mobile" && (
+          <>
+            {/* Card A — top-left */}
+            <div className="pointer-events-none absolute top-[15%] left-[10%] z-20 flex animate-[panelCardFloat1_1.2s_ease-in-out_infinite] flex-col gap-[3px] rounded-[10px] border border-l-2 border-white/18 border-l-[#00C4FF] bg-white/10 px-3 py-2 shadow-[0_4px_20px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-[8px]">
+              <span className="font-heading text-[15px] leading-none font-extrabold text-white drop-shadow-[0_0_16px_rgba(0,196,255,0.35)]">
+                97%
+              </span>
+              <span className="font-sans text-[9px] leading-none font-medium tracking-[0.3px] whitespace-nowrap text-white/60">
+                Model Accuracy
+              </span>
+            </div>
+
+            {/* Card B — bottom-right */}
+            <div
+              className="pointer-events-none absolute right-[10%] bottom-[18%] z-20 flex animate-[panelCardFloat2_2.5s_ease-in-out_infinite] flex-col gap-[3px] rounded-[10px] border border-l-2 border-white/18 border-l-[#00C4FF] bg-white/10 px-[14px] py-[10px] shadow-[0_4px_20px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-[8px]"
+              style={{ animationDelay: "0.8s" }}
+            >
+              <span className="font-heading text-[18px] leading-none font-extrabold text-white drop-shadow-[0_0_16px_rgba(0,196,255,0.35)]">
+                &lt; 50ms
+              </span>
+              <span className="font-sans text-[10px] leading-none font-medium tracking-[0.3px] whitespace-nowrap text-white/60">
+                Inference Time
+              </span>
+            </div>
+
+            {/* Card C — middle-left */}
+            <div
+              className="pointer-events-none absolute top-[48%] left-[8%] z-20 flex animate-[panelCardFloat3_2s_ease-in-out_infinite] flex-col gap-[3px] rounded-[10px] border border-l-2 border-white/18 border-l-[#00C4FF] bg-white/10 px-[14px] py-[10px] shadow-[0_4px_20px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-[8px]"
+              style={{ animationDelay: "0.3s" }}
+            >
+              <span className="font-heading text-[18px] leading-none font-extrabold text-white drop-shadow-[0_0_16px_rgba(0,196,255,0.35)]">
+                24/7
+              </span>
+              <span className="font-sans text-[10px] leading-none font-medium tracking-[0.3px] whitespace-nowrap text-white/60">
+                Live Monitoring
+              </span>
+            </div>
+          </>
+        )}
+
+        {service.id === 3 && breakpoint !== "mobile" && (
+          <>
+            {/* Card A — top-right */}
+            <div
+              className="pointer-events-none absolute top-[14%] right-[8%] z-20 flex animate-[panelCardFloat2_2.3s_ease-in-out_infinite] flex-col gap-[3px] rounded-[10px] border border-l-2 border-white/18 border-l-[#00C4FF] bg-white/10 px-[14px] py-[10px] shadow-[0_4px_20px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-[8px]"
+              style={{ animationDelay: "0.2s" }}
+            >
+              <span className="font-heading text-[18px] leading-none font-extrabold text-white drop-shadow-[0_0_16px_rgba(0,196,255,0.35)]">
+                85%
+              </span>
+              <span className="font-sans text-[10px] leading-none font-medium tracking-[0.3px] whitespace-nowrap text-white/60">
+                Manual Work Saved
+              </span>
+            </div>
+
+            {/* Card B — bottom-left */}
+            <div
+              className="pointer-events-none absolute bottom-[16%] left-[8%] z-20 flex animate-[panelCardFloat1_2.7s_ease-in-out_infinite] flex-col gap-[3px] rounded-[10px] border border-l-2 border-white/18 border-l-[#00C4FF] bg-white/10 px-[14px] py-[10px] shadow-[0_4px_20px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-[8px]"
+              style={{ animationDelay: "1s" }}
+            >
+              <span className="font-heading text-[18px] leading-none font-extrabold text-white drop-shadow-[0_0_16px_rgba(0,196,255,0.35)]">
+                0
+              </span>
+              <span className="font-sans text-[10px] leading-none font-medium tracking-[0.3px] whitespace-nowrap text-white/60">
+                Missed Escalations
+              </span>
+            </div>
+
+            {/* Card C — top-left */}
+            <div
+              className="pointer-events-none absolute top-[42%] left-[10%] z-20 flex animate-[panelCardFloat3_2.2s_ease-in-out_infinite] flex-col gap-[3px] rounded-[10px] border border-l-2 border-white/18 border-l-[#00C4FF] bg-white/10 px-[14px] py-[10px] shadow-[0_4px_20px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-[8px]"
+              style={{ animationDelay: "0.5s" }}
+            >
+              <span className="font-heading text-[18px] leading-none font-extrabold text-white drop-shadow-[0_0_16px_rgba(0,196,255,0.35)]">
+                Real-time
+              </span>
+              <span className="font-sans text-[10px] leading-none font-medium tracking-[0.3px] whitespace-nowrap text-white/60">
+                SLA Tracking
+              </span>
+            </div>
+          </>
+        )}
+
+        {service.id === 4 && breakpoint !== "mobile" && (
+          <>
+            {/* Card A — top-left */}
+            <div className="pointer-events-none absolute top-[12%] left-[8%] z-20 flex animate-[panelCardFloat1_2.5s_ease-in-out_infinite] flex-col gap-[3px] rounded-[10px] border border-l-2 border-white/18 border-l-[#00C4FF] bg-white/10 px-[14px] py-[10px] shadow-[0_4px_20px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-[8px]">
+              <span className="font-heading text-[18px] leading-none font-extrabold text-white drop-shadow-[0_0_16px_rgba(0,196,255,0.35)]">
+                99.9%
+              </span>
+              <span className="font-sans text-[10px] leading-none font-medium tracking-[0.3px] whitespace-nowrap text-white/60">
+                Uptime SLA
+              </span>
+            </div>
+
+            {/* Card B — bottom-right */}
+            <div
+              className="pointer-events-none absolute right-[8%] bottom-[14%] z-20 flex animate-[panelCardFloat2_2s_ease-in-out_infinite] flex-col gap-[3px] rounded-[10px] border border-l-2 border-white/18 border-l-[#00C4FF] bg-white/10 px-[14px] py-[10px] shadow-[0_4px_20px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-[8px]"
+              style={{ animationDelay: "0.7s" }}
+            >
+              <span className="font-heading text-[18px] leading-none font-extrabold text-white drop-shadow-[0_0_16px_rgba(0,196,255,0.35)]">
+                Auto
+              </span>
+              <span className="font-sans text-[10px] leading-none font-medium tracking-[0.3px] whitespace-nowrap text-white/60">
+                Scaling Infra
+              </span>
+            </div>
+
+            {/* Card C — middle-right */}
+            <div
+              className="pointer-events-none absolute top-[46%] right-[10%] z-20 flex animate-[panelCardFloat3_2.8s_ease-in-out_infinite] flex-col gap-[3px] rounded-[10px] border border-l-2 border-white/18 border-l-[#00C4FF] bg-white/10 px-[14px] py-[10px] shadow-[0_4px_20px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-[8px]"
+              style={{ animationDelay: "1.2s" }}
+            >
+              <span className="font-heading text-[18px] leading-none font-extrabold text-white drop-shadow-[0_0_16px_rgba(0,196,255,0.35)]">
+                0
+              </span>
+              <span className="font-sans text-[10px] leading-none font-medium tracking-[0.3px] whitespace-nowrap text-white/60">
+                Downtime Deploys
+              </span>
+            </div>
+          </>
+        )}
       </div>
 
       {/* Text Panel */}
       <div
         className={`flex flex-col justify-center ${
-          breakpoint === "mobile" ? "rounded-b-3xl px-5 py-7" : "px-[52px] py-12"
+          breakpoint === "mobile" ? "rounded-b-3xl px-5 py-7" : "px-[40px] py-8"
         }`}
       >
         {/* Tag */}
@@ -376,7 +368,7 @@ function ServiceCard({ service, index }: { service: (typeof services)[0]; index:
         </p>
 
         {/* Features List */}
-        <div className="mb-6">
+        <div className="mb-3">
           {service.features.map((feature) => (
             <div key={feature} className="mb-3 flex items-start gap-3">
               <div className="bg-primary/10 flex h-[22px] w-[22px] flex-shrink-0 items-center justify-center rounded-full">
@@ -389,7 +381,7 @@ function ServiceCard({ service, index }: { service: (typeof services)[0]; index:
 
         {/* CTA Button */}
         <button
-          onClick={() => navigate("/contact")}
+          onClick={() => navigate("/contact#contact-form")}
           className={`from-primary to-secondary relative mt-8 inline-flex cursor-pointer items-center justify-center gap-[10px] overflow-hidden rounded-[10px] border-none bg-gradient-to-br px-8 py-[14px] font-sans text-[15px] font-semibold text-white shadow-[0_4px_16px_rgba(0,153,217,0.25)] transition-all duration-[280ms] ease-in-out ${
             breakpoint === "mobile" ? "w-full" : "w-auto"
           }`}
@@ -398,15 +390,15 @@ function ServiceCard({ service, index }: { service: (typeof services)[0]; index:
             const el = e.currentTarget
             el.style.background = "linear-gradient(135deg, #00AAEE, #1B2A6B)"
             el.style.boxShadow = "0 8px 32px rgba(0,153,217,0.45), 0 2px 8px rgba(27,42,107,0.20)"
-            const svg = el.querySelector(".arrow-icon") as HTMLElement
-            if (svg) svg.style.transform = "translateX(5px)"
+            const icon = el.querySelector(".arrow-icon") as HTMLElement
+            if (icon) icon.style.transform = "translateX(5px)"
           }}
           onMouseLeave={(e) => {
             const el = e.currentTarget
             el.style.background = ""
             el.style.boxShadow = ""
-            const svg = el.querySelector(".arrow-icon") as HTMLElement
-            if (svg) svg.style.transform = ""
+            const icon = el.querySelector(".arrow-icon") as HTMLElement
+            if (icon) icon.style.transform = ""
           }}
           onMouseDown={(e) => {
             e.currentTarget.style.boxShadow = "0 2px 8px rgba(0,153,217,0.20)"
@@ -416,19 +408,10 @@ function ServiceCard({ service, index }: { service: (typeof services)[0]; index:
           }}
         >
           <span>Get a Custom Quote</span>
-          <svg
+          <ArrowRight
             className="arrow-icon block transition-transform duration-[280ms] ease-[cubic-bezier(0.34,1.56,0.64,1)]"
-            width="13"
-            height="13"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="white"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="M5 12h14M12 5l7 7-7 7" />
-          </svg>
+            size={16}
+          />
         </button>
       </div>
     </motion.div>
@@ -461,8 +444,8 @@ export function ServiceDetailCards() {
         `}
       </style>
 
-      <section className="bg-[rgba(255, 255, 255, 0.60)] px-[7%] py-[110px]">
-        <div className="mx-auto max-w-[1100px]">
+      <section className="z-[1] bg-white/60 px-[7%] py-[110px]">
+        <div className="mx-auto max-w-[900px]">
           {/* Section Header */}
           <div className="mb-20 text-center">
             <p className="text-primary mb-4 font-[Space_Grotesk,sans-serif] text-[12px] font-semibold tracking-[4px] uppercase">
@@ -472,7 +455,7 @@ export function ServiceDetailCards() {
               Complete Service Offerings
             </h2>
             <p className="text-muted-foreground font-sans text-[18px]">
-              Each service is a complete discipline — not a feature list.
+              Each service is a complete discipline not a feature list.
             </p>
           </div>
 

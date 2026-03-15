@@ -1,7 +1,8 @@
 import { useNavigate } from "react-router-dom"
-import { Shield, Sun, Activity, Plus, Target } from "lucide-react"
+import { Shield, Sun, Activity, Plus, Target, TrendingUp } from "lucide-react"
 
 const industries = [
+  { name: "Sales & Marketing", icon: TrendingUp },
   { name: "Insurance", icon: Shield },
   { name: "Solar Energy", icon: Sun },
   { name: "Healthcare", icon: Activity },
@@ -13,12 +14,7 @@ export function IndustriesStrip() {
   const navigate = useNavigate()
 
   return (
-    <section
-      style={{
-        background: "rgba(255, 255, 255, 0.60)",
-        padding: "80px 7%",
-      }}
-    >
+    <section className="z-[1] bg-white/60 px-[7%] py-[80px]">
       <div className="mx-auto max-w-[900px]">
         {/* Heading */}
         <h2
@@ -44,7 +40,7 @@ export function IndustriesStrip() {
             marginBottom: "40px",
           }}
         >
-          Our services are deployed across 5 verticals — each with requirements we understand
+          Our services are deployed across 5 verticals, each with requirements we understand
           deeply.
         </p>
 

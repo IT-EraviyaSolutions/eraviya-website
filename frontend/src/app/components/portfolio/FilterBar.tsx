@@ -1,10 +1,8 @@
 const filterOptions = [
   { id: "all", label: "All Projects" },
-  { id: "insurance", label: "Insurance" },
-  { id: "solar", label: "Solar Energy" },
-  { id: "healthcare", label: "Healthcare" },
-  { id: "medical", label: "Medical Services" },
-  { id: "defense", label: "Tactical Defense" },
+  { id: "sales", label: "Sales & Marketing" },
+  { id: "hr", label: "Human Resource" },
+  { id: "ecommerce", label: "E-Commerce" },
 ]
 
 interface FilterBarProps {
@@ -14,12 +12,7 @@ interface FilterBarProps {
 
 export function FilterBar({ activeFilter, onFilterChange }: FilterBarProps) {
   return (
-    <section
-      style={{
-        background: "rgba(255, 255, 255, 0.60)",
-        padding: "40px 7% 0",
-      }}
-    >
+    <section className="z-[1] bg-white/60 px-[7%] pt-[40px]">
       <div className="mx-auto flex max-w-[900px] flex-wrap items-center justify-center gap-2">
         {filterOptions.map((option) => (
           <button
