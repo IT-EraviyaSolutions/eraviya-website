@@ -4,11 +4,17 @@ import { useNavigate } from "react-router-dom"
 import { useBreakpoint } from "../../hooks/useBreakpoint"
 
 // Portfolio images
-import conexusAiImage from "@/assets/images/portfolio/conexus-ai.webp"
-import fruitpunchAiImage from "@/assets/images/portfolio/fruitpunch-ai.webp"
-import ohshiAnalyticsImage from "@/assets/images/portfolio/ohshi-analytics.webp"
-import predictionBotImage from "@/assets/images/portfolio/prediction-bot.webp"
-import resrankAiImage from "@/assets/images/portfolio/resrank-ai.webp"
+import aiCallEvaluatorImage from "@/assets/images/portfolio/ai-call-evaluator.webp"
+import builderBuddyImage from "@/assets/images/portfolio/builder-buddy.webp"
+import conexusAiImage from "@/assets/images/portfolio/conexusAiImage.webp"
+import fruitpunchAiImage from "@/assets/images/portfolio/fruitpunchAiImage.webp"
+import guerillaFiImage from "@/assets/images/portfolio/guerilla-fi.webp"
+import multiChannelSalesAgentImage from "@/assets/images/portfolio/multi-channel-sales-agent.webp"
+import ohshiAnalyticsImage from "@/assets/images/portfolio/ohshiAnalyticsImage.webp"
+import predictionBotImage from "@/assets/images/portfolio/predictionBotImage.webp"
+import replyIoImage from "@/assets/images/portfolio/reply-io.webp"
+import resrankAiImage from "@/assets/images/portfolio/resrankAiImage.webp"
+import sunflowerUltimateInsuranceImage from "@/assets/images/portfolio/sunflower-ultimate-insurance.webp"
 
 interface ProjectGridProps {
   activeFilter?: string
@@ -16,11 +22,17 @@ interface ProjectGridProps {
 
 // Image mapping for projects
 const PROJECT_IMAGES: Record<string, string> = {
+  "ai-call-evaluator": aiCallEvaluatorImage,
+  "builder-buddy": builderBuddyImage,
   "conexus-ai": conexusAiImage,
   "fruit-punch-ai": fruitpunchAiImage,
+  "guerilla-fi": guerillaFiImage,
+  "multi-channel-sales-agent": multiChannelSalesAgentImage,
   "ohshi-analytic": ohshiAnalyticsImage,
   "prediction-bot": predictionBotImage,
+  "reply-io": replyIoImage,
   "resrank-ai": resrankAiImage,
+  "sunflower-ultimate-insurance": sunflowerUltimateInsuranceImage,
 }
 
 const projects = [
