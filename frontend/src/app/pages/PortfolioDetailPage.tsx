@@ -74,8 +74,8 @@ const ICON_MAP: Record<string, LucideIcon> = {
 const TECH_ICONS: Record<string, { icon: React.ReactNode; color: string }> = {
   Python: { icon: <SiPython />, color: "#3776AB" },
   TensorFlow: { icon: <SiTensorflow />, color: "#FF6F00" },
-  AWS: { icon: <SiAmazonaws />, color: "#FF9900" },
-  "AWS Lambda": { icon: <SiAmazonaws />, color: "#FF9900" },
+  AWS: { icon: <SiAmazonwebservices />, color: "#FF9900" },
+  "AWS Lambda": { icon: <SiAmazonwebservices />, color: "#FF9900" },
   PostgreSQL: { icon: <SiPostgresql />, color: "#4169E1" },
   React: { icon: <SiReact />, color: "#61DAFB" },
   OpenAI: { icon: <SiOpenai />, color: "#10A37F" },
