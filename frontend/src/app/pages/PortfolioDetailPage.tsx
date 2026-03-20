@@ -30,7 +30,7 @@ import {
 } from "lucide-react"
 import { useState, useEffect, useRef } from "react"
 import { useBreakpoint } from "../hooks/useBreakpoint"
-import { SiPython, SiTensorflow, SiAmazonaws, SiPostgresql, SiReact, SiOpenai } from "react-icons/si"
+import { SiPython, SiTensorflow, SiAmazonwebservices, SiPostgresql, SiReact, SiOpenai } from "react-icons/si"
 import { motion } from "motion/react"
 import type { LucideIcon } from "lucide-react"
 import { portfolioApi, type PortfolioProject } from "../lib/api"
