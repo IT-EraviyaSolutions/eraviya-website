@@ -30,7 +30,8 @@ import {
 } from "lucide-react"
 import { useState, useEffect, useRef } from "react"
 import { useBreakpoint } from "../hooks/useBreakpoint"
-import { SiPython, SiTensorflow, SiAmazonwebservices, SiPostgresql, SiReact, SiOpenai } from "react-icons/si"
+import { SiPython, SiTensorflow, SiPostgresql, SiReact, SiOpenai } from "react-icons/si"
+import { FaAws } from "react-icons/fa"
 import { motion } from "motion/react"
 import type { LucideIcon } from "lucide-react"
 import { portfolioApi, type PortfolioProject } from "../lib/api"
@@ -74,8 +75,8 @@ const ICON_MAP: Record<string, LucideIcon> = {
 const TECH_ICONS: Record<string, { icon: React.ReactNode; color: string }> = {
   Python: { icon: <SiPython />, color: "#3776AB" },
   TensorFlow: { icon: <SiTensorflow />, color: "#FF6F00" },
-  AWS: { icon: <SiAmazonwebservices />, color: "#FF9900" },
-  "AWS Lambda": { icon: <SiAmazonwebservices />, color: "#FF9900" },
+  AWS: { icon: <FaAws />, color: "#FF9900" },
+  "AWS Lambda": { icon: <FaAws />, color: "#FF9900" },
   PostgreSQL: { icon: <SiPostgresql />, color: "#4169E1" },
   React: { icon: <SiReact />, color: "#61DAFB" },
   OpenAI: { icon: <SiOpenai />, color: "#10A37F" },
