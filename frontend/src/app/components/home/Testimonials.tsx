@@ -27,23 +27,22 @@ export function Testimonials() {
   const testimonials = [
     {
       quote:
-        "Good work delivered on time. Very professional approach to the project with excellent communication throughout.",
-      author: "Daniel",
+        "A pleasure to work with Eraviya Solutions. They understood the idea immediately and required zero hand-holding. The work was delivered timely, professionally, and with no complaints.",
+      author: "Discord Bot for Prediction Market",
     },
     {
       quote:
-        "Their AI integration streamlined our entire workflow. What seemed impossible became achievable with their technical expertise.",
-      author: "Michael Brown",
+        "By far, the best engineer i've ever hired up Upwork. If you need someone to build your MVP, especially if it's AI related, hire Eraviya. You won't regret it. If I ever get funding for the project he built, I plan to hire him full time. That's how good I think he is",
+      author: "Full stack SaaS/AI project",
     },
     {
       quote:
-        "Outstanding communication throughout the project. The Eraviya team truly understands how to translate business needs into technical solutions.",
-      author: "Lisa Anderson",
+        "Managed all the work and delivery quite professionally. Recommend him to hire any doubt.",
+      author: "QA Notebook using LLM",
     },
     {
-      quote:
-        "We've worked with many development teams, but Eraviya stands out for their commitment to quality and innovative approach.",
-      author: "David Kim",
+      quote: "Eraviya Solutions is excellent and extremely knowledgeable",
+      author: "Gen AI model for DB insight",
     },
   ]
 
